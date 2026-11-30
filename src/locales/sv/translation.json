@@ -1044,18 +1044,18 @@
           "Om fler åtgärder är bättre."
         ],
         "readingTitle": "Så läser du de tre vyerna tillsammans",
-        "readingLead": "Åtgärdsdetalj, träff mot största källa och antal åtgärder svarar på olika frågor. Föredra färre, väl specificerade åtgärder mot den största källan framför många ospecificerade som missar den.",
+        "readingLead": "Klimatplantydlighet, Största källan och Klimatplansåtgärder svarar på olika frågor. Föredra färre, väl specificerade åtgärder mot den största källan framför många ospecificerade som missar den.",
         "readingPoints": [
           {
-            "label": "Åtgärdsdetalj",
+            "label": "Klimatplantydlighet",
             "body": "Hur fullständigt planens åtgärder är beskrivna (vem / vad / när / hur). Högre betyder mer komplett formulering i snitt — inte större klimatpåverkan."
           },
           {
-            "label": "Träff mot största källa",
+            "label": "Största källan",
             "body": "Om vi hittat åtgärder för sektorn som dominerar lokala utsläpp, och om den sektorn också har en stor del av planens kartlagda åtgärder."
           },
           {
-            "label": "Åtgärder hittade",
+            "label": "Klimatplansåtgärder",
             "body": "Antal unika klimatrelaterade åtgärder efter sammanslagning. Endast volym."
           }
         ],
@@ -1338,25 +1338,25 @@
       "volume": "volym",
       "guideEyebrow": "Läsguide",
       "guideTitle": "Så läser du de tre vyerna tillsammans",
-      "guideLead": "Åtgärdsdetalj, träff mot största källa och antal åtgärder svarar på olika frågor. Några konkreta åtgärder mot den största källan kan vara mer användbara än många vaga som missar den.",
+      "guideLead": "Klimatplantydlighet, Största källan och Klimatplansåtgärder svarar på olika frågor. Några konkreta åtgärder mot den största källan kan vara mer användbara än många vaga som missar den.",
       "guide": {
         "actionDetail": {
-          "label": "Åtgärdsdetalj",
+          "label": "Klimatplantydlighet",
           "body": "Hur fullständigt planens åtgärder är beskrivna (vem / vad / när / hur). Högre betyder mer komplett formulering i snitt — inte större klimatpåverkan."
         },
         "biggestSource": {
-          "label": "Träff mot största källa",
+          "label": "Största källan",
           "body": "Om vi hittat åtgärder för sektorn som dominerar lokala utsläpp, och om den sektorn också har en stor del av planens kartlagda åtgärder."
         },
         "actionsFound": {
-          "label": "Åtgärder hittade",
+          "label": "Klimatplansåtgärder",
           "body": "Antal unika klimatrelaterade åtgärder efter sammanslagning av liknande. Endast volym — fler är inte automatiskt bättre."
         }
       },
       "axes": {
-        "actionDetail": "Åtgärdsdetalj",
-        "biggestSource": "Träff mot största källa",
-        "actionsFound": "Åtgärder hittade"
+        "actionDetail": "Klimatplantydlighet",
+        "biggestSource": "Största källan",
+        "actionsFound": "Klimatplansåtgärder"
       },
       "focus": {
         "match": "Ja",
@@ -1370,9 +1370,9 @@
         "when": "När",
         "how": "Hur"
       },
-      "actionDetailTitle": "Planens åtgärdsdetalj",
-      "biggestSourceTitle": "Träff mot största källa",
-      "actionsFoundTitle": "Åtgärder hittade",
+      "actionDetailTitle": "Klimatplantydlighet",
+      "biggestSourceTitle": "Största källan",
+      "actionsFoundTitle": "Klimatplansåtgärder",
       "actionsFoundLead": "Unika klimatrelaterade åtgärder i utdraget. {{themes}} tydligt namngivna klimatteman matchades.",
       "actionsUnit": "åtgärder",
       "sectors": {
@@ -2081,21 +2081,21 @@
           "belowString": "är på väg att missa Parisavtalet"
         },
         "planActionDetail": {
-          "label": "Åtgärdsdetalj",
+          "label": "Klimatplantydlighet",
           "description": "Hur komplett åtgärderna i planen är specificerade",
           "detailedDescription": "Genomsnittlig kompletthet för vem / vad / när / hur över unika klimatåtgärder (0–100). Mäter formulering, inte ambition eller effekt. Stage-prototyp — begränsad täckning.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag ännu"
         },
         "biggestSourceFit": {
-          "label": "Träff mot största källa",
+          "label": "Största källan",
           "description": "Tar planen tag i den största utsläppssektorn?",
           "detailedDescription": "Om utdragna åtgärder täcker kommunens största kartlagda utsläppssektor. Kartskala: Ja = 1, Delvis = 0.5, Inte riktigt = 0. Räknar åtgärder, inte hur mycket varje skulle minska. Stage-prototyp.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag ännu"
         },
         "actionsFound": {
-          "label": "Åtgärder hittade",
+          "label": "Klimatplansåtgärder",
           "description": "Unika klimatrelaterade åtgärder i planutdraget",
           "detailedDescription": "Antal unika klimatrelaterade åtgärder efter sammanslagning. Endast volym — fler är inte automatiskt bättre. Stage-prototyp med begränsad täckning.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
@@ -2215,21 +2215,21 @@
           "belowString": "saknar en klimatplan"
         },
         "planActionDetail": {
-          "label": "Åtgärdsdetalj",
+          "label": "Klimatplantydlighet",
           "description": "Hur komplett åtgärderna i planen är specificerade",
           "detailedDescription": "Genomsnittlig kompletthet för vem / vad / när / hur över unika klimatåtgärder (0–100). Mäter formulering, inte ambition eller effekt. Stage-prototyp — begränsad täckning.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag ännu"
         },
         "biggestSourceFit": {
-          "label": "Träff mot största källa",
+          "label": "Största källan",
           "description": "Tar planen tag i den största utsläppssektorn?",
           "detailedDescription": "Om utdragna åtgärder täcker kommunens största kartlagda utsläppssektor. Kartskala: Ja = 1, Delvis = 0.5, Inte riktigt = 0. Räknar åtgärder, inte hur mycket varje skulle minska. Stage-prototyp.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag ännu"
         },
         "actionsFound": {
-          "label": "Åtgärder hittade",
+          "label": "Klimatplansåtgärder",
           "description": "Unika klimatrelaterade åtgärder i planutdraget",
           "detailedDescription": "Antal unika klimatrelaterade åtgärder efter sammanslagning. Endast volym — fler är inte automatiskt bättre. Stage-prototyp med begränsad täckning.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
