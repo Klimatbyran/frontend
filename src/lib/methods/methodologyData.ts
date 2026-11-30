@@ -67,6 +67,11 @@ export const getRelatedMethods = (methodId: string): MethodType[] => {
 };
 
 // Function to get all methods as a flat array
-export const getAllMethods = (): MethodType[] => {
-  return Object.values(methodologySections).flat();
+export const getAllMethods = (options?: {
+  includeStageOnly?: boolean;
+}): MethodType[] => {
+  const includeStageOnly = options?.includeStageOnly ?? true;
+  return Object.values(methodologySections)
+    .flat()
+    .filter((method) => includeStageOnly || !method.stageOnly);
 };

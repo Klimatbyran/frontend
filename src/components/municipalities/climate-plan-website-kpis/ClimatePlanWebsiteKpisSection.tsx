@@ -105,9 +105,7 @@ function SlotBars({ place }: { place: ClimatePlanWebsiteKpiPlace }) {
             <div className="h-2 flex-1 overflow-hidden rounded-full bg-black-1">
               <div
                 className="h-full rounded-full bg-blue-3/70"
-                style={{
-                  width: `${row.max === 0 ? 0 : (pts / row.max) * 100}%`,
-                }}
+                style={{ width: `${(pts / row.max) * 100}%` }}
               />
             </div>
             <div className="w-16 text-right text-xs tabular-nums text-grey">
@@ -169,22 +167,15 @@ export function ClimatePlanWebsiteKpisSection({
 
   if (!place) {
     return (
-      <section className="rounded-level-2 bg-black-2 px-5 py-6 md:px-7">
-        <Text variant="h3">
-          {t("municipalityDetailPage.climatePlanWebsiteKpis.title")}
-        </Text>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-grey">
-          {t("municipalityDetailPage.climatePlanWebsiteKpis.noData")}
-        </p>
-        <p className="mt-3 text-sm text-grey">
-          <LocalizedLink
-            to="/methodology?view=climatePlanContentKpis"
-            className="text-blue-3 underline-offset-2 hover:underline"
-          >
-            {t("municipalityDetailPage.climatePlanWebsiteKpis.methodLink")}
-          </LocalizedLink>
-        </p>
-      </section>
+      <p className="text-sm text-grey">
+        {t("municipalityDetailPage.climatePlanWebsiteKpis.noData")}{" "}
+        <LocalizedLink
+          to="/methodology?view=climatePlanContentKpis"
+          className="text-blue-3 underline-offset-2 hover:underline"
+        >
+          {t("municipalityDetailPage.climatePlanWebsiteKpis.methodLink")}
+        </LocalizedLink>
+      </p>
     );
   }
 

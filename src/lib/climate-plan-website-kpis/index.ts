@@ -29,17 +29,3 @@ export type {
   StrengthTriangleModel,
 } from "./strengthTriangle";
 
-export const CLIMATE_PLAN_WEBSITE_KPI_KEYS = [
-  "planActionDetail",
-  "biggestSourceFit",
-  "actionsFound",
-] as const;
-
-export type ClimatePlanWebsiteKpiKey =
-  (typeof CLIMATE_PLAN_WEBSITE_KPI_KEYS)[number];
-
-export function isClimatePlanWebsiteKpiKey(
-  key: string,
-): key is ClimatePlanWebsiteKpiKey {
-  return (CLIMATE_PLAN_WEBSITE_KPI_KEYS as readonly string[]).includes(key);
-}
