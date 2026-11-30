@@ -28,8 +28,8 @@ function TriangleSvg({ model }: { model: StrengthTriangleModel }) {
 
   return (
     <svg
-      viewBox="0 0 100 100"
-      className="mx-auto aspect-square w-full max-w-[280px]"
+      viewBox="-8 -6 116 112"
+      className="mx-auto aspect-square w-full max-w-[300px]"
       role="img"
       aria-label={t(
         "municipalityDetailPage.climatePlanWebsiteKpis.triangleAria",
