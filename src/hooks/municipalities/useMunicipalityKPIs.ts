@@ -7,18 +7,11 @@ import { useQuery } from "@tanstack/react-query";
 import { buildMunicipalityKpiDefinitions } from "./municipalityKpiDefinitions";
 import { buildClimatePlanWebsiteMunicipalityKpis } from "./climatePlanWebsiteKpiDefinitions";
 import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
-import {
-  CLIMATE_PLAN_WEBSITE_KPI_PLACES,
-  municipalityOverviewFromPlace,
-} from "@/lib/climate-plan-website-kpis";
+import { climatePlanWebsiteKpiOverview } from "@/lib/climate-plan-website-kpis";
 
 export type MunicipalityData = Awaited<
   ReturnType<typeof getMunicipalitiesKPIs>
->[number] & {
-  planActionDetail?: number | null;
-  biggestSourceFit?: number | null;
-  actionsFound?: number | null;
-};
+>[number];
 
 export function useMunicipalityKPIs(options?: { enabled?: boolean }) {
   const {
@@ -33,28 +26,20 @@ export function useMunicipalityKPIs(options?: { enabled?: boolean }) {
 
   const municipalitiesData: MunicipalityData[] = useMemo(() => {
     if (!stagingFeatureFlagEnabled()) {
-      return municipalitiesKPI as MunicipalityData[];
+      return municipalitiesKPI.map(
+        ({
+          planActionDetail,
+          biggestSourceFit,
+          actionsFound,
+          ...municipality
+        }) => municipality,
+      );
     }
 
-    const overlay = new Map(
-      CLIMATE_PLAN_WEBSITE_KPI_PLACES.map((place) => [
-        place.name,
-        municipalityOverviewFromPlace(place),
-      ]),
-    );
-
-    return (municipalitiesKPI as MunicipalityData[]).map((municipality) => {
-      const extra = overlay.get(municipality.name);
-      if (!extra) {
-        return {
-          ...municipality,
-          planActionDetail: null,
-          biggestSourceFit: null,
-          actionsFound: null,
-        };
-      }
-      return { ...municipality, ...extra };
-    });
+    return municipalitiesKPI.map((municipality) => ({
+      ...municipality,
+      ...climatePlanWebsiteKpiOverview(municipality),
+    }));
   }, [municipalitiesKPI]);
 
   return {

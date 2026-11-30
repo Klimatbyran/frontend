@@ -2,7 +2,8 @@ import { useTranslation } from "react-i18next";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 import {
-  getClimatePlanWebsiteKpiPlace,
+  climatePlanWebsiteKpiPlaceFromContent,
+  type ClimatePlanContent,
   type ClimatePlanWebsiteKpiPlace,
   type FocusMatchVerdict,
 } from "@/lib/climate-plan-website-kpis";
@@ -161,15 +162,15 @@ function ReadingGuide() {
 }
 
 export function ClimatePlanWebsiteKpisSection({
-  municipalityName,
+  content,
 }: {
-  municipalityName: string;
+  content: ClimatePlanContent | null | undefined;
 }) {
   const { t } = useTranslation();
-  const place = getClimatePlanWebsiteKpiPlace(municipalityName);
 
-  if (!place) return null;
+  if (!content) return null;
 
+  const place = climatePlanWebsiteKpiPlaceFromContent(content);
   const focusLabel = t(focusLabelKey(place.biggestSourceFit));
 
   return (
