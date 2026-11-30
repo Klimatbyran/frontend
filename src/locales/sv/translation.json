@@ -1328,14 +1328,12 @@
     "climatePlanWebsiteKpis": {
       "title": "Vad klimatplanen säger",
       "lead": "Tre oberoende avläsningar av planutdraget: hur specificerade åtgärderna är, om de träffar den största lokala utsläppskällan, och hur många unika åtgärder vi hittat. Ingen ensam betyder att planen är bra eller effektiv.",
-      "noData": "Vi har ännu inget poängsatt klimatplansutdrag för den här kommunen. Täckningen är begränsad medan utdrag granskas.",
       "methodLink": "Läs metodanteckningarna",
       "earlyEstimate": "Tidig uppskattning — temamärkning är ofullständig",
       "strengthEyebrow": "Styrkeöversikt",
       "strengthTitle": "Tre vyer av samma plan — inte ett kvalitetspoäng",
       "strengthLead": "Varje axel är en egen signal. En stor triangel betyder inte att planen är effektiv; en liten betyder inte att den misslyckas.",
       "triangleAria": "Triangeldiagram för åtgärdsdetalj, träff mot största källa och antal åtgärder",
-      "volume": "volym",
       "guideEyebrow": "Läsguide",
       "guideTitle": "Så läser du de tre vyerna tillsammans",
       "guideLead": "Klimatplantydlighet, Största källan och Klimatplansåtgärder svarar på olika frågor. Några konkreta åtgärder mot den största källan kan vara mer användbara än många vaga som missar den.",
@@ -1373,13 +1371,16 @@
       "actionDetailTitle": "Klimatplantydlighet",
       "biggestSourceTitle": "Största källan",
       "actionsFoundTitle": "Klimatplansåtgärder",
-      "actionsFoundLead": "Unika klimatrelaterade åtgärder i utdraget. {{themes}} tydligt namngivna klimatteman matchades.",
-      "actionsUnit": "åtgärder",
       "sectors": {
         "afolu": "Jordbruk och markanvändning",
         "buildings": "Byggnader",
         "energy": "Energi"
-      }
+      },
+      "actionsCount_one": "{{count}} åtgärd",
+      "actionsCount_other": "{{count}} åtgärder",
+      "volumeCaption": "· volym",
+      "actionsFoundLead_one": "Unika klimatrelaterade åtgärder i utdraget. {{count}} tydligt namngivet klimattema matchades.",
+      "actionsFoundLead_other": "Unika klimatrelaterade åtgärder i utdraget. {{count}} tydligt namngivna klimatteman matchades."
     }
   },
   "sector": {

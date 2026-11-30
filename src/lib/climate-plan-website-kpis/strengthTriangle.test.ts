@@ -3,6 +3,7 @@ import {
   VOLUME_AXIS_FULL_AT,
   buildStrengthTriangleModel,
   buildRegionClimatePlanWebsiteKpis,
+  labelLines,
   normalizeActionDetailStrength,
   normalizeActionsFoundStrength,
   normalizeBiggestSourceStrength,
@@ -24,7 +25,20 @@ describe("climate plan website KPI helpers", () => {
     });
     expect(model.axes).toHaveLength(3);
     expect(model.axes[0]?.display).toBe("85/100");
-    expect(model.axes[2]?.volumeOnly).toBe(true);
+    expect(model.axes[2]?.display).toBe("3");
+  });
+
+  it("splits long multi-word corner labels onto two lines", () => {
+    expect(labelLines("Clarity")).toEqual(["Clarity"]);
+    expect(labelLines("Largest-source focus")).toEqual([
+      "Largest-source",
+      "focus",
+    ]);
+    expect(labelLines("Climate Plan Clarity")).toEqual([
+      "Climate Plan",
+      "Clarity",
+    ]);
+    expect(labelLines("Klimatplantydlighet")).toEqual(["Klimatplantydlighet"]);
   });
 
   it("rolls municipality fixtures up to Västerbottens län", () => {

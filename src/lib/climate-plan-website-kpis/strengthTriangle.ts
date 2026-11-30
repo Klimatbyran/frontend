@@ -13,12 +13,10 @@ export type StrengthTriangleAxis = {
   labelKey: string;
   display: string;
   strength: number | null;
-  volumeOnly?: boolean;
 };
 
 export type StrengthTriangleModel = {
   axes: [StrengthTriangleAxis, StrengthTriangleAxis, StrengthTriangleAxis];
-  hasAnyStrength: boolean;
 };
 
 export function focusMatchMapValue(verdict: FocusMatchVerdict): number | null {
@@ -87,14 +85,19 @@ export function buildStrengthTriangleModel(input: {
         "municipalityDetailPage.climatePlanWebsiteKpis.axes.actionsFound",
       display: String(input.uniqueMeasureCount),
       strength: actionsFound,
-      volumeOnly: true,
     },
   ];
 
-  return {
-    axes,
-    hasAnyStrength: axes.some((axis) => axis.strength != null),
-  };
+  return { axes };
+}
+
+/** Split long corner labels so they stay readable in the SVG. */
+export function labelLines(label: string): string[] {
+  const words = label.trim().split(/\s+/);
+  if (words.length <= 1 || label.length <= 14) return [label];
+  if (words.length === 2) return words;
+  const mid = Math.ceil(words.length / 2);
+  return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
 }
 
 export const TRIANGLE_VERTICES = [
@@ -103,10 +106,12 @@ export const TRIANGLE_VERTICES = [
   { x: 8, y: 88 },
 ] as const;
 
+export const TRIANGLE_CENTER = { x: 50, y: 61.333 } as const;
+
 export function pointOnSpoke(
   vertexIndex: 0 | 1 | 2,
   strength: number,
-  center = { x: 50, y: 61.333 },
+  center: { x: number; y: number } = TRIANGLE_CENTER,
 ): { x: number; y: number } {
   const t = Math.min(1, Math.max(0, strength));
   const vertex = TRIANGLE_VERTICES[vertexIndex];

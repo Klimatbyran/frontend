@@ -2,7 +2,10 @@ import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { methodologySections } from "@/lib/methods/methodologyData";
+import {
+  isMethodVisible,
+  methodologySections,
+} from "@/lib/methods/methodologyData";
 import { useScreenSize } from "@/hooks/useScreenSize";
 import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
 
@@ -63,9 +66,8 @@ export function MethodologyNavigation({
             {expandedCategories.includes(category) && (
               <ul className="pl-4 pb-2 animate-slideDown">
                 {methods
-                  .filter(
-                    (method) =>
-                      !method.stageOnly || stagingFeatureFlagEnabled(),
+                  .filter((method) =>
+                    isMethodVisible(method, stagingFeatureFlagEnabled()),
                   )
                   .map((method) => (
                     <li key={method.id}>

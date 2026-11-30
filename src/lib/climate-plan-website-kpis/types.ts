@@ -6,7 +6,6 @@ export type ClimatePlanSectorRow = {
   labelKey: string;
   emissionShare: number;
   measureCount: number;
-  addressed: boolean;
 };
 
 /** Per-municipality stage fixture for climate-plan content KPIs. */
@@ -23,13 +22,9 @@ export type ClimatePlanWebsiteKpiPlace = {
     when: number | null;
     how: number | null;
   };
-  fullSpecShare: number | null;
-  directWordingShare: number | null;
   biggestSourceFit: FocusMatchVerdict;
   /** Choropleth encoding: match=1, partial=0.5, miss=0, else null. */
   biggestSourceMapValue: number | null;
-  gapShare: number | null;
-  largestSectorId: string | null;
   sectorRows: ClimatePlanSectorRow[];
   actionsFound: number;
   exactTefCount: number;

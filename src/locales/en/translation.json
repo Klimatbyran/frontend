@@ -1281,14 +1281,12 @@
     "climatePlanWebsiteKpis": {
       "title": "What the climate plan says",
       "lead": "Three independent reads of the plan extract: how specified the actions are, whether they engage the biggest local emission source, and how many unique actions we found. None alone means the plan is good or effective.",
-      "noData": "We do not yet have a scored climate-plan extract for this municipality. Coverage is limited while extracts are reviewed.",
       "methodLink": "Read the method notes",
       "earlyEstimate": "Early estimate — theme labelling is incomplete",
       "strengthEyebrow": "Strength snapshot",
       "strengthTitle": "Three views of the same plan — not one quality score",
       "strengthLead": "Each spoke is an independent signal. A large triangle does not mean the plan is effective; a small one does not mean it fails.",
       "triangleAria": "Three-axis diagram for action detail, biggest-source fit, and actions found",
-      "volume": "volume",
       "guideEyebrow": "Reading guide",
       "guideTitle": "How to read these three views together",
       "guideLead": "Climate Plan Clarity, Largest-source focus, and Climate Plan Actions answer different questions. A few concrete actions aimed at the largest emission source can be more useful than many vague actions that miss it.",
@@ -1326,13 +1324,16 @@
       "actionDetailTitle": "Climate Plan Clarity",
       "biggestSourceTitle": "Largest-source focus",
       "actionsFoundTitle": "Climate Plan Actions",
-      "actionsFoundLead": "Unique climate-related actions in the extract. {{themes}} clearly named climate themes matched.",
-      "actionsUnit": "actions",
       "sectors": {
         "afolu": "Agriculture & land use",
         "buildings": "Buildings",
         "energy": "Energy"
-      }
+      },
+      "actionsCount_one": "{{count}} action",
+      "actionsCount_other": "{{count}} actions",
+      "volumeCaption": "· volume",
+      "actionsFoundLead_one": "Unique climate-related actions in the extract. {{count}} clearly named climate theme matched.",
+      "actionsFoundLead_other": "Unique climate-related actions in the extract. {{count}} clearly named climate themes matched."
     }
   },
   "sector": {

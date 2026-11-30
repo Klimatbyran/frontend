@@ -17,10 +17,12 @@ export {
   buildStrengthTriangleModel,
   focusMatchMapValue,
   guideRingPoints,
+  labelLines,
   normalizeActionDetailStrength,
   normalizeActionsFoundStrength,
   normalizeBiggestSourceStrength,
   strengthPolygonPoints,
+  TRIANGLE_CENTER,
   TRIANGLE_VERTICES,
 } from "./strengthTriangle";
 export type {

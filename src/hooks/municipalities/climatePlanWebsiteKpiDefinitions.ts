@@ -47,6 +47,7 @@ export function buildClimatePlanWebsiteMunicipalityKpis(
       ),
       nullValues: t("municipalities.list.kpis.actionsFound.nullValues"),
       higherIsBetter: true,
+      volumeOnly: true,
     },
   ];
 }
@@ -93,6 +94,7 @@ export function buildClimatePlanWebsiteRegionKpis(
       ),
       nullValues: t("regions.list.kpis.actionsFound.nullValues"),
       higherIsBetter: true,
+      volumeOnly: true,
     },
   ];
 }

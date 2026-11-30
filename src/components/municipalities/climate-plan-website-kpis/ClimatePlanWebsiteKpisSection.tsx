@@ -32,7 +32,7 @@ function Meter({ score }: { score: number | null }) {
     <div className="space-y-2">
       <div
         className={cn(
-          "text-5xl font-medium tabular-nums leading-none md:text-6xl",
+          "text-4xl font-medium tabular-nums leading-none sm:text-5xl md:text-6xl",
           score == null
             ? "text-grey"
             : score >= 70
@@ -44,7 +44,7 @@ function Meter({ score }: { score: number | null }) {
       >
         {score == null ? "—" : Math.round(score)}
         {score != null ? (
-          <span className="text-xl font-normal text-grey">/100</span>
+          <span className="text-lg font-normal text-grey sm:text-xl">/100</span>
         ) : null}
       </div>
       <div className="h-2.5 overflow-hidden rounded-full bg-black-1">
@@ -100,15 +100,18 @@ function SlotBars({ place }: { place: ClimatePlanWebsiteKpiPlace }) {
       {rows.map((row) => {
         const pts = row.points ?? 0;
         return (
-          <div key={row.key} className="flex items-center gap-3 text-sm">
-            <div className="w-14 text-grey">{row.label}</div>
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-black-1">
+          <div
+            key={row.key}
+            className="flex items-center gap-2 text-sm sm:gap-3"
+          >
+            <div className="w-12 shrink-0 text-grey sm:w-14">{row.label}</div>
+            <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-black-1">
               <div
                 className="h-full rounded-full bg-blue-3/70"
                 style={{ width: `${(pts / row.max) * 100}%` }}
               />
             </div>
-            <div className="w-16 text-right text-xs tabular-nums text-grey">
+            <div className="w-12 shrink-0 text-right text-xs tabular-nums text-grey sm:w-16">
               {row.points == null ? "—" : `${pts.toFixed(1)}`}
             </div>
           </div>
@@ -122,7 +125,7 @@ function ReadingGuide() {
   const { t } = useTranslation();
   const points = ["actionDetail", "biggestSource", "actionsFound"] as const;
   return (
-    <section className="space-y-3 rounded-level-2 bg-black-2 px-5 py-4 md:px-7">
+    <section className="space-y-3 rounded-level-2 bg-black-2 px-4 py-4 sm:px-5 md:px-7">
       <div>
         <p className="text-xs uppercase tracking-wide text-grey">
           {t("municipalityDetailPage.climatePlanWebsiteKpis.guideEyebrow")}
@@ -165,19 +168,7 @@ export function ClimatePlanWebsiteKpisSection({
   const { t } = useTranslation();
   const place = getClimatePlanWebsiteKpiPlace(municipalityName);
 
-  if (!place) {
-    return (
-      <p className="text-sm text-grey">
-        {t("municipalityDetailPage.climatePlanWebsiteKpis.noData")}{" "}
-        <LocalizedLink
-          to="/methodology?view=climatePlanContentKpis"
-          className="text-blue-3 underline-offset-2 hover:underline"
-        >
-          {t("municipalityDetailPage.climatePlanWebsiteKpis.methodLink")}
-        </LocalizedLink>
-      </p>
-    );
-  }
+  if (!place) return null;
 
   const focusLabel = t(focusLabelKey(place.biggestSourceFit));
 
@@ -206,8 +197,8 @@ export function ClimatePlanWebsiteKpisSection({
 
       <ReadingGuide />
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="space-y-4 rounded-level-2 bg-black-2 px-5 py-5 md:px-7">
+      <div className="grid gap-6 md:grid-cols-2">
+        <section className="min-w-0 space-y-4 rounded-level-2 bg-black-2 px-4 py-5 sm:px-5 md:px-7">
           <h3 className="text-lg font-medium text-white">
             {t(
               "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailTitle",
@@ -217,7 +208,7 @@ export function ClimatePlanWebsiteKpisSection({
           <SlotBars place={place} />
         </section>
 
-        <section className="space-y-4 rounded-level-2 bg-black-2 px-5 py-5 md:px-7">
+        <section className="min-w-0 space-y-4 rounded-level-2 bg-black-2 px-4 py-5 sm:px-5 md:px-7">
           <div>
             <h3 className="text-lg font-medium text-white">
               {t(
@@ -226,7 +217,7 @@ export function ClimatePlanWebsiteKpisSection({
             </h3>
             <p
               className={cn(
-                "mt-2 text-3xl font-medium",
+                "mt-2 text-2xl font-medium sm:text-3xl",
                 focusValueClass(place.biggestSourceFit),
               )}
             >
@@ -237,13 +228,14 @@ export function ClimatePlanWebsiteKpisSection({
             {place.sectorRows.map((row) => (
               <li
                 key={row.sectorId}
-                className="flex items-center justify-between gap-3 text-sm"
+                className="flex items-start justify-between gap-3 text-sm"
               >
-                <span className="text-white">{t(row.labelKey)}</span>
-                <span className="tabular-nums text-grey">
-                  {Math.round(row.emissionShare * 100)}% · {row.measureCount}{" "}
+                <span className="min-w-0 text-white">{t(row.labelKey)}</span>
+                <span className="shrink-0 text-right tabular-nums text-grey">
+                  {Math.round(row.emissionShare * 100)}% ·{" "}
                   {t(
-                    "municipalityDetailPage.climatePlanWebsiteKpis.actionsUnit",
+                    "municipalityDetailPage.climatePlanWebsiteKpis.actionsCount",
+                    { count: row.measureCount },
                   )}
                 </span>
               </li>
@@ -252,16 +244,16 @@ export function ClimatePlanWebsiteKpisSection({
         </section>
       </div>
 
-      <section className="rounded-level-2 bg-black-2 px-5 py-5 md:px-7">
+      <section className="rounded-level-2 bg-black-2 px-4 py-5 sm:px-5 md:px-7">
         <h3 className="text-lg font-medium text-white">
           {t("municipalityDetailPage.climatePlanWebsiteKpis.actionsFoundTitle")}
         </h3>
-        <p className="mt-2 text-5xl font-medium tabular-nums text-orange-2">
+        <p className="mt-2 text-4xl font-medium tabular-nums text-orange-2 sm:text-5xl">
           {place.actionsFound}
         </p>
         <p className="mt-2 max-w-2xl text-sm text-grey">
           {t("municipalityDetailPage.climatePlanWebsiteKpis.actionsFoundLead", {
-            themes: place.exactTefCount,
+            count: place.exactTefCount,
           })}
         </p>
         <p className="mt-3 text-sm text-grey">

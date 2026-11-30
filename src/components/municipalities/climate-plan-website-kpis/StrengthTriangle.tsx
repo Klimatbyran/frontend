@@ -1,20 +1,30 @@
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import {
+  TRIANGLE_CENTER,
   TRIANGLE_VERTICES,
   buildStrengthTriangleModel,
   guideRingPoints,
+  labelLines,
   strengthPolygonPoints,
   type FocusMatchVerdict,
+  type StrengthTriangleAxisId,
   type StrengthTriangleModel,
 } from "@/lib/climate-plan-website-kpis";
 
-const AXIS_COLORS = ["text-blue-3", "text-green-3", "text-orange-2"] as const;
+const AXIS_STYLE: Record<
+  StrengthTriangleAxisId,
+  { text: string; bar: string }
+> = {
+  actionDetail: { text: "text-blue-3", bar: "bg-blue-3/80" },
+  biggestSource: { text: "text-green-3", bar: "bg-green-3/80" },
+  actionsFound: { text: "text-orange-2", bar: "bg-orange-2/80" },
+};
 
 const LABEL_ANCHORS = [
   { x: 50, y: 2, anchor: "middle" as const },
-  { x: 98, y: 96, anchor: "end" as const },
-  { x: 2, y: 96, anchor: "start" as const },
+  { x: 98, y: 104, anchor: "end" as const },
+  { x: 2, y: 104, anchor: "start" as const },
 ];
 
 function TriangleSvg({ model }: { model: StrengthTriangleModel }) {
@@ -28,8 +38,8 @@ function TriangleSvg({ model }: { model: StrengthTriangleModel }) {
 
   return (
     <svg
-      viewBox="-8 -6 116 112"
-      className="mx-auto aspect-square w-full max-w-[300px]"
+      viewBox="0 -8 100 120"
+      className="mx-auto w-full max-w-[260px] sm:max-w-[300px]"
       role="img"
       aria-label={t(
         "municipalityDetailPage.climatePlanWebsiteKpis.triangleAria",
@@ -47,8 +57,8 @@ function TriangleSvg({ model }: { model: StrengthTriangleModel }) {
       {TRIANGLE_VERTICES.map((vertex, index) => (
         <line
           key={`spoke-${index}`}
-          x1={50}
-          y1={61.333}
+          x1={TRIANGLE_CENTER.x}
+          y1={TRIANGLE_CENTER.y}
           x2={vertex.x}
           y2={vertex.y}
           className="stroke-black-1"
@@ -63,23 +73,28 @@ function TriangleSvg({ model }: { model: StrengthTriangleModel }) {
       />
       {LABEL_ANCHORS.map((anchor, index) => {
         const axis = model.axes[index]!;
+        const lines = labelLines(t(axis.labelKey));
+        const startY = lines.length > 1 ? anchor.y - 2.2 : anchor.y;
         return (
           <text
             key={axis.id}
             x={anchor.x}
-            y={anchor.y}
+            y={startY}
             textAnchor={anchor.anchor}
-            className={cn("fill-current text-[4.2px]", AXIS_COLORS[index])}
+            className={cn(
+              "fill-current text-[4.8px] font-medium",
+              AXIS_STYLE[axis.id].text,
+            )}
           >
-            <tspan x={anchor.x} dy="0" className="font-medium">
-              {t(axis.labelKey)}
-            </tspan>
-            <tspan x={anchor.x} dy="5.2" className="fill-grey text-[3.6px]">
-              {axis.display}
-              {axis.volumeOnly
-                ? ` · ${t("municipalityDetailPage.climatePlanWebsiteKpis.volume")}`
-                : ""}
-            </tspan>
+            {lines.map((line, lineIndex) => (
+              <tspan
+                key={`${axis.id}-${lineIndex}`}
+                x={anchor.x}
+                dy={lineIndex === 0 ? 0 : 5.2}
+              >
+                {line}
+              </tspan>
+            ))}
           </text>
         );
       })}
@@ -111,7 +126,7 @@ export function ClimatePlanStrengthTriangle({
   return (
     <section
       className={cn(
-        "space-y-4 rounded-level-2 bg-black-2 px-5 py-5 md:px-7",
+        "space-y-4 rounded-level-2 bg-black-2 px-4 py-5 sm:px-5 md:px-7",
         className,
       )}
     >
@@ -127,10 +142,10 @@ export function ClimatePlanStrengthTriangle({
         </p>
       </div>
 
-      <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,280px)_1fr]">
+      <div className="grid items-center gap-5 md:grid-cols-[minmax(0,280px)_1fr]">
         <TriangleSvg model={model} />
-        <ul className="space-y-3">
-          {model.axes.map((axis, index) => (
+        <ul className="w-full min-w-0 space-y-3">
+          {model.axes.map((axis) => (
             <li
               key={axis.id}
               className="rounded-level-2 bg-black-1/60 px-3.5 py-3"
@@ -138,13 +153,20 @@ export function ClimatePlanStrengthTriangle({
               <div className="flex items-baseline justify-between gap-3">
                 <span
                   className={cn(
-                    "text-sm font-medium",
-                    AXIS_COLORS[index] ?? "text-white",
+                    "min-w-0 text-sm font-medium",
+                    AXIS_STYLE[axis.id].text,
                   )}
                 >
                   {t(axis.labelKey)}
+                  {axis.id === "actionsFound" ? (
+                    <span className="ml-1.5 text-xs font-normal text-grey">
+                      {t(
+                        "municipalityDetailPage.climatePlanWebsiteKpis.volumeCaption",
+                      )}
+                    </span>
+                  ) : null}
                 </span>
-                <span className="text-sm tabular-nums text-white">
+                <span className="shrink-0 text-sm tabular-nums text-white">
                   {axis.display}
                 </span>
               </div>
@@ -152,11 +174,7 @@ export function ClimatePlanStrengthTriangle({
                 <div
                   className={cn(
                     "h-full rounded-full",
-                    index === 0
-                      ? "bg-blue-3/80"
-                      : index === 1
-                        ? "bg-green-3/80"
-                        : "bg-orange-2/80",
+                    AXIS_STYLE[axis.id].bar,
                     axis.strength == null && "bg-grey",
                   )}
                   style={{

@@ -34,6 +34,10 @@ describe("climate plan website KPI definitions", () => {
       "biggestSourceFit",
       "actionsFound",
     ]);
+    const actions = buildClimatePlanWebsiteMunicipalityKpis(t).find(
+      (kpi) => kpi.key === "actionsFound",
+    );
+    expect(actions?.volumeOnly).toBe(true);
   });
 
   it("appends stage KPIs only when the staging flag is on", () => {

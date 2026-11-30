@@ -159,7 +159,7 @@ export function RegionalOverviewPage() {
       }
       bestList={
         !displayKPI.isBoolean &&
-        displayKPI.key !== "actionsFound" && (
+        !displayKPI.volumeOnly && (
           <TerritoryInsightsPanel
             entities={regionsAsEntities}
             selectedKPI={displayKPI}
@@ -172,7 +172,7 @@ export function RegionalOverviewPage() {
       }
       worstList={
         !displayKPI.isBoolean &&
-        displayKPI.key !== "actionsFound" && (
+        !displayKPI.volumeOnly && (
           <TerritoryInsightsPanel
             entities={regionsAsEntities}
             selectedKPI={displayKPI}

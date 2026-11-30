@@ -54,6 +54,12 @@ export const getMethodById = (id: string): MethodType | undefined => {
   return undefined;
 };
 
+/** Stage-only methods are visible only when `includeStageOnly` is true. */
+export const isMethodVisible = (
+  method: MethodType,
+  includeStageOnly: boolean,
+): boolean => includeStageOnly || !method.stageOnly;
+
 // Function to get related methods
 export const getRelatedMethods = (methodId: string): MethodType[] => {
   const method = getMethodById(methodId);
@@ -70,8 +76,8 @@ export const getRelatedMethods = (methodId: string): MethodType[] => {
 export const getAllMethods = (options?: {
   includeStageOnly?: boolean;
 }): MethodType[] => {
-  const includeStageOnly = options?.includeStageOnly ?? true;
+  const includeStageOnly = options?.includeStageOnly ?? false;
   return Object.values(methodologySections)
     .flat()
-    .filter((method) => includeStageOnly || !method.stageOnly);
+    .filter((method) => isMethodVisible(method, includeStageOnly));
 };

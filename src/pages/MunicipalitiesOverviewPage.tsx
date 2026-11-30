@@ -172,7 +172,7 @@ export function MunicipalitiesOverviewPage() {
       }
       bestList={
         !displayKPI.isBoolean &&
-        displayKPI.key !== "actionsFound" && (
+        !displayKPI.volumeOnly && (
           <TerritoryInsightsPanel
             entities={municipalities}
             selectedKPI={displayKPI}
@@ -185,7 +185,7 @@ export function MunicipalitiesOverviewPage() {
       }
       worstList={
         !displayKPI.isBoolean &&
-        displayKPI.key !== "actionsFound" && (
+        !displayKPI.volumeOnly && (
           <TerritoryInsightsPanel
             entities={municipalities}
             selectedKPI={displayKPI}
