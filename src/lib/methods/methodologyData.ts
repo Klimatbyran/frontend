@@ -4,6 +4,8 @@ export type MethodType = {
   id: string;
   relatedMethods?: string[];
   category: string;
+  /** When true, only listed on localhost / stage hosts. */
+  stageOnly?: boolean;
 };
 
 export type MethodologySectionType = {
@@ -27,6 +29,11 @@ export const methodologySections: MethodologySectionType = {
     },
     { id: "sources", category: "municipalityAndRegion" },
     { id: "municipalityKPIs", category: "municipalityAndRegion" },
+    {
+      id: "climatePlanContentKpis",
+      category: "municipalityAndRegion",
+      stageOnly: true,
+    },
   ],
   nation: [{ id: "nationEmissionsLayers", category: "nation" }],
   company: [

@@ -1,5 +1,11 @@
 import { useState, useMemo } from "react";
-import { ArrowDownCircle, Leaf } from "lucide-react";
+import {
+  ArrowDownCircle,
+  Leaf,
+  ListChecks,
+  Crosshair,
+  ClipboardList,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { FeatureCollection } from "geojson";
 import { useNavigate } from "react-router-dom";
@@ -32,6 +38,9 @@ import { isMeetsParisKpiKey } from "@/utils/ui/colors";
 const REGION_KPI_ICONS: Record<string, React.ReactNode> = {
   historicalEmissionChangePercent: <ArrowDownCircle className="w-4 h-4" />,
   meetsParis: <Leaf className="w-4 h-4" />,
+  planActionDetail: <ListChecks className="w-4 h-4" />,
+  biggestSourceFit: <Crosshair className="w-4 h-4" />,
+  actionsFound: <ClipboardList className="w-4 h-4" />,
 };
 
 export function RegionalOverviewPage() {
@@ -65,6 +74,9 @@ export function RegionalOverviewPage() {
         emissions: null,
         historicalEmissionChangePercent: region.historicalEmissionChangePercent,
         meetsParis: region.meetsParis,
+        planActionDetail: region.planActionDetail ?? null,
+        biggestSourceFit: region.biggestSourceFit ?? null,
+        actionsFound: region.actionsFound ?? null,
       })),
     [regionsData],
   );

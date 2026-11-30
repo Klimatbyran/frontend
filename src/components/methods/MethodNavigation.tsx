@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { methodologySections } from "@/lib/methods/methodologyData";
 import { useScreenSize } from "@/hooks/useScreenSize";
+import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
 
 interface MethodologyNavigationProps {
   selectedMethod: string;
@@ -61,23 +62,28 @@ export function MethodologyNavigation({
 
             {expandedCategories.includes(category) && (
               <ul className="pl-4 pb-2 animate-slideDown">
-                {methods.map((method) => (
-                  <li key={method.id}>
-                    <button
-                      onClick={() => navigate(`?view=${method.id}`)}
-                      className={`w-full p-2 my-0.5 text-left text-sm rounded-lg transition-colors duration-200 ${
-                        selectedMethod === method.id
-                          ? "bg-black-1 text-blue-3 font-medium"
-                          : "text-grey hover:bg-black-1 hover:text-white"
-                      }`}
-                      aria-current={
-                        selectedMethod === method.id ? "page" : undefined
-                      }
-                    >
-                      {t(`methodsPage.${category}.${method.id}.title`)}
-                    </button>
-                  </li>
-                ))}
+                {methods
+                  .filter(
+                    (method) =>
+                      !method.stageOnly || stagingFeatureFlagEnabled(),
+                  )
+                  .map((method) => (
+                    <li key={method.id}>
+                      <button
+                        onClick={() => navigate(`?view=${method.id}`)}
+                        className={`w-full p-2 my-0.5 text-left text-sm rounded-lg transition-colors duration-200 ${
+                          selectedMethod === method.id
+                            ? "bg-black-1 text-blue-3 font-medium"
+                            : "text-grey hover:bg-black-1 hover:text-white"
+                        }`}
+                        aria-current={
+                          selectedMethod === method.id ? "page" : undefined
+                        }
+                      >
+                        {t(`methodsPage.${category}.${method.id}.title`)}
+                      </button>
+                    </li>
+                  ))}
               </ul>
             )}
           </li>

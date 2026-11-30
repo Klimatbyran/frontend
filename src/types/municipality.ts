@@ -27,6 +27,10 @@ export type Municipality = {
   sectorEmissions?: SectorEmissionsByYear;
   politicalRule: string[];
   politicalKSO: string;
+  /** Stage-only climate-plan content KPIs (Website visuals v2). */
+  planActionDetail?: number | null;
+  biggestSourceFit?: number | null;
+  actionsFound?: number | null;
 } & EmissionsData;
 
 // Detailed municipality type from API

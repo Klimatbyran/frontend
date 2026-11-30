@@ -41,6 +41,8 @@ import { Seo } from "@/components/SEO/Seo";
 import { generateMunicipalitySeoMeta } from "@/utils/seo/entitySeo";
 import { getSeoForRoute } from "@/seo/routes";
 import { getEntityDetailPath } from "@/utils/routing";
+import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
+import { ClimatePlanWebsiteKpisSection } from "@/components/municipalities/climate-plan-website-kpis/ClimatePlanWebsiteKpisSection";
 
 function MunicipalityLinkCards({
   municipality,
@@ -293,6 +295,10 @@ export function MunicipalityDetailPage() {
           requirementsInProcurement={requirementsInProcurement}
           t={t}
         />
+
+        {stagingFeatureFlagEnabled() ? (
+          <ClimatePlanWebsiteKpisSection municipalityName={municipality.name} />
+        ) : null}
 
         <DetailSection
           title={t("municipalityDetailPage.sustainableTransport")}
