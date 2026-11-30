@@ -1024,6 +1024,69 @@
             "link": "https://docs.google.com/spreadsheets/d/1EdHUa49HJZn0rXqM-6tChdim4TJzXnwA/edit#gid=1040317160"
           }
         }
+      },
+      "climatePlanContentKpis": {
+        "title": "Klimatplanens innehålls-KPI:er",
+        "description": "Hur vi skattar åtgärdsdetalj, träff mot största källa och antal åtgärder",
+        "paragraph1": "Vi poängsätter hur komplett varje analyserad klimatåtgärd är beskriven — vem som ansvarar, vad som ska göras, när och hur. Det primära talet är ett medelvärde över unika åtgärder. Separat redovisar vi om planen träffar den största lokala utsläppskällan och hur många unika åtgärder utdraget innehåller. Inget av dessa mått mäter ambition, klimatpåverkan eller leveranssannolikhet.",
+        "methodVersion": "v2.1-slots-primary-2026-03",
+        "version": "Metodversion {{version}}",
+        "whatItMeasuresTitle": "Vad det mäter",
+        "whatItMeasures": [
+          "Hur ofta åtgärdstexten har identifierbar vem / vad / när / hur-detalj.",
+          "Om planen har åtgärder för sektorn som dominerar lokala utsläpp.",
+          "Hur många unika åtgärder utdraget innehåller."
+        ],
+        "whatItDoesNotTitle": "Vad det inte mäter",
+        "whatItDoesNotMeasure": [
+          "Om planen är tillräckligt ambitiös.",
+          "Om åtgärderna minskar utsläppen tillräckligt, eller alls.",
+          "Om fler åtgärder är bättre."
+        ],
+        "readingTitle": "Så läser du de tre vyerna tillsammans",
+        "readingLead": "Klimatplantydlighet, Största källan och Klimatplansåtgärder svarar på olika frågor. Föredra färre, väl specificerade åtgärder mot den största källan framför många ospecificerade som missar den.",
+        "readingPoints": [
+          {
+            "label": "Klimatplantydlighet",
+            "body": "Hur fullständigt planens åtgärder är beskrivna (vem / vad / när / hur). Högre betyder mer komplett formulering i snitt — inte större klimatpåverkan."
+          },
+          {
+            "label": "Största källan",
+            "body": "Om vi hittat åtgärder för sektorn som dominerar lokala utsläpp, och om den sektorn också har en stor del av planens kartlagda åtgärder."
+          },
+          {
+            "label": "Klimatplansåtgärder",
+            "body": "Antal unika klimatrelaterade åtgärder efter sammanslagning. Endast volym."
+          }
+        ],
+        "biggestSourceMethod": "Med territoriella utsläpp i sex kartlagda sektorer identifierar vi den största. Inga åtgärder där → Inte riktigt. Några åtgärder, men sektorn är inte bland toppantalen eller under 25 % av planens åtgärder → Delvis. Bland toppantalen och ≥25 % → Ja.",
+        "stepsTitle": "Så beräknas åtgärdsdetalj",
+        "steps": [
+          {
+            "title": "1. Utgå från unika åtgärder",
+            "body": "Vi använder klimatrelaterade åtgärder som redan extraherats från kommunens plan. Liknande åtaganden slås ihop uppströms."
+          },
+          {
+            "title": "2. Markera vem / vad / när / hur",
+            "body": "Varje fält är binärt: ifyllt om icke-tomt och inte platshållaren “none”."
+          },
+          {
+            "title": "3. Kräv ett identifierbart vad",
+            "body": "Om vad saknas blir poängen 0 även om övriga fält är ifyllda."
+          },
+          {
+            "title": "4. Bygg primärpoängen",
+            "body": "Per åtgärd: 100 × (0,35·vad + 0,25·hur + 0,20·vem + 0,20·när). Kommuntalet är det oviktade medelvärdet över unika åtgärder."
+          }
+        ],
+        "caveatsTitle": "Förbehåll",
+        "caveats": [
+          "Extraktionskvalitet kan få konkreta åtgärder att se vaga ut.",
+          "Vem/vad/när/hur är modellparafraser, inte ordagranna citat.",
+          "Tydlig formulering ≠ effektiv åtgärd; vag formulering ≠ oambitiös plan.",
+          "Antal åtgärder är volym, inte kvalitet.",
+          "Täckningen är långt under alla 290 kommuner medan utdrag granskas."
+        ]
       }
     }
   },
@@ -1261,26 +1324,83 @@
     "electricCarChange": "Ökning av andel elbilar",
     "electricCarsPerChargePoint": "Elbilar per laddpunkt",
     "noChargePoints": "Saknar laddpunkter",
-    "bicycleMetrePerCapita": "Cykelvägsmeter per invånare"
+    "bicycleMetrePerCapita": "Cykelvägsmeter per invånare",
+    "climatePlanWebsiteKpis": {
+      "title": "Vad klimatplanen säger",
+      "lead": "Tre oberoende avläsningar av planutdraget: hur specificerade åtgärderna är, om de träffar den största lokala utsläppskällan, och hur många unika åtgärder vi hittat. Ingen ensam betyder att planen är bra eller effektiv.",
+      "methodLink": "Läs metodanteckningarna",
+      "earlyEstimate": "Tidig uppskattning — temamärkning är ofullständig",
+      "strengthEyebrow": "Styrkeöversikt",
+      "strengthTitle": "Tre vyer av samma plan — inte ett kvalitetspoäng",
+      "strengthLead": "Varje axel är en egen signal. En stor triangel betyder inte att planen är effektiv; en liten betyder inte att den misslyckas.",
+      "triangleAria": "Triangeldiagram för åtgärdsdetalj, träff mot största källa och antal åtgärder",
+      "guideEyebrow": "Läsguide",
+      "guideTitle": "Så läser du de tre vyerna tillsammans",
+      "guideLead": "Klimatplantydlighet, Största källan och Klimatplansåtgärder svarar på olika frågor. Några konkreta åtgärder mot den största källan kan vara mer användbara än många vaga som missar den.",
+      "guide": {
+        "actionDetail": {
+          "label": "Klimatplantydlighet",
+          "body": "Hur fullständigt planens åtgärder är beskrivna (vem / vad / när / hur). Högre betyder mer komplett formulering i snitt — inte större klimatpåverkan."
+        },
+        "biggestSource": {
+          "label": "Största källan",
+          "body": "Om vi hittat åtgärder för sektorn som dominerar lokala utsläpp, och om den sektorn också har en stor del av planens kartlagda åtgärder."
+        },
+        "actionsFound": {
+          "label": "Klimatplansåtgärder",
+          "body": "Antal unika klimatrelaterade åtgärder efter sammanslagning av liknande. Endast volym — fler är inte automatiskt bättre."
+        }
+      },
+      "axes": {
+        "actionDetail": "Klimatplantydlighet",
+        "biggestSource": "Största källan",
+        "actionsFound": "Klimatplansåtgärder"
+      },
+      "focus": {
+        "match": "Ja",
+        "partial": "Delvis",
+        "miss": "Inte riktigt",
+        "not-assessable": "Otillräcklig data"
+      },
+      "slots": {
+        "who": "Vem",
+        "what": "Vad",
+        "when": "När",
+        "how": "Hur"
+      },
+      "actionDetailTitle": "Klimatplantydlighet",
+      "biggestSourceTitle": "Största källan",
+      "actionsFoundTitle": "Klimatplansåtgärder",
+      "sectors": {
+        "afolu": "Jordbruk och markanvändning",
+        "buildings": "Byggnader",
+        "energy": "Energi"
+      },
+      "actionsCount_one": "{{count}} åtgärd",
+      "actionsCount_other": "{{count}} åtgärder",
+      "volumeCaption": "· volym",
+      "actionsFoundLead_one": "Unika klimatrelaterade åtgärder i utdraget. {{count}} tydligt namngivet klimattema matchades.",
+      "actionsFoundLead_other": "Unika klimatrelaterade åtgärder i utdraget. {{count}} tydligt namngivna klimatteman matchades."
+    }
   },
   "sector": {
     "energy": {
       "name": "Energi",
-      "title": "Energi\u00ADsektorn",
+      "title": "Energi­sektorn",
       "industryGroups": {
         "energy": "Energi"
       }
     },
     "materials": {
       "name": "Material",
-      "title": "Material\u00ADsektorn",
+      "title": "Material­sektorn",
       "industryGroups": {
         "materials": "Material"
       }
     },
     "industrials": {
       "name": "Industri",
-      "title": "Industri\u00ADsektorn",
+      "title": "Industri­sektorn",
       "industryGroups": {
         "capitalGoods": "Kapitalvaror",
         "commercialProfessionalServices": "Kommersiella och professionella tjänster",
@@ -1289,7 +1409,7 @@
     },
     "consumerDiscretionary": {
       "name": "Sällanköpsvaror",
-      "title": "Sällanköpsvaru\u00ADsektorn",
+      "title": "Sällanköpsvaru­sektorn",
       "industryGroups": {
         "automobilesComponents": "Bilar och komponenter",
         "consumerDurablesApparel": "Konsumentvaror och kläder",
@@ -1299,7 +1419,7 @@
     },
     "consumerStaples": {
       "name": "Dagligvaror",
-      "title": "Dagligvaru\u00ADsektorn",
+      "title": "Dagligvaru­sektorn",
       "industryGroups": {
         "consumerStaplesDistributionRetail": "Distribution och detaljhandel för dagligvaror",
         "foodBeverageTobacco": "Livsmedel, drycker och tobak",
@@ -1308,7 +1428,7 @@
     },
     "healthCare": {
       "name": "Hälsovård",
-      "title": "Hälsovårds\u00ADsektorn",
+      "title": "Hälsovårds­sektorn",
       "industryGroups": {
         "healthCareEquipmentServices": "Medicinteknisk utrustning och vårdtjänster",
         "pharmaceuticalsBiotechnologyLifeSciences": "Läkemedel, bioteknik och life sciences"
@@ -1316,7 +1436,7 @@
     },
     "financials": {
       "name": "Finans",
-      "title": "Finans\u00ADsektorn",
+      "title": "Finans­sektorn",
       "industryGroups": {
         "banks": "Banker",
         "financialServices": "Finansiella tjänster",
@@ -1334,7 +1454,7 @@
     },
     "communicationServices": {
       "name": "Kommunikation",
-      "title": "Kommunikations\u00ADsektorn",
+      "title": "Kommunikations­sektorn",
       "industryGroups": {
         "telecommunicationServices": "Telekommunikationstjänster",
         "mediaEntertainment": "Media och underhållning"
@@ -1342,14 +1462,14 @@
     },
     "utilities": {
       "name": "Kraftförsörjning",
-      "title": "Kraftförsörjnings\u00ADsektorn",
+      "title": "Kraftförsörjnings­sektorn",
       "industryGroups": {
         "utilities": "Kraftförsörjning"
       }
     },
     "realEstate": {
       "name": "Fastigheter",
-      "title": "Fastighets\u00ADsektorn",
+      "title": "Fastighets­sektorn",
       "industryGroups": {
         "equityRealEstateInvestmentTrustsReits": "Equity Real Estate Investment Trusts (REITs)",
         "realEstateManagementDevelopment": "Fastighetsförvaltning och fastighetsutveckling"
@@ -1960,6 +2080,27 @@
           "nullValues": "Okänt",
           "aboveString": "är på väg att klara Parisavtalet",
           "belowString": "är på väg att missa Parisavtalet"
+        },
+        "planActionDetail": {
+          "label": "Klimatplantydlighet",
+          "description": "Hur komplett åtgärderna i planen är specificerade",
+          "detailedDescription": "Genomsnittlig kompletthet för vem / vad / när / hur över unika klimatåtgärder (0–100). Mäter formulering, inte ambition eller effekt. Stage-prototyp — begränsad täckning.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag ännu"
+        },
+        "biggestSourceFit": {
+          "label": "Största källan",
+          "description": "Tar planen tag i den största utsläppssektorn?",
+          "detailedDescription": "Om utdragna åtgärder täcker kommunens största kartlagda utsläppssektor. Kartskala: Ja = 1, Delvis = 0.5, Inte riktigt = 0. Räknar åtgärder, inte hur mycket varje skulle minska. Stage-prototyp.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag ännu"
+        },
+        "actionsFound": {
+          "label": "Klimatplansåtgärder",
+          "description": "Unika klimatrelaterade åtgärder i planutdraget",
+          "detailedDescription": "Antal unika klimatrelaterade åtgärder efter sammanslagning. Endast volym — fler är inte automatiskt bättre. Stage-prototyp med begränsad täckning.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag ännu"
         }
       },
       "insights": {
@@ -2073,6 +2214,27 @@
           "hasPlanSince": "Antog klimatplan {{year}}",
           "aboveString": "har en klimatplan",
           "belowString": "saknar en klimatplan"
+        },
+        "planActionDetail": {
+          "label": "Klimatplantydlighet",
+          "description": "Hur komplett åtgärderna i planen är specificerade",
+          "detailedDescription": "Genomsnittlig kompletthet för vem / vad / när / hur över unika klimatåtgärder (0–100). Mäter formulering, inte ambition eller effekt. Stage-prototyp — begränsad täckning.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag ännu"
+        },
+        "biggestSourceFit": {
+          "label": "Största källan",
+          "description": "Tar planen tag i den största utsläppssektorn?",
+          "detailedDescription": "Om utdragna åtgärder täcker kommunens största kartlagda utsläppssektor. Kartskala: Ja = 1, Delvis = 0.5, Inte riktigt = 0. Räknar åtgärder, inte hur mycket varje skulle minska. Stage-prototyp.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag ännu"
+        },
+        "actionsFound": {
+          "label": "Klimatplansåtgärder",
+          "description": "Unika klimatrelaterade åtgärder i planutdraget",
+          "detailedDescription": "Antal unika klimatrelaterade åtgärder efter sammanslagning. Endast volym — fler är inte automatiskt bättre. Stage-prototyp med begränsad täckning.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag ännu"
         }
       },
       "insights": {

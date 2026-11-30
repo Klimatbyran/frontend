@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { PageSEO } from "@/components/SEO/PageSEO";
 import { getAllMethods } from "@/lib/methods/methodologyData";
 import { useScreenSize } from "@/hooks/useScreenSize";
+import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
 
 export function MethodsPage() {
   const { t } = useTranslation();
@@ -44,7 +45,9 @@ export function MethodsPage() {
   }, [location.search]);
 
   const matchMethodWithSearchQuery = (searchQuery: string) => {
-    const allMethods = getAllMethods();
+    const allMethods = getAllMethods({
+      includeStageOnly: stagingFeatureFlagEnabled(),
+    });
     const validMethodIds = allMethods.map((method) => method.id);
 
     if (validMethodIds.includes(searchQuery)) {

@@ -6,6 +6,9 @@ import {
   FileCheck,
   Zap,
   ArrowUpCircle,
+  ListChecks,
+  Crosshair,
+  ClipboardList,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -50,6 +53,9 @@ const MUNICIPALITY_KPI_ICONS: Record<string, React.ReactNode> = {
   electricCarChangePercent: <ArrowUpCircle className="w-4 h-4" />,
   electricVehiclePerChargePoints: <Zap className="w-4 h-4" />,
   bicycleMetrePerCapita: <ArrowUpCircle className="w-4 h-4" />,
+  planActionDetail: <ListChecks className="w-4 h-4" />,
+  biggestSourceFit: <Crosshair className="w-4 h-4" />,
+  actionsFound: <ClipboardList className="w-4 h-4" />,
 };
 
 export function MunicipalitiesOverviewPage() {
@@ -165,7 +171,8 @@ export function MunicipalitiesOverviewPage() {
         />
       }
       bestList={
-        !displayKPI.isBoolean && (
+        !displayKPI.isBoolean &&
+        !displayKPI.volumeOnly && (
           <TerritoryInsightsPanel
             entities={municipalities}
             selectedKPI={displayKPI}
@@ -177,7 +184,8 @@ export function MunicipalitiesOverviewPage() {
         )
       }
       worstList={
-        !displayKPI.isBoolean && (
+        !displayKPI.isBoolean &&
+        !displayKPI.volumeOnly && (
           <TerritoryInsightsPanel
             entities={municipalities}
             selectedKPI={displayKPI}

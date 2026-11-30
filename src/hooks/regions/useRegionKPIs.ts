@@ -4,6 +4,9 @@ import { useTranslation } from "react-i18next";
 import { getRegionsKPIs } from "@/lib/api";
 import { KPIValue } from "@/types/rankings";
 import { Region } from "@/types/region";
+import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
+import { buildClimatePlanWebsiteRegionKpis } from "@/hooks/municipalities/climatePlanWebsiteKpiDefinitions";
+import { buildRegionClimatePlanWebsiteKpis } from "@/lib/climate-plan-website-kpis";
 
 type ApiRegionKPI = {
   region: string;
@@ -15,13 +18,28 @@ export type RegionKPIData = {
   name: string;
   historicalEmissionChangePercent: number | null;
   meetsParis: boolean | null;
+  planActionDetail?: number | null;
+  biggestSourceFit?: number | null;
+  actionsFound?: number | null;
 };
 
-const normalizeRegion = (region: ApiRegionKPI): RegionKPIData => {
-  return {
+const normalizeRegion = (
+  region: ApiRegionKPI,
+  overlay: ReturnType<typeof buildRegionClimatePlanWebsiteKpis>,
+  includeWebsiteKpis: boolean,
+): RegionKPIData => {
+  const base: RegionKPIData = {
     name: region.region,
     historicalEmissionChangePercent: region.historicalEmissionChangePercent,
     meetsParis: region.meetsParis,
+  };
+  if (!includeWebsiteKpis) return base;
+  const extra = overlay.get(region.region);
+  return {
+    ...base,
+    planActionDetail: extra?.planActionDetail ?? null,
+    biggestSourceFit: extra?.biggestSourceFit ?? null,
+    actionsFound: extra?.actionsFound ?? null,
   };
 };
 
@@ -37,9 +55,15 @@ export function useRegionsKPIs(options?: { enabled?: boolean }) {
     enabled: options?.enabled ?? true,
   });
 
-  const normalizedRegions = (regionsKPI as ApiRegionKPI[]).map((region) =>
-    normalizeRegion(region),
-  );
+  const normalizedRegions = useMemo(() => {
+    const includeWebsiteKpis = stagingFeatureFlagEnabled();
+    const overlay = includeWebsiteKpis
+      ? buildRegionClimatePlanWebsiteKpis()
+      : new Map();
+    return (regionsKPI as ApiRegionKPI[]).map((region) =>
+      normalizeRegion(region, overlay, includeWebsiteKpis),
+    );
+  }, [regionsKPI]);
 
   return {
     regions: normalizedRegions.map((region) => region.name),
@@ -52,8 +76,8 @@ export function useRegionsKPIs(options?: { enabled?: boolean }) {
 export const useRegionalKPIs = (): KPIValue<Region>[] => {
   const { t } = useTranslation();
 
-  return useMemo(
-    () => [
+  return useMemo(() => {
+    const base: KPIValue<Region>[] = [
       {
         label: t("regions.list.kpis.historicalEmissionChangePercent.label"),
         key: "historicalEmissionChangePercent",
@@ -87,7 +111,8 @@ export const useRegionalKPIs = (): KPIValue<Region>[] => {
         source: "regions.list.kpis.meetsParis.source",
         sourceUrls: ["https://nationellaemissionsdatabasen.smhi.se/"],
       },
-    ],
-    [t],
-  );
+    ];
+    if (!stagingFeatureFlagEnabled()) return base;
+    return [...base, ...buildClimatePlanWebsiteRegionKpis(t)];
+  }, [t]);
 };
