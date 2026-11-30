@@ -28,4 +28,3 @@ export type {
   StrengthTriangleAxisId,
   StrengthTriangleModel,
 } from "./strengthTriangle";
-
