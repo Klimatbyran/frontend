@@ -29,9 +29,7 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     );
 
     expect(
-      screen.getByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.title",
-      ),
+      screen.getByText("municipalityDetailPage.climatePlanWebsiteKpis.title"),
     ).toBeInTheDocument();
     expect(screen.getByText("85")).toBeInTheDocument();
     expect(
@@ -49,9 +47,7 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     );
 
     expect(
-      screen.getByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.noData",
-      ),
+      screen.getByText("municipalityDetailPage.climatePlanWebsiteKpis.noData"),
     ).toBeInTheDocument();
   });
 });

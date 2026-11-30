@@ -1,9 +1,5 @@
 /** Focus match verdict for biggest-source fit (Website visuals v2). */
-export type FocusMatchVerdict =
-  | "match"
-  | "partial"
-  | "miss"
-  | "not-assessable";
+export type FocusMatchVerdict = "match" | "partial" | "miss" | "not-assessable";
 
 export type ClimatePlanSectorRow = {
   sectorId: string;

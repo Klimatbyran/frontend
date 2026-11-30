@@ -68,7 +68,8 @@ export function buildStrengthTriangleModel(input: {
   const axes: StrengthTriangleModel["axes"] = [
     {
       id: "actionDetail",
-      labelKey: "municipalityDetailPage.climatePlanWebsiteKpis.axes.actionDetail",
+      labelKey:
+        "municipalityDetailPage.climatePlanWebsiteKpis.axes.actionDetail",
       display:
         actionDetail == null ? "—" : `${Math.round(actionDetail * 100)}/100`,
       strength: actionDetail,
@@ -82,7 +83,8 @@ export function buildStrengthTriangleModel(input: {
     },
     {
       id: "actionsFound",
-      labelKey: "municipalityDetailPage.climatePlanWebsiteKpis.axes.actionsFound",
+      labelKey:
+        "municipalityDetailPage.climatePlanWebsiteKpis.axes.actionsFound",
       display: String(input.uniqueMeasureCount),
       strength: actionsFound,
       volumeOnly: true,

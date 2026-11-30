@@ -26,7 +26,9 @@ describe("climate plan website KPI definitions", () => {
     const t = ((key: string) => key) as unknown as Parameters<
       typeof buildClimatePlanWebsiteMunicipalityKpis
     >[0];
-    const keys = buildClimatePlanWebsiteMunicipalityKpis(t).map((kpi) => kpi.key);
+    const keys = buildClimatePlanWebsiteMunicipalityKpis(t).map(
+      (kpi) => kpi.key,
+    );
     expect(keys).toEqual([
       "planActionDetail",
       "biggestSourceFit",
@@ -37,14 +39,14 @@ describe("climate plan website KPI definitions", () => {
   it("appends stage KPIs only when the staging flag is on", () => {
     stagingMock.mockReturnValue(false);
     const { result: prod } = renderHook(() => useMunicipalityKPIDefinitions());
-    expect(
-      prod.current.some((kpi) => kpi.key === "planActionDetail"),
-    ).toBe(false);
+    expect(prod.current.some((kpi) => kpi.key === "planActionDetail")).toBe(
+      false,
+    );
 
     stagingMock.mockReturnValue(true);
     const { result: stage } = renderHook(() => useMunicipalityKPIDefinitions());
-    expect(
-      stage.current.some((kpi) => kpi.key === "planActionDetail"),
-    ).toBe(true);
+    expect(stage.current.some((kpi) => kpi.key === "planActionDetail")).toBe(
+      true,
+    );
   });
 });

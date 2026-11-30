@@ -138,7 +138,10 @@ function ReadingGuide() {
       </div>
       <div className="grid gap-3 md:grid-cols-3">
         {points.map((point) => (
-          <div key={point} className="rounded-level-2 bg-black-1/60 px-3.5 py-3">
+          <div
+            key={point}
+            className="rounded-level-2 bg-black-1/60 px-3.5 py-3"
+          >
             <div className="text-sm font-medium text-white">
               {t(
                 `municipalityDetailPage.climatePlanWebsiteKpis.guide.${point}.label`,

@@ -54,7 +54,9 @@ export const ClimatePlanContentKpisContent = () => {
             </div>
           ))}
         </div>
-        <p className="mt-4 text-sm text-grey">{t(`${base}.biggestSourceMethod`)}</p>
+        <p className="mt-4 text-sm text-grey">
+          {t(`${base}.biggestSourceMethod`)}
+        </p>
       </ContentSection>
 
       <ContentSection title={t(`${base}.stepsTitle`)}>
