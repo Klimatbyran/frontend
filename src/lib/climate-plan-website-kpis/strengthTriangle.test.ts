@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   VOLUME_AXIS_FULL_AT,
   buildStrengthTriangleModel,
-  buildRegionClimatePlanWebsiteKpis,
   climatePlanSectorLabelKey,
   climatePlanWebsiteKpiOverview,
   climatePlanWebsiteKpiPlaceFromContent,
@@ -42,45 +41,6 @@ describe("climate plan website KPI helpers", () => {
       "Clarity",
     ]);
     expect(labelLines("Klimatplantydlighet")).toEqual(["Klimatplantydlighet"]);
-  });
-
-  it("rolls municipality overview rows up to regions", () => {
-    const regions = buildRegionClimatePlanWebsiteKpis([
-      {
-        region: "Västerbottens län",
-        planActionDetail: 85,
-        biggestSourceFit: 1,
-        actionsFound: 3,
-      },
-      {
-        region: "Västerbottens län",
-        planActionDetail: 55,
-        biggestSourceFit: 0,
-        actionsFound: 1,
-      },
-      {
-        region: "Västerbottens län",
-        planActionDetail: 100,
-        biggestSourceFit: 0,
-        actionsFound: 2,
-      },
-      {
-        region: "Västerbottens län",
-        planActionDetail: null,
-        biggestSourceFit: null,
-        actionsFound: null,
-      },
-      { region: "Stockholms län" },
-    ]);
-    const vasterbotten = regions.get("Västerbottens län");
-    expect(vasterbotten?.actionsFound).toBe(6);
-    expect(vasterbotten?.planActionDetail).toBeCloseTo(80);
-    expect(vasterbotten?.biggestSourceFit).toBeCloseTo(1 / 3);
-    expect(regions.get("Stockholms län")).toEqual({
-      planActionDetail: null,
-      biggestSourceFit: null,
-      actionsFound: null,
-    });
   });
 
   it("normalizes missing overview fields to null", () => {

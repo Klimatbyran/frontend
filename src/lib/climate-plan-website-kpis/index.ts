@@ -10,11 +10,7 @@ export {
   climatePlanSectorLabelKey,
   climatePlanWebsiteKpiPlaceFromContent,
 } from "./content";
-export {
-  buildRegionClimatePlanWebsiteKpis,
-  climatePlanWebsiteKpiOverview,
-} from "./rollup";
-export type { MunicipalityClimatePlanOverviewRow } from "./rollup";
+export { climatePlanWebsiteKpiOverview } from "./rollup";
 export {
   VOLUME_AXIS_FULL_AT,
   buildStrengthTriangleModel,
