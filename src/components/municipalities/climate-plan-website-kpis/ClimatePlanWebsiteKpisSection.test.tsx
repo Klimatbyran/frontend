@@ -90,6 +90,31 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("85")).toBeInTheDocument();
     expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailQuestion",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailCaveat",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceQuestion",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.actionsFoundCaveat",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailLearnMore",
+      ),
+    ).toBeInTheDocument();
+    expect(
       screen.getAllByText(
         "municipalityDetailPage.climatePlanWebsiteKpis.focus.match",
       ).length,

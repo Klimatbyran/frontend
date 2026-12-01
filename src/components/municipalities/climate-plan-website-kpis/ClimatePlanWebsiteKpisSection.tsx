@@ -177,6 +177,28 @@ function ReadingGuide() {
   );
 }
 
+function KpiLearnMore({
+  summaryKey,
+  bodyKeys,
+}: {
+  summaryKey: string;
+  bodyKeys: readonly string[];
+}) {
+  const { t } = useTranslation();
+  return (
+    <details className="rounded-level-2 border border-black-1 bg-black-1/40 px-3.5 py-3">
+      <summary className="cursor-pointer select-none text-sm text-white">
+        {t(summaryKey)}
+      </summary>
+      <div className="mt-2 space-y-2 text-xs leading-relaxed text-grey">
+        {bodyKeys.map((key) => (
+          <p key={key}>{t(key)}</p>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 /** Validate website-v2 emission bars + action counts; stacks cleanly on mobile. */
 function SectorEmissionBars({ rows }: { rows: ClimatePlanSectorRow[] }) {
   const { t } = useTranslation();
@@ -514,13 +536,33 @@ export function ClimatePlanWebsiteKpisSection({
 
       <div className="grid gap-6 md:grid-cols-2">
         <section className="min-w-0 space-y-4 rounded-level-2 bg-black-2 px-4 py-5 sm:px-5 md:px-7">
-          <h3 className="text-lg font-medium text-white">
-            {t(
-              "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailTitle",
-            )}
-          </h3>
+          <div>
+            <h3 className="text-lg font-medium text-white">
+              {t(
+                "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailTitle",
+              )}
+            </h3>
+            <p className="mt-1 text-sm text-white">
+              {t(
+                "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailQuestion",
+              )}
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-grey">
+              {t(
+                "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailCaveat",
+              )}
+            </p>
+          </div>
           <Meter score={place.planActionDetail} />
           <SlotBars place={place} />
+          <KpiLearnMore
+            summaryKey="municipalityDetailPage.climatePlanWebsiteKpis.actionDetailLearnMore"
+            bodyKeys={[
+              "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailLearnMoreBody1",
+              "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailLearnMoreBody2",
+              "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailLearnMoreBody3",
+            ]}
+          />
         </section>
 
         <section className="min-w-0 space-y-4 rounded-level-2 bg-black-2 px-4 py-5 sm:px-5 md:px-7">
@@ -530,6 +572,11 @@ export function ClimatePlanWebsiteKpisSection({
                 "municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceTitle",
               )}
             </h3>
+            <p className="mt-1 text-sm text-white">
+              {t(
+                "municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceQuestion",
+              )}
+            </p>
             <p
               className={cn(
                 "mt-2 text-2xl font-medium sm:text-3xl",
@@ -540,6 +587,13 @@ export function ClimatePlanWebsiteKpisSection({
             </p>
           </div>
           <SectorEmissionBars rows={place.sectorRows} />
+          <KpiLearnMore
+            summaryKey="municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceLearnMore"
+            bodyKeys={[
+              "municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceLearnMoreBody1",
+              "municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceLearnMoreBody2",
+            ]}
+          />
         </section>
       </div>
 
@@ -554,6 +608,11 @@ export function ClimatePlanWebsiteKpisSection({
           {t("municipalityDetailPage.climatePlanWebsiteKpis.actionsFoundLead", {
             count: place.exactTefCount,
           })}
+        </p>
+        <p className="mt-2 max-w-2xl text-sm text-grey">
+          {t(
+            "municipalityDetailPage.climatePlanWebsiteKpis.actionsFoundCaveat",
+          )}
         </p>
         <p className="mt-3 text-sm text-grey">
           <LocalizedLink
