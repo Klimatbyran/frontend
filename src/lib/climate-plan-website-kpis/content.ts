@@ -1,7 +1,4 @@
-import type {
-  ClimatePlanContent,
-  ClimatePlanWebsiteKpiPlace,
-} from "./types";
+import type { ClimatePlanContent, ClimatePlanWebsiteKpiPlace } from "./types";
 
 export type CatalogueSectorId =
   ClimatePlanContent["catalogueMeasures"][number]["sectors"][number];
