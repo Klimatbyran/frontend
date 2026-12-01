@@ -1,6 +1,5 @@
 import type {
   ClimatePlanContent,
-  ClimatePlanSectorId,
   ClimatePlanWebsiteKpiPlace,
 } from "./types";
 
