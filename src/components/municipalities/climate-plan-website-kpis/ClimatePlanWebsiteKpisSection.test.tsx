@@ -135,7 +135,7 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("expands the plan catalogue to actions found by sector", () => {
+  it("expands the plan catalogue with transport selected by default", () => {
     render(
       <MemoryRouter>
         <ClimatePlanWebsiteKpisSection content={UMEA_CONTENT} />
@@ -153,17 +153,28 @@ describe("ClimatePlanWebsiteKpisSection", () => {
         "municipalityDetailPage.climatePlanWebsiteKpis.catalogueBySector",
       ),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("tab", {
+        name: /municipalityDetailPage.climatePlanWebsiteKpis.sectors.transport/,
+      }),
+    ).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("Buy electric buses")).toBeInTheDocument();
     expect(screen.getByText("diesel bus → electric bus")).toBeInTheDocument();
     expect(screen.getByText("Promote cycling")).toBeInTheDocument();
     expect(screen.getByText("car → bike")).toBeInTheDocument();
+    expect(
+      screen.queryByText("Expand district heating"),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("tab", {
+        name: /municipalityDetailPage.climatePlanWebsiteKpis.sectors.energy/,
+      }),
+    );
+
     expect(screen.getByText("Expand district heating")).toBeInTheDocument();
     expect(screen.getByText("oil → district heat")).toBeInTheDocument();
-    expect(
-      screen.getAllByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.activityShiftLabel",
-      ).length,
-    ).toBeGreaterThan(0);
+    expect(screen.queryByText("Buy electric buses")).not.toBeInTheDocument();
   });
 
   it("flags provisional content as an early estimate", () => {
