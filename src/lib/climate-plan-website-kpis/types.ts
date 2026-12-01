@@ -18,9 +18,10 @@ export type ClimatePlanSectorRow = ClimatePlanContent["sectorRows"][number] & {
 /** UI shape for the municipality detail section: API content plus sector labels. */
 export type ClimatePlanWebsiteKpiPlace = Omit<
   ClimatePlanContent,
-  "sectorRows"
+  "sectorRows" | "catalogueMeasures"
 > & {
   sectorRows: ClimatePlanSectorRow[];
+  catalogueMeasures: NonNullable<ClimatePlanContent["catalogueMeasures"]>;
 };
 
 export type ClimatePlanWebsiteKpiOverview = {

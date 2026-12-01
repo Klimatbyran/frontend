@@ -9,7 +9,10 @@ export type {
 export {
   climatePlanSectorLabelKey,
   climatePlanWebsiteKpiPlaceFromContent,
+  groupCatalogueMeasuresBySector,
+  slotFilled,
 } from "./content";
+export type { CatalogueSectorId, ClimatePlanCatalogueMeasure } from "./content";
 export { climatePlanWebsiteKpiOverview } from "./rollup";
 export {
   VOLUME_AXIS_FULL_AT,

@@ -20,6 +20,35 @@ const UMEA_CONTENT: ClimatePlanContent = {
   ],
   actionsFound: 3,
   exactTefCount: 3,
+  catalogueMeasures: [
+    {
+      text: "Buy electric buses",
+      who: "Tekniska förvaltningen",
+      what: "fleet replacement",
+      when: "2027",
+      how: "procurement",
+      sectors: ["transport"],
+      activityShifts: ["diesel bus → electric bus"],
+    },
+    {
+      text: "Promote cycling",
+      who: "none",
+      what: "cycling",
+      when: "none",
+      how: "none",
+      sectors: ["transport"],
+      activityShifts: ["car → bike"],
+    },
+    {
+      text: "Expand district heating",
+      who: "municipality",
+      what: "district heating",
+      when: "2030",
+      how: "investment",
+      sectors: ["energy"],
+      activityShifts: ["oil → district heat"],
+    },
+  ],
   methodVersion: "website-visuals-v2",
 };
 
@@ -124,16 +153,17 @@ describe("ClimatePlanWebsiteKpisSection", () => {
         "municipalityDetailPage.climatePlanWebsiteKpis.catalogueBySector",
       ),
     ).toBeInTheDocument();
+    expect(screen.getByText("Buy electric buses")).toBeInTheDocument();
+    expect(screen.getByText("diesel bus → electric bus")).toBeInTheDocument();
+    expect(screen.getByText("Promote cycling")).toBeInTheDocument();
+    expect(screen.getByText("car → bike")).toBeInTheDocument();
+    expect(screen.getByText("Expand district heating")).toBeInTheDocument();
+    expect(screen.getByText("oil → district heat")).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.catalogueSectorLead:2",
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.catalogueSectorLead:1",
-      ),
-    ).toBeInTheDocument();
+      screen.getAllByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.activityShiftLabel",
+      ).length,
+    ).toBeGreaterThan(0);
   });
 
   it("flags provisional content as an early estimate", () => {

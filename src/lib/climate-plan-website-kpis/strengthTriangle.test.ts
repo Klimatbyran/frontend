@@ -64,6 +64,7 @@ describe("climate plan website KPI helpers", () => {
       ],
       actionsFound: 1,
       exactTefCount: 0,
+      catalogueMeasures: [],
       methodVersion: "website-visuals-v2",
     });
     expect(place.sectorRows.map((row) => row.labelKey)).toEqual([

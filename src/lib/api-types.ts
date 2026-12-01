@@ -2011,6 +2011,19 @@ export interface paths {
                                 }[];
                                 actionsFound: number;
                                 exactTefCount: number;
+                                /**
+                                 * Plan-action cards for the public catalogue: quote, who/what/when/how slots, TEF sectors, and activity-shift labels.
+                                 */
+                                catalogueMeasures: {
+                                    text: string;
+                                    who: string;
+                                    what: string;
+                                    when: string;
+                                    how: string;
+                                    /** @enum {string} */
+                                    sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
+                                    activityShifts: string[];
+                                }[];
                                 methodVersion: string;
                             } | null;
                         }[];
@@ -2104,6 +2117,19 @@ export interface paths {
                                 }[];
                                 actionsFound: number;
                                 exactTefCount: number;
+                                /**
+                                 * Plan-action cards for the public catalogue: quote, who/what/when/how slots, TEF sectors, and activity-shift labels.
+                                 */
+                                catalogueMeasures: {
+                                    text: string;
+                                    who: string;
+                                    what: string;
+                                    when: string;
+                                    how: string;
+                                    /** @enum {string} */
+                                    sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
+                                    activityShifts: string[];
+                                }[];
                                 methodVersion: string;
                             } | null;
                         };
@@ -2294,6 +2320,19 @@ export interface paths {
                                 }[];
                                 actionsFound: number;
                                 exactTefCount: number;
+                                /**
+                                 * Plan-action cards for the public catalogue: quote, who/what/when/how slots, TEF sectors, and activity-shift labels.
+                                 */
+                                catalogueMeasures: {
+                                    text: string;
+                                    who: string;
+                                    what: string;
+                                    when: string;
+                                    how: string;
+                                    /** @enum {string} */
+                                    sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
+                                    activityShifts: string[];
+                                }[];
                                 methodVersion: string;
                             } | null;
                         }[];
@@ -2438,6 +2477,19 @@ export interface paths {
                                 }[];
                                 actionsFound: number;
                                 exactTefCount: number;
+                                /**
+                                 * Plan-action cards for the public catalogue: quote, who/what/when/how slots, TEF sectors, and activity-shift labels.
+                                 */
+                                catalogueMeasures: {
+                                    text: string;
+                                    who: string;
+                                    what: string;
+                                    when: string;
+                                    how: string;
+                                    /** @enum {string} */
+                                    sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
+                                    activityShifts: string[];
+                                }[];
                                 methodVersion: string;
                             } | null;
                         };
