@@ -1,9 +1,14 @@
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 import {
   climatePlanWebsiteKpiPlaceFromContent,
+  groupCatalogueMeasuresBySector,
+  slotFilled,
+  type ClimatePlanCatalogueMeasure,
   type ClimatePlanContent,
+  type ClimatePlanSectorRow,
   type ClimatePlanWebsiteKpiPlace,
   type FocusMatchVerdict,
 } from "@/lib/climate-plan-website-kpis";
@@ -161,6 +166,256 @@ function ReadingGuide() {
   );
 }
 
+/** Validate website-v2 emission bars + action counts; stacks cleanly on mobile. */
+function SectorEmissionBars({ rows }: { rows: ClimatePlanSectorRow[] }) {
+  const { t } = useTranslation();
+
+  return (
+    <div className="space-y-3">
+      {rows.map((row) => {
+        const addressed = row.measureCount > 0;
+        const sharePct = Math.round(row.emissionShare * 100);
+        const statusLabel = addressed
+          ? t(
+              "municipalityDetailPage.climatePlanWebsiteKpis.actionsFoundInSector",
+              { count: row.measureCount },
+            )
+          : t("municipalityDetailPage.climatePlanWebsiteKpis.noneFound");
+
+        return (
+          <div key={row.sectorId} className="space-y-1.5 sm:space-y-0">
+            <div className="flex items-baseline justify-between gap-3 sm:hidden">
+              <span className="min-w-0 text-sm text-white">
+                {t(row.labelKey)}
+              </span>
+              <span
+                className={cn(
+                  "shrink-0 text-xs",
+                  addressed ? "text-blue-3" : "text-pink-3",
+                )}
+              >
+                {statusLabel}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div
+                className="hidden w-32 shrink-0 truncate text-sm text-white sm:block"
+                title={t(row.labelKey)}
+              >
+                {t(row.labelKey)}
+              </div>
+              <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-black-1">
+                <div
+                  className={cn(
+                    "h-full rounded-full",
+                    addressed ? "bg-blue-3/80" : "bg-pink-3/70",
+                  )}
+                  style={{ width: `${sharePct}%` }}
+                />
+              </div>
+              <div className="w-10 shrink-0 text-right text-sm tabular-nums text-grey">
+                {sharePct}%
+              </div>
+              <div
+                className={cn(
+                  "hidden w-[7.5rem] shrink-0 text-right text-xs sm:block",
+                  addressed ? "text-blue-3" : "text-pink-3",
+                )}
+                title={
+                  addressed
+                    ? t(
+                        "municipalityDetailPage.climatePlanWebsiteKpis.actionsCount",
+                        { count: row.measureCount },
+                      )
+                    : undefined
+                }
+              >
+                {statusLabel}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function MeasureTile({ measure }: { measure: ClimatePlanCatalogueMeasure }) {
+  const { t } = useTranslation();
+  const slots = [
+    {
+      key: "who",
+      label: t("municipalityDetailPage.climatePlanWebsiteKpis.slots.who"),
+      value: measure.who,
+    },
+    {
+      key: "what",
+      label: t("municipalityDetailPage.climatePlanWebsiteKpis.slots.what"),
+      value: measure.what,
+    },
+    {
+      key: "when",
+      label: t("municipalityDetailPage.climatePlanWebsiteKpis.slots.when"),
+      value: measure.when,
+    },
+    {
+      key: "how",
+      label: t("municipalityDetailPage.climatePlanWebsiteKpis.slots.how"),
+      value: measure.how,
+    },
+  ] as const;
+  const shiftChips = measure.activityShifts.slice(0, 3);
+  const extraShifts = measure.activityShifts.length - shiftChips.length;
+
+  return (
+    <article className="space-y-2 rounded-level-2 border border-black-1 bg-black-1/50 px-3.5 py-3">
+      <p className="text-sm leading-snug text-white">{measure.text}</p>
+      <div className="flex flex-wrap gap-1.5">
+        {slots.map((slot) => {
+          const filled = slotFilled(slot.value);
+          return (
+            <span
+              key={slot.key}
+              className={cn(
+                "rounded-md border px-2 py-0.5 text-[10px] uppercase tracking-wide",
+                filled
+                  ? "border-blue-3/40 bg-blue-3/10 text-blue-3"
+                  : "border-black-1 text-grey",
+              )}
+              title={
+                filled
+                  ? slot.value
+                  : t(
+                      "municipalityDetailPage.climatePlanWebsiteKpis.slotMissing",
+                    )
+              }
+            >
+              {slot.label}
+              {filled ? " ·" : ""}
+            </span>
+          );
+        })}
+      </div>
+      {shiftChips.length > 0 ? (
+        <div className="space-y-1">
+          <div className="text-[10px] uppercase tracking-wide text-grey">
+            {t(
+              "municipalityDetailPage.climatePlanWebsiteKpis.activityShiftLabel",
+            )}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {shiftChips.map((shift) => (
+              <span
+                key={shift}
+                className="rounded-md border border-orange-2/40 bg-orange-2/10 px-2 py-0.5 text-[11px] text-orange-2"
+              >
+                {shift}
+              </span>
+            ))}
+            {extraShifts > 0 ? (
+              <span className="text-[11px] text-grey">+{extraShifts}</span>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+/** Collapsed “See what's in the plan” — actions found by sector with quotes + shifts. */
+function PlanActionsBySectorCatalogue({
+  place,
+}: {
+  place: ClimatePlanWebsiteKpiPlace;
+}) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+
+  const sectorGroups = useMemo(
+    () => groupCatalogueMeasuresBySector(place.catalogueMeasures),
+    [place.catalogueMeasures],
+  );
+
+  return (
+    <section className="overflow-hidden rounded-level-2 bg-black-2">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-4 text-left transition-colors hover:bg-black-1/40 sm:px-5 md:px-7"
+      >
+        <div className="min-w-0">
+          <p className="text-xs uppercase tracking-wide text-orange-2">
+            {t(
+              "municipalityDetailPage.climatePlanWebsiteKpis.catalogueEyebrow",
+            )}
+          </p>
+          <h3 className="mt-0.5 text-lg font-medium text-white">
+            {t("municipalityDetailPage.climatePlanWebsiteKpis.catalogueTitle")}
+          </h3>
+          <p className="mt-1 text-sm text-grey">
+            {t(
+              "municipalityDetailPage.climatePlanWebsiteKpis.catalogueSummary",
+              {
+                actions: place.actionsFound,
+                themes: place.exactTefCount,
+              },
+            )}
+          </p>
+        </div>
+        <span className="shrink-0 text-sm text-blue-3">
+          {open
+            ? t("municipalityDetailPage.climatePlanWebsiteKpis.catalogueHide")
+            : t("municipalityDetailPage.climatePlanWebsiteKpis.catalogueShow")}
+        </span>
+      </button>
+
+      {open ? (
+        <div className="space-y-5 border-t border-black-1 px-4 py-4 sm:px-5 md:px-7">
+          <p className="text-xs uppercase tracking-wide text-grey">
+            {t(
+              "municipalityDetailPage.climatePlanWebsiteKpis.catalogueBySector",
+            )}
+          </p>
+          {sectorGroups.length === 0 ? (
+            <p className="text-sm text-grey">
+              {t(
+                "municipalityDetailPage.climatePlanWebsiteKpis.catalogueEmpty",
+              )}
+            </p>
+          ) : (
+            <div className="space-y-5">
+              {sectorGroups.map((group) => (
+                <div key={group.sectorId} className="space-y-2">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <h4 className="text-sm font-medium text-white">
+                      {t(group.labelKey)}
+                    </h4>
+                    <span className="text-xs tabular-nums text-grey">
+                      {t(
+                        "municipalityDetailPage.climatePlanWebsiteKpis.actionsCount",
+                        { count: group.measures.length },
+                      )}
+                    </span>
+                  </div>
+                  <div className="h-1 w-16 rounded-full bg-gradient-to-r from-blue-3 via-orange-2 to-pink-3/80" />
+                  <ul className="grid gap-2 sm:grid-cols-2">
+                    {group.measures.map((measure) => (
+                      <li key={`${group.sectorId}-${measure.text}`}>
+                        <MeasureTile measure={measure} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
 export function ClimatePlanWebsiteKpisSection({
   content,
 }: {
@@ -225,23 +480,7 @@ export function ClimatePlanWebsiteKpisSection({
               {focusLabel}
             </p>
           </div>
-          <ul className="space-y-2">
-            {place.sectorRows.map((row) => (
-              <li
-                key={row.sectorId}
-                className="flex items-start justify-between gap-3 text-sm"
-              >
-                <span className="min-w-0 text-white">{t(row.labelKey)}</span>
-                <span className="shrink-0 text-right tabular-nums text-grey">
-                  {Math.round(row.emissionShare * 100)}% ·{" "}
-                  {t(
-                    "municipalityDetailPage.climatePlanWebsiteKpis.actionsCount",
-                    { count: row.measureCount },
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <SectorEmissionBars rows={place.sectorRows} />
         </section>
       </div>
 
@@ -266,6 +505,8 @@ export function ClimatePlanWebsiteKpisSection({
           </LocalizedLink>
         </p>
       </section>
+
+      <PlanActionsBySectorCatalogue place={place} />
     </div>
   );
 }

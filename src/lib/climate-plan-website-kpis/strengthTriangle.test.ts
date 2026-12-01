@@ -64,14 +64,17 @@ describe("climate plan website KPI helpers", () => {
       ],
       actionsFound: 1,
       exactTefCount: 0,
+      catalogueMeasures: [],
       methodVersion: "website-visuals-v2",
     });
     expect(place.sectorRows.map((row) => row.labelKey)).toEqual([
-      "detailPage.sectors.industry",
+      "municipalityDetailPage.climatePlanWebsiteKpis.sectors.industry",
       "municipalityDetailPage.climatePlanWebsiteKpis.sectors.buildings",
     ]);
     expect(place.actionsFound).toBe(1);
-    expect(climatePlanSectorLabelKey("waste")).toBe("detailPage.sectors.waste");
+    expect(climatePlanSectorLabelKey("waste")).toBe(
+      "municipalityDetailPage.climatePlanWebsiteKpis.sectors.waste",
+    );
     expect(climatePlanSectorLabelKey("energy")).toBe(
       "municipalityDetailPage.climatePlanWebsiteKpis.sectors.energy",
     );
