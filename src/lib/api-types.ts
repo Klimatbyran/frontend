@@ -1991,6 +1991,28 @@ export interface paths {
                                 year: string;
                                 value: number;
                             } | null)[];
+                            climatePlanContent?: {
+                                planActionDetail: number | null;
+                                provisional: boolean;
+                                slotPoints: {
+                                    who: number | null;
+                                    what: number | null;
+                                    when: number | null;
+                                    how: number | null;
+                                };
+                                /** @enum {string} */
+                                biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
+                                biggestSourceMapValue: number | null;
+                                sectorRows: {
+                                    /** @enum {string} */
+                                    sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
+                                    emissionShare: number;
+                                    measureCount: number;
+                                }[];
+                                actionsFound: number;
+                                exactTefCount: number;
+                                methodVersion: string;
+                            } | null;
                         }[];
                     };
                 };
@@ -2062,6 +2084,28 @@ export interface paths {
                                 year: string;
                                 value: number;
                             } | null)[];
+                            climatePlanContent?: {
+                                planActionDetail: number | null;
+                                provisional: boolean;
+                                slotPoints: {
+                                    who: number | null;
+                                    what: number | null;
+                                    when: number | null;
+                                    how: number | null;
+                                };
+                                /** @enum {string} */
+                                biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
+                                biggestSourceMapValue: number | null;
+                                sectorRows: {
+                                    /** @enum {string} */
+                                    sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
+                                    emissionShare: number;
+                                    measureCount: number;
+                                }[];
+                                actionsFound: number;
+                                exactTefCount: number;
+                                methodVersion: string;
+                            } | null;
                         };
                     };
                 };
@@ -2230,6 +2274,28 @@ export interface paths {
                                 year: string;
                                 value: number;
                             } | null)[];
+                            climatePlanContent?: {
+                                planActionDetail: number | null;
+                                provisional: boolean;
+                                slotPoints: {
+                                    who: number | null;
+                                    what: number | null;
+                                    when: number | null;
+                                    how: number | null;
+                                };
+                                /** @enum {string} */
+                                biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
+                                biggestSourceMapValue: number | null;
+                                sectorRows: {
+                                    /** @enum {string} */
+                                    sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
+                                    emissionShare: number;
+                                    measureCount: number;
+                                }[];
+                                actionsFound: number;
+                                exactTefCount: number;
+                                methodVersion: string;
+                            } | null;
                         }[];
                     };
                 };
@@ -2278,6 +2344,9 @@ export interface paths {
                             totalConsumptionEmission: number;
                             electricCarChangePercent: number;
                             climatePlan: boolean;
+                            planActionDetail?: number | null;
+                            biggestSourceFit?: number | null;
+                            actionsFound?: number | null;
                         }[];
                     };
                 };
@@ -2349,6 +2418,28 @@ export interface paths {
                                 year: string;
                                 value: number;
                             } | null)[];
+                            climatePlanContent?: {
+                                planActionDetail: number | null;
+                                provisional: boolean;
+                                slotPoints: {
+                                    who: number | null;
+                                    what: number | null;
+                                    when: number | null;
+                                    how: number | null;
+                                };
+                                /** @enum {string} */
+                                biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
+                                biggestSourceMapValue: number | null;
+                                sectorRows: {
+                                    /** @enum {string} */
+                                    sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
+                                    emissionShare: number;
+                                    measureCount: number;
+                                }[];
+                                actionsFound: number;
+                                exactTefCount: number;
+                                methodVersion: string;
+                            } | null;
                         };
                     };
                 };
@@ -2590,6 +2681,9 @@ export interface paths {
                             region: string;
                             meetsParis: boolean;
                             historicalEmissionChangePercent: number;
+                            planActionDetail?: number | null;
+                            biggestSourceFit?: number | null;
+                            actionsFound?: number | null;
                         }[];
                     };
                 };

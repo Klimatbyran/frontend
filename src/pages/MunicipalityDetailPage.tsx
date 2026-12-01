@@ -297,7 +297,9 @@ export function MunicipalityDetailPage() {
         />
 
         {stagingFeatureFlagEnabled() ? (
-          <ClimatePlanWebsiteKpisSection municipalityName={municipality.name} />
+          <ClimatePlanWebsiteKpisSection
+            content={municipality.climatePlanContent}
+          />
         ) : null}
 
         <DetailSection

@@ -1,37 +1,31 @@
-/** Focus match verdict for biggest-source fit (Website visuals v2). */
-export type FocusMatchVerdict = "match" | "partial" | "miss" | "not-assessable";
+import type { paths } from "@/lib/api-types";
 
-export type ClimatePlanSectorRow = {
-  sectorId: string;
+/** `climatePlanContent` on Unearth API municipality responses (Website visuals v2). */
+export type ClimatePlanContent = NonNullable<
+  paths["/municipalities/{name}"]["get"]["responses"][200]["content"]["application/json"]["climatePlanContent"]
+>;
+
+/** Focus match verdict for biggest-source fit. */
+export type FocusMatchVerdict = ClimatePlanContent["biggestSourceFit"];
+
+export type ClimatePlanSectorId =
+  ClimatePlanContent["sectorRows"][number]["sectorId"];
+
+export type ClimatePlanSectorRow = ClimatePlanContent["sectorRows"][number] & {
   labelKey: string;
-  emissionShare: number;
-  measureCount: number;
 };
 
-/** Per-municipality stage fixture for climate-plan content KPIs. */
-export type ClimatePlanWebsiteKpiPlace = {
-  name: string;
-  /** Canonical Klimatkollen region name, e.g. "Västerbottens län". */
-  region: string;
-  /** Plan action detail (who/what/when/how average), 0–100. */
-  planActionDetail: number | null;
-  provisional: boolean;
-  slotPoints: {
-    who: number | null;
-    what: number | null;
-    when: number | null;
-    how: number | null;
-  };
-  biggestSourceFit: FocusMatchVerdict;
-  /** Choropleth encoding: match=1, partial=0.5, miss=0, else null. */
-  biggestSourceMapValue: number | null;
+/** UI shape for the municipality detail section: API content plus sector labels. */
+export type ClimatePlanWebsiteKpiPlace = Omit<
+  ClimatePlanContent,
+  "sectorRows"
+> & {
   sectorRows: ClimatePlanSectorRow[];
-  actionsFound: number;
-  exactTefCount: number;
 };
 
 export type ClimatePlanWebsiteKpiOverview = {
   planActionDetail: number | null;
+  /** Choropleth encoding: match=1, partial=0.5, miss=0, else null. */
   biggestSourceFit: number | null;
   actionsFound: number | null;
 };

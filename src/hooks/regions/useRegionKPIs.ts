@@ -6,13 +6,9 @@ import { KPIValue } from "@/types/rankings";
 import { Region } from "@/types/region";
 import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
 import { buildClimatePlanWebsiteRegionKpis } from "@/hooks/municipalities/climatePlanWebsiteKpiDefinitions";
-import { buildRegionClimatePlanWebsiteKpis } from "@/lib/climate-plan-website-kpis";
+import { climatePlanWebsiteKpiOverview } from "@/lib/climate-plan-website-kpis";
 
-type ApiRegionKPI = {
-  region: string;
-  meetsParis: boolean;
-  historicalEmissionChangePercent: number;
-};
+type ApiRegionKPI = Awaited<ReturnType<typeof getRegionsKPIs>>[number];
 
 export type RegionKPIData = {
   name: string;
@@ -25,7 +21,6 @@ export type RegionKPIData = {
 
 const normalizeRegion = (
   region: ApiRegionKPI,
-  overlay: ReturnType<typeof buildRegionClimatePlanWebsiteKpis>,
   includeWebsiteKpis: boolean,
 ): RegionKPIData => {
   const base: RegionKPIData = {
@@ -34,13 +29,7 @@ const normalizeRegion = (
     meetsParis: region.meetsParis,
   };
   if (!includeWebsiteKpis) return base;
-  const extra = overlay.get(region.region);
-  return {
-    ...base,
-    planActionDetail: extra?.planActionDetail ?? null,
-    biggestSourceFit: extra?.biggestSourceFit ?? null,
-    actionsFound: extra?.actionsFound ?? null,
-  };
+  return { ...base, ...climatePlanWebsiteKpiOverview(region) };
 };
 
 /** Fetches region KPIs from `/regions/kpis` (overview / landing). */
@@ -57,11 +46,8 @@ export function useRegionsKPIs(options?: { enabled?: boolean }) {
 
   const normalizedRegions = useMemo(() => {
     const includeWebsiteKpis = stagingFeatureFlagEnabled();
-    const overlay = includeWebsiteKpis
-      ? buildRegionClimatePlanWebsiteKpis()
-      : new Map();
-    return (regionsKPI as ApiRegionKPI[]).map((region) =>
-      normalizeRegion(region, overlay, includeWebsiteKpis),
+    return regionsKPI.map((region) =>
+      normalizeRegion(region, includeWebsiteKpis),
     );
   }, [regionsKPI]);
 

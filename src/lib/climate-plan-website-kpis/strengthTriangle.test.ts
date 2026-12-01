@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   VOLUME_AXIS_FULL_AT,
   buildStrengthTriangleModel,
-  buildRegionClimatePlanWebsiteKpis,
+  climatePlanSectorLabelKey,
+  climatePlanWebsiteKpiOverview,
+  climatePlanWebsiteKpiPlaceFromContent,
   labelLines,
   normalizeActionDetailStrength,
   normalizeActionsFoundStrength,
@@ -41,11 +43,37 @@ describe("climate plan website KPI helpers", () => {
     expect(labelLines("Klimatplantydlighet")).toEqual(["Klimatplantydlighet"]);
   });
 
-  it("rolls municipality fixtures up to Västerbottens län", () => {
-    const regions = buildRegionClimatePlanWebsiteKpis();
-    const vasterbotten = regions.get("Västerbottens län");
-    expect(vasterbotten?.actionsFound).toBe(6);
-    expect(vasterbotten?.planActionDetail).toBeCloseTo(80);
-    expect(vasterbotten?.biggestSourceFit).toBeCloseTo(1 / 3);
+  it("normalizes missing overview fields to null", () => {
+    expect(climatePlanWebsiteKpiOverview({ actionsFound: 4 })).toEqual({
+      planActionDetail: null,
+      biggestSourceFit: null,
+      actionsFound: 4,
+    });
+  });
+
+  it("maps API sector rows to UI label keys", () => {
+    const place = climatePlanWebsiteKpiPlaceFromContent({
+      planActionDetail: 55,
+      provisional: true,
+      slotPoints: { who: 10, what: 35, when: 10, how: 0 },
+      biggestSourceFit: "miss",
+      biggestSourceMapValue: 0,
+      sectorRows: [
+        { sectorId: "industry", emissionShare: 0.573, measureCount: 0 },
+        { sectorId: "buildings", emissionShare: 0, measureCount: 0 },
+      ],
+      actionsFound: 1,
+      exactTefCount: 0,
+      methodVersion: "website-visuals-v2",
+    });
+    expect(place.sectorRows.map((row) => row.labelKey)).toEqual([
+      "detailPage.sectors.industry",
+      "municipalityDetailPage.climatePlanWebsiteKpis.sectors.buildings",
+    ]);
+    expect(place.actionsFound).toBe(1);
+    expect(climatePlanSectorLabelKey("waste")).toBe("detailPage.sectors.waste");
+    expect(climatePlanSectorLabelKey("energy")).toBe(
+      "municipalityDetailPage.climatePlanWebsiteKpis.sectors.energy",
+    );
   });
 });

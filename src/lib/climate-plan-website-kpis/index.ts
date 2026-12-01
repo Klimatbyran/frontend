@@ -1,17 +1,16 @@
 export type {
+  ClimatePlanContent,
+  ClimatePlanSectorId,
   ClimatePlanSectorRow,
   ClimatePlanWebsiteKpiOverview,
   ClimatePlanWebsiteKpiPlace,
   FocusMatchVerdict,
 } from "./types";
 export {
-  CLIMATE_PLAN_WEBSITE_KPI_PLACES,
-  getClimatePlanWebsiteKpiPlace,
-} from "./fixture";
-export {
-  buildRegionClimatePlanWebsiteKpis,
-  municipalityOverviewFromPlace,
-} from "./rollup";
+  climatePlanSectorLabelKey,
+  climatePlanWebsiteKpiPlaceFromContent,
+} from "./content";
+export { climatePlanWebsiteKpiOverview } from "./rollup";
 export {
   VOLUME_AXIS_FULL_AT,
   buildStrengthTriangleModel,
