@@ -1372,12 +1372,27 @@
       "biggestSourceTitle": "Största källan",
       "actionsFoundTitle": "Klimatplansåtgärder",
       "sectors": {
+        "transport": "Transporter",
+        "industry": "Industri",
         "afolu": "Jordbruk och markanvändning",
         "buildings": "Byggnader",
-        "energy": "Energi"
+        "energy": "Energi",
+        "waste": "Avfall"
       },
       "actionsCount_one": "{{count}} åtgärd",
       "actionsCount_other": "{{count}} åtgärder",
+      "actionsFoundInSector_one": "Åtgärder hittade ({{count}})",
+      "actionsFoundInSector_other": "Åtgärder hittade ({{count}})",
+      "noneFound": "Inga hittade",
+      "catalogueEyebrow": "Detaljer",
+      "catalogueTitle": "Se vad som finns i planen",
+      "catalogueSummary": "{{actions}} åtgärder i planen · {{themes}} tydligt namngivna teman vi kunde matcha",
+      "catalogueShow": "Visa detaljer",
+      "catalogueHide": "Dölj detaljer",
+      "catalogueBySector": "Åtgärder hittade per sektor",
+      "catalogueEmpty": "Inga sektormärkta åtgärder i detta planutdrag ännu.",
+      "catalogueSectorLead_one": "{{count}} unik åtgärd kopplad till denna sektor.",
+      "catalogueSectorLead_other": "{{count}} unika åtgärder kopplade till denna sektor.",
       "volumeCaption": "· volym",
       "actionsFoundLead_one": "Unika klimatrelaterade åtgärder i utdraget. {{count}} tydligt namngivet klimattema matchades.",
       "actionsFoundLead_other": "Unika klimatrelaterade åtgärder i utdraget. {{count}} tydligt namngivna klimatteman matchades."

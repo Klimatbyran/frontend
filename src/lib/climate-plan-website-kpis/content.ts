@@ -5,12 +5,12 @@ import type {
 } from "./types";
 
 const SECTOR_LABEL_KEYS: Record<ClimatePlanSectorId, string> = {
-  transport: "detailPage.sectors.transport",
-  industry: "detailPage.sectors.industry",
+  transport: "municipalityDetailPage.climatePlanWebsiteKpis.sectors.transport",
+  industry: "municipalityDetailPage.climatePlanWebsiteKpis.sectors.industry",
   afolu: "municipalityDetailPage.climatePlanWebsiteKpis.sectors.afolu",
   buildings: "municipalityDetailPage.climatePlanWebsiteKpis.sectors.buildings",
   energy: "municipalityDetailPage.climatePlanWebsiteKpis.sectors.energy",
-  waste: "detailPage.sectors.waste",
+  waste: "municipalityDetailPage.climatePlanWebsiteKpis.sectors.waste",
 };
 
 export function climatePlanSectorLabelKey(sectorId: ClimatePlanSectorId) {

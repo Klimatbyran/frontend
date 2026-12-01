@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import type { ClimatePlanContent } from "@/lib/climate-plan-website-kpis";
@@ -25,8 +25,14 @@ const UMEA_CONTENT: ClimatePlanContent = {
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string, options?: { count?: number }) => {
+    t: (
+      key: string,
+      options?: { count?: number; actions?: number; themes?: number },
+    ) => {
       if (options?.count != null) return `${key}:${options.count}`;
+      if (options?.actions != null || options?.themes != null) {
+        return `${key}:${options.actions ?? 0}:${options.themes ?? 0}`;
+      }
       return key;
     },
   }),
@@ -65,24 +71,69 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     );
     expect(container.querySelector("svg")?.textContent).not.toMatch(/\/100/);
     expect(container.textContent).toContain(
-      "municipalityDetailPage.climatePlanWebsiteKpis.actionsCount:2",
+      "municipalityDetailPage.climatePlanWebsiteKpis.actionsFoundInSector:2",
+    );
+    expect(container.textContent).toContain(
+      "municipalityDetailPage.climatePlanWebsiteKpis.noneFound",
     );
     expect(container.textContent).toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.actionsFoundLead:3",
     );
     expect(
-      screen.getByText("detailPage.sectors.transport"),
-    ).toBeInTheDocument();
+      screen.getAllByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.sectors.transport",
+      ).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.sectors.afolu",
+      ).length,
+    ).toBeGreaterThan(0);
     expect(
       screen.getByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.sectors.afolu",
+        "municipalityDetailPage.climatePlanWebsiteKpis.catalogueTitle",
       ),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.catalogueBySector",
+      ),
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByText(
         "municipalityDetailPage.climatePlanWebsiteKpis.earlyEstimate",
       ),
     ).not.toBeInTheDocument();
+  });
+
+  it("expands the plan catalogue to actions found by sector", () => {
+    render(
+      <MemoryRouter>
+        <ClimatePlanWebsiteKpisSection content={UMEA_CONTENT} />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /municipalityDetailPage.climatePlanWebsiteKpis.catalogueTitle/,
+      }),
+    );
+
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.catalogueBySector",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.catalogueSectorLead:2",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.catalogueSectorLead:1",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("flags provisional content as an early estimate", () => {
