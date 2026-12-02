@@ -4,7 +4,7 @@ import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
 
 const PAGE_TITLE = "Klimatplan";
 const PAGE_DESCRIPTION =
-  "En lokal klimatplan är kommunens styrdokument för att minska utsläppen, klimatanpassa samhället och säkra ett gott liv för invånarna. Frågorna fylls i ett steg i taget. Siffror som Klimatkollen redan har visas färdiga.";
+  "En lokal klimatplan är kommunens styrdokument för att minska utsläppen. Frågorna fylls i ett steg i taget. Siffror som Klimatkollen redan har visas färdiga.";
 
 export function ClimatePlanPage() {
   if (!stagingFeatureFlagEnabled()) return null;

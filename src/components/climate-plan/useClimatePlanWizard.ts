@@ -7,10 +7,7 @@ import {
   buildClimatePlanFigures,
   type ClimatePlanFigures,
 } from "./climatePlanFigures";
-import {
-  initialAnswers,
-  resolveClimatePlanAnswers,
-} from "./climatePlanContent";
+import { initialAnswers } from "./climatePlanContent";
 
 export function useClimatePlanWizard() {
   const { data: municipalities = [], isLoading: municipalitiesLoading } =
@@ -23,8 +20,9 @@ export function useClimatePlanWizard() {
   const [query, setQuery] = useState("");
   const [listOpen, setListOpen] = useState(false);
   const [selectedName, setSelectedName] = useState<string | null>(null);
-  const [userAnswers, setUserAnswers] = useState(initialAnswers);
+  const [answers, setAnswers] = useState(initialAnswers);
   const [checks, setChecks] = useState<Record<string, boolean>>({});
+  const [included, setIncluded] = useState<Record<string, boolean>>({});
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
 
@@ -49,11 +47,6 @@ export function useClimatePlanWizard() {
     if (!selected) return null;
     return buildClimatePlanFigures(selected, sectorData);
   }, [selected, sectorData]);
-
-  const answers = useMemo(
-    () => resolveClimatePlanAnswers(userAnswers, figures?.answers ?? null),
-    [userAnswers, figures],
-  );
 
   const matches = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase("sv");
@@ -89,6 +82,7 @@ export function useClimatePlanWizard() {
         figures,
         answers,
         checks,
+        included,
       });
     } catch {
       setDownloadError("Filen kunde inte skapas. Försök igen.");
@@ -112,7 +106,7 @@ export function useClimatePlanWizard() {
     sectorsLoading,
     answers,
     setAnswer: (id: string, value: string) =>
-      setUserAnswers((current) => ({ ...current, [id]: value })),
+      setAnswers((current) => ({ ...current, [id]: value })),
     sectorsFailed:
       sectorsError != null ||
       (selected != null &&
@@ -122,6 +116,9 @@ export function useClimatePlanWizard() {
     checks,
     setCheck: (id: string, checked: boolean) =>
       setChecks((current) => ({ ...current, [id]: checked })),
+    included,
+    setIncluded: (stepId: string, include: boolean) =>
+      setIncluded((current) => ({ ...current, [stepId]: include })),
     download,
     downloading,
     downloadError,

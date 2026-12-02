@@ -1,12 +1,14 @@
 import { Document, HeadingLevel, Packer, Paragraph, TextRun } from "docx";
 import { CLIMATE_PLAN_STEPS, type WizardStep } from "./climatePlanContent";
-import type { ClimatePlanFigures } from "./climatePlanFigures";
+import type { ClimatePlanFigures, ClimatePlanStat } from "./climatePlanFigures";
 
 export type ClimatePlanDocumentInput = {
   municipalityName: string;
   figures: ClimatePlanFigures | null;
   answers: Record<string, string>;
   checks: Record<string, boolean>;
+  /** Optional steps the user ticked in. Others are left out of the file. */
+  included?: Record<string, boolean>;
   createdAt?: Date;
 };
 
@@ -42,6 +44,12 @@ function labeled(label: string, value: string): DocBlock {
   return { kind: "labeled", label, value };
 }
 
+function statBlock(stat: ClimatePlanStat): DocBlock {
+  const unit = stat.unit ? ` ${stat.unit}` : "";
+  const caption = stat.caption ? ` (${stat.caption})` : "";
+  return labeled(stat.label, `${stat.value}${unit}${caption}`);
+}
+
 /** A question whose heading is already the field label should not repeat it. */
 function titleCoversField(step: WizardStep, fieldLabel: string): boolean {
   return step.fields.length === 1 && fieldLabel === step.title;
@@ -68,22 +76,21 @@ function documentBlocks(input: ClimatePlanDocumentInput): DocBlock[] {
   if (!input.figures) {
     blocks.push({ kind: "text", text: "Ingen kommun är vald." });
   } else {
-    for (const stat of input.figures.stats) {
-      const unit = stat.unit ? ` ${stat.unit}` : "";
-      const caption = stat.caption ? ` (${stat.caption})` : "";
-      blocks.push(labeled(stat.label, `${stat.value}${unit}${caption}`));
-    }
+    blocks.push(...input.figures.stats.map(statBlock));
     if (input.figures.sectors.length > 0) {
       blocks.push({ kind: "section", text: "Fördelning per sektor" });
       for (const sector of input.figures.sectors) {
         blocks.push(labeled(sector.label, `${sector.share} %`));
       }
     }
+    blocks.push({ kind: "section", text: "Redan kartlagt i Klimatkollen" });
+    blocks.push(...input.figures.knownFacts.map(statBlock));
   }
 
   let part = "";
   for (const step of CLIMATE_PLAN_STEPS) {
     if (step.kind !== "fields") continue;
+    if (step.optional && !input.included?.[step.id]) continue;
     if (step.kicker !== part) {
       part = step.kicker;
       blocks.push({ kind: "part", text: step.kicker });

@@ -3,7 +3,6 @@ import { climatePlanStatusLabel } from "@/lib/climatePlanStatus";
 import {
   formatEmissionsAbsolute,
   formatPercentChange,
-  localizeUnit,
 } from "@/utils/formatting/localization";
 
 export type ClimatePlanMunicipality = {
@@ -14,7 +13,6 @@ export type ClimatePlanMunicipality = {
   /** When set without a year, KPI text is “plan without year”, not missing. */
   climatePlanLink?: string | null;
   bicycleMetrePerCapita: number;
-  totalConsumptionEmission: number;
   electricVehiclePerChargePoints: number | null;
   procurementScore: number;
   emissions: ({ year: string | number; value: number } | null)[];
@@ -37,31 +35,33 @@ export type ClimatePlanSectorShare = {
 export type ClimatePlanFigures = {
   stats: ClimatePlanStat[];
   sectors: ClimatePlanSectorShare[];
-  answers: Record<string, string>;
+  /** Key figures Klimatkollen already has, so the form does not ask for them. */
+  knownFacts: ClimatePlanStat[];
 };
 
+/** Industri, Transporter and Produktanvändning sit in separate color families so they stay apart in the bar. */
 const SECTOR_PRESENTATION: Record<string, { label: string; color: string }> = {
-  "Industri (energi + processer)": {
-    label: "Industri",
-    color: "var(--orange-2)",
-  },
-  "Produktanvändning (inkl. lösningsmedel)": {
-    label: "Produktanvändning",
-    color: "var(--orange-4)",
-  },
+  Transporter: { label: "Transporter", color: "var(--orange-3)" },
   "Utrikes transporter": {
     label: "Utrikes transporter",
+    color: "var(--orange-1)",
+  },
+  "Industri (energi + processer)": {
+    label: "Industri",
+    color: "var(--blue-3)",
+  },
+  "El och fjärrvärme": { label: "El och fjärrvärme", color: "var(--blue-1)" },
+  Arbetsmaskiner: { label: "Arbetsmaskiner", color: "var(--blue-4)" },
+  "Produktanvändning (inkl. lösningsmedel)": {
+    label: "Produktanvändning",
     color: "var(--green-2)",
   },
   Jordbruk: { label: "Jordbruk", color: "var(--green-4)" },
-  "El och fjärrvärme": { label: "El och fjärrvärme", color: "var(--blue-2)" },
-  Arbetsmaskiner: { label: "Arbetsmaskiner", color: "var(--blue-4)" },
   "Avfall (inkl.avlopp)": { label: "Avfall", color: "var(--pink-2)" },
   "Egen uppvärmning av bostäder och lokaler": {
     label: "Uppvärmning av byggnader",
     color: "var(--pink-4)",
   },
-  Transporter: { label: "Transporter", color: "var(--orange-3)" },
 };
 
 function latestEmission(emissions: ClimatePlanMunicipality["emissions"]) {
@@ -93,18 +93,26 @@ function procurementLabel(score: number): string {
   return "Nej";
 }
 
-function sectorShares(
+function latestSectorYear(
   sectorsByYear: SectorEmissionsByYear | undefined,
-): ClimatePlanSectorShare[] {
-  if (!sectorsByYear || typeof sectorsByYear !== "object") return [];
+): number | null {
+  if (!sectorsByYear || typeof sectorsByYear !== "object") return null;
   const years = Object.keys(sectorsByYear)
     .map(Number)
     .filter((year) => Number.isFinite(year))
     .sort((a, b) => b - a);
-  const year = years[0];
-  if (year == null) return [];
+  return years[0] ?? null;
+}
+
+function sectorShares(
+  sectorsByYear: SectorEmissionsByYear | undefined,
+  year: number | null,
+): ClimatePlanSectorShare[] {
+  if (!sectorsByYear || year == null) return [];
+  // Biogenic emissions are out of scope for the plan, even if the API adds them as a sector.
   const entries = Object.entries(sectorsByYear[String(year)] ?? {}).filter(
-    ([, value]) => Number.isFinite(value) && value > 0,
+    ([name, value]) =>
+      !/biogen/i.test(name) && Number.isFinite(value) && value > 0,
   );
   const total = entries.reduce((sum, [, value]) => sum + value, 0);
   if (total <= 0) return [];
@@ -152,36 +160,56 @@ export function buildClimatePlanFigures(
       caption: "sedan 2015",
       valueClassName: increased ? "text-pink-3" : "text-orange-2",
     },
+  ];
+
+  const sectorYear = latestSectorYear(sectorsByYear);
+  const sectors = sectorShares(sectorsByYear, sectorYear);
+  const transport = sectors.find((sector) => sector.label === "Transporter");
+
+  const knownFacts: ClimatePlanStat[] = [
+    ...(transport
+      ? [
+          {
+            label: "Transporternas andel av utsläppen",
+            value: String(transport.share),
+            unit: "%",
+            caption: `${sectorYear}, exklusive utrikes transporter`,
+          },
+        ]
+      : []),
     {
-      label: "Konsumtionsutsläpp per invånare",
-      value: localizeUnit(municipality.totalConsumptionEmission, "sv") ?? "–",
-      unit: "tCO₂e",
+      label: "Ökning av andel elbilar",
+      value: signedNumber(municipality.electricCarChangePercent),
+      unit: "%",
+      caption: "Per år, bland nyregistrerade bilar",
+    },
+    {
+      label: "Elbilar per laddpunkt",
+      value:
+        municipality.electricVehiclePerChargePoints == null
+          ? "Saknar laddpunkter"
+          : oneDecimal(municipality.electricVehiclePerChargePoints),
+    },
+    {
+      label: "Cykelväg per invånare",
+      value: oneDecimal(municipality.bicycleMetrePerCapita),
+      unit: "m",
+    },
+    {
+      label: "Klimatplan",
+      value: climatePlanStatusLabel({
+        year: municipality.climatePlanYear,
+        link: municipality.climatePlanLink,
+        adopted: (year) => `Antagen ${year}`,
+        noYear: "Plan utan angivet år",
+        missing: "Saknar klimatplan",
+      }),
+    },
+    {
+      label: "Klimatkrav i upphandlingar",
+      value: procurementLabel(municipality.procurementScore),
     },
   ];
 
-  const answers: Record<string, string> = {
-    "kpi-total": latest ? formatEmissionsAbsolute(latest.value, "sv") : "",
-    "consumption-per-capita":
-      localizeUnit(municipality.totalConsumptionEmission, "sv") ?? "",
-    "kpi-ev-change": signedNumber(municipality.electricCarChangePercent),
-    "kpi-charge-points":
-      municipality.electricVehiclePerChargePoints == null
-        ? "Saknar laddpunkter"
-        : oneDecimal(municipality.electricVehiclePerChargePoints),
-    "kpi-bike-paths": oneDecimal(municipality.bicycleMetrePerCapita),
-    "kpi-climate-plan": climatePlanStatusLabel({
-      year: municipality.climatePlanYear,
-      link: municipality.climatePlanLink,
-      adopted: (year) => `Antagen ${year}`,
-      noYear: "Plan utan angivet år",
-      missing: "Saknar klimatplan",
-    }),
-    "kpi-procurement": procurementLabel(municipality.procurementScore),
-  };
-
-  return {
-    stats,
-    sectors: sectorShares(sectorsByYear),
-    answers,
-  };
+  return { stats, sectors, knownFacts };
 }

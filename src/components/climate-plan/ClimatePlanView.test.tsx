@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { formatEmissionsAbsolute } from "@/utils/formatting/localization";
 import { ClimatePlanView } from "./ClimatePlanView";
 import { downloadClimatePlanDocx } from "./climatePlanDocument";
 import { CLIMATE_PLAN_STEPS } from "./climatePlanContent";
@@ -103,13 +102,45 @@ describe("ClimatePlanView", () => {
     expect(downloadClimatePlanDocx).toHaveBeenCalledWith(
       expect.objectContaining({
         municipalityName: "Uppsala",
-        answers: expect.objectContaining({
-          "kpi-total": formatEmissionsAbsolute(480000, "sv"),
-          "kpi-climate-plan": "Antagen 2022",
-          "consumption-per-capita": "6,2",
+        figures: expect.objectContaining({
+          knownFacts: expect.arrayContaining([
+            expect.objectContaining({
+              label: "Klimatplan",
+              value: "Antagen 2022",
+            }),
+            expect.objectContaining({
+              label: "Transporternas andel av utsläppen",
+              value: "50",
+            }),
+          ]),
         }),
       }),
     );
+  });
+
+  it("hides an optional step's fields until it is ticked in", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ json: async () => ({ sectors: {} }) })),
+    );
+
+    renderWizard();
+    fireEvent.focus(screen.getByRole("combobox"));
+    fireEvent.click(await screen.findByRole("button", { name: "Uppsala" }));
+
+    const foodStep = CLIMATE_PLAN_STEPS.findIndex(
+      (step) => step.id === "food-actions",
+    );
+    for (let index = 0; index < foodStep; index += 1) {
+      fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
+    }
+
+    expect(screen.getByText("Mat och konsumtion")).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Ta med i planen" }));
+    expect(
+      screen.getByRole("textbox", { name: "Mat och konsumtion" }),
+    ).toBeInTheDocument();
   });
 
   it("shows a one-field question once, and clears the figures when the municipality is removed", async () => {
@@ -146,6 +177,7 @@ describe("ClimatePlanView", () => {
       fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     }
     expect(screen.getAllByText("År för nettonoll")).toHaveLength(1);
+    expect(screen.getByText(/Gäller alla mål/)).toBeInTheDocument();
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
       String(yearStep + 1),
