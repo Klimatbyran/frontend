@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Search } from "lucide-react";
 import { OverviewStat } from "@/components/companies/detail/overview/OverviewStat";
 import {
@@ -8,8 +8,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
-import { CLIMATE_PLAN_STEPS, type WizardStep } from "./climatePlanContent";
+import { visibleClimatePlanSteps, type WizardStep } from "./climatePlanContent";
 import { controlClassName, FieldsStep } from "./ClimatePlanFieldsStep";
+import { AddSectionList, SectionPicker } from "./ClimatePlanSectionPicker";
 import type { ClimatePlanFigures } from "./climatePlanFigures";
 import { useClimatePlanWizard } from "./useClimatePlanWizard";
 
@@ -258,15 +259,19 @@ function EmissionsStep({
 export function ClimatePlanView() {
   const wizard = useClimatePlanWizard();
   const [stepIndex, setStepIndex] = useState(0);
-  const step = CLIMATE_PLAN_STEPS[stepIndex];
+  const steps = useMemo(
+    () => visibleClimatePlanSteps(wizard.included),
+    [wizard.included],
+  );
+  const step = steps[stepIndex];
   const isFirst = stepIndex === 0;
-  const isLast = stepIndex === CLIMATE_PLAN_STEPS.length - 1;
+  const isLast = stepIndex === steps.length - 1;
   const centerStep = step.kind === "municipality" || step.kind === "download";
   const canContinue = !isFirst || wizard.selectedName != null;
 
   return (
     <div className="mx-auto flex h-[calc(100dvh-9rem)] min-h-[32rem] w-full max-w-[960px] flex-col">
-      <FillProgress step={stepIndex} steps={CLIMATE_PLAN_STEPS.length} />
+      <FillProgress step={stepIndex} steps={steps.length} />
 
       <div
         className={cn(
@@ -294,10 +299,14 @@ export function ClimatePlanView() {
                 step={step}
                 answers={wizard.answers}
                 checks={wizard.checks}
-                included={wizard.included[step.id] ?? false}
                 onAnswer={wizard.setAnswer}
                 onCheck={wizard.setCheck}
-                onInclude={(include) => wizard.setIncluded(step.id, include)}
+              />
+            )}
+            {step.kind === "sections" && (
+              <SectionPicker
+                included={wizard.included}
+                onToggle={wizard.setIncluded}
               />
             )}
             {step.kind === "download" && (
@@ -326,6 +335,20 @@ export function ClimatePlanView() {
                     {wizard.downloadError}
                   </p>
                 )}
+                <div className="mt-10">
+                  <AddSectionList
+                    included={wizard.included}
+                    onAdd={(stepId) => {
+                      const next = { ...wizard.included, [stepId]: true };
+                      wizard.setIncluded(stepId, true);
+                      setStepIndex(
+                        visibleClimatePlanSteps(next).findIndex(
+                          (item) => item.id === stepId,
+                        ),
+                      );
+                    }}
+                  />
+                </div>
               </div>
             )}
           </div>

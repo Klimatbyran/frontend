@@ -5,7 +5,10 @@ import {
   buildClimatePlanDocument,
   climatePlanDocumentLines,
 } from "./climatePlanDocument";
-import { CLIMATE_PLAN_STEPS } from "./climatePlanContent";
+import {
+  CLIMATE_PLAN_STEPS,
+  visibleClimatePlanSteps,
+} from "./climatePlanContent";
 import {
   buildClimatePlanFigures,
   type ClimatePlanMunicipality,
@@ -115,6 +118,15 @@ describe("climate plan steps", () => {
     );
     expect(new Set(stepIds).size).toBe(stepIds.length);
     expect(new Set(fieldIds).size).toBe(fieldIds.length);
+  });
+
+  it("keeps tillval out until they are picked", () => {
+    const core = visibleClimatePlanSteps({}).map((step) => step.id);
+    expect(core).toContain("sections");
+    expect(core).not.toContain("food-actions");
+    expect(
+      visibleClimatePlanSteps({ "food-actions": true }).map((step) => step.id),
+    ).toContain("food-actions");
   });
 
   it("leaves out the removed adaptation, justice and communication steps", () => {
