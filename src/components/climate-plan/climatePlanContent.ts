@@ -7,7 +7,8 @@ export type ClimatePlanField = {
   kind: "input" | "textarea" | "checkbox";
   unit?: string;
   placeholder?: string;
-  fromKlimatkollen?: boolean;
+  /** Left out of the plan unless the user ticks it in. */
+  optional?: boolean;
 };
 
 type FieldGroup = {
@@ -18,6 +19,10 @@ type FieldGroup = {
 type ClimatePlanSection = {
   title: string;
   intro?: string;
+  /** Shown on every step in the section. */
+  tip?: string;
+  /** All fields share one step instead of one step per text area. */
+  singleStep?: boolean;
   fields?: ClimatePlanField[];
   groups?: FieldGroup[];
 };
@@ -27,25 +32,16 @@ type ClimatePlanPart = {
   sections: ClimatePlanSection[];
 };
 
-const SPECIFICITY_TIP =
-  "Nämn vem som ansvarar, till när det ska vara gjort, vad som ska göras och genom vilken mekanism. Ju fler av de fyra, desto bättre.";
+const SPECIFICITY_TIP = "Ange vem som ansvarar, när, vad och hur.";
 
 const withSpecificityTip = (field: ClimatePlanField): ClimatePlanField => ({
   ...field,
   tip: SPECIFICITY_TIP,
 });
 
-const fromKlimatkollen = (
-  id: string,
-  label: string,
-  unit?: string,
-): ClimatePlanField => ({
-  id,
-  label,
-  kind: "input",
-  unit,
-  fromKlimatkollen: true,
-  placeholder: "Hämtas från Klimatkollen",
+const optional = (field: ClimatePlanField): ClimatePlanField => ({
+  ...field,
+  optional: true,
 });
 
 const emptyInput = (
@@ -87,70 +83,31 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
     sections: [
       {
         title: "Politiskt löfte och vision",
-        intro:
-          "Ett offentligt åtagande i linje med Parisavtalet, och en bild av den klimatneutrala kommunen.",
         fields: [
           withSpecificityTip(
             textArea(
               "pledge",
               "Offentligt åtagande",
-              "Löfte från kommunens ledning om brådskande och rättvisa klimatåtgärder mot 1,5-gradersmålet.",
+              "Ledningens löfte om klimatåtgärder i linje med 1,5-gradersmålet.",
             ),
           ),
           textArea(
             "vision",
             "Visionen",
-            "Hur kommunen ska se ut när den är klimatneutral, och vad det betyder för invånarnas livskvalitet.",
-          ),
-        ],
-      },
-      {
-        title: "Nuläget: klimatpåverkan och utsatthet",
-        intro:
-          "Utsläppen inom kommungränsen kommer från Klimatkollen. Konsumtion och klimatrisker beskrivs här.",
-        fields: [
-          emptyInput(
-            "consumption-total",
-            "Konsumtionsbaserade utsläpp",
-            "tCO₂e",
-            "Utsläpp från mat, varor och tjänster som köps.",
-          ),
-          fromKlimatkollen(
-            "consumption-per-capita",
-            "Konsumtionsbaserade utsläpp per invånare",
-            "tCO₂e",
-          ),
-          textArea(
-            "climate-risk",
-            "Klimatrisker och sårbarhet",
-            "Extremväder som värmeböljor och skyfall, och vilka områden och grupper som är mest utsatta.",
+            "Hur kommunen ser ut som klimatneutral, och vad det betyder för invånarna.",
           ),
         ],
       },
       {
         title: "Målsättningar",
+        tip: `Gäller alla mål: ${SPECIFICITY_TIP.toLowerCase()}`,
+        singleStep: true,
         fields: [
           {
             ...emptyInput("net-zero-year", "År för nettonoll"),
             placeholder: "till exempel 2030",
           },
-          withSpecificityTip(
-            textArea(
-              "milestones",
-              "Etappmål",
-              "Delmål på vägen mot nettonoll.",
-            ),
-          ),
-          textArea(
-            "adaptation-goals",
-            "Anpassningsmål",
-            "Mål för att bygga motståndskraft och skydda samhället.",
-          ),
-          textArea(
-            "justice-goals",
-            "Rättvisemål",
-            "Hur omställningen stärker folkhälsan och inte drabbar utsatta grupper.",
-          ),
+          textArea("milestones", "Etappmål", "Delmål på vägen mot nettonoll."),
         ],
       },
     ],
@@ -159,66 +116,71 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
     kicker: "Del 2",
     sections: [
       {
-        title: "Åtgärdspaket och sektorstrategier",
-        intro: "Konkreta insatser där utsläppen är störst.",
+        title: "Åtgärdspaket",
         fields: [
           withSpecificityTip(
             textArea(
               "transport-actions",
               "Transporter och mobilitet",
-              "Cykel- och gångvägar, kollektivtrafik och laddinfrastruktur.",
+              "Cykel och gång, kollektivtrafik och laddinfrastruktur.",
             ),
           ),
           withSpecificityTip(
             textArea(
               "energy-actions",
               "Energi och bebyggelse",
-              "Kommunens egna lokaler, lokal förnybar energi och klimatkrav vid nybyggnation.",
+              "Egna lokaler, lokal förnybar energi och klimatkrav vid nybyggnation.",
             ),
           ),
-          withSpecificityTip(
-            textArea(
-              "food-actions",
-              "Mat och konsumtion",
-              "Matsvinn, klimatsmart mat i skola och omsorg, återbruk och delning.",
+          optional(
+            withSpecificityTip(
+              textArea(
+                "food-actions",
+                "Mat och konsumtion",
+                "Matsvinn, klimatsmart mat i skola och omsorg, återbruk och delning.",
+              ),
             ),
           ),
-          withSpecificityTip(
-            textArea(
-              "nature-actions",
-              "Natur och kolsänkor",
-              "Träd, grönområden och biokol som binder koldioxid och tar hand om vatten.",
+          optional(
+            withSpecificityTip(
+              textArea(
+                "nature-actions",
+                "Natur och kolsänkor",
+                "Träd, grönområden och biokol som binder koldioxid.",
+              ),
             ),
           ),
         ],
       },
       {
-        title: "Finansiering och investeringar",
+        title: "Finansiering",
         fields: [
           textArea(
             "investment-plan",
             "Klimatinvesteringsplan",
-            "Vad omställningen kostar, var finansieringen kommer ifrån och vilka pengar som styrs om.",
+            "Vad omställningen kostar och var pengarna kommer ifrån.",
           ),
-          textArea(
-            "green-procurement",
-            "Hållbara inköp",
-            "Hur kommunen använder upphandlingen för att ställa klimatkrav.",
+          optional(
+            textArea(
+              "green-procurement",
+              "Hållbara inköp",
+              "Hur upphandlingen används för att ställa klimatkrav.",
+            ),
           ),
         ],
       },
       {
-        title: "Styrning, organisation och samverkan",
+        title: "Styrning och samverkan",
         fields: [
           textArea(
             "mainstreaming",
             "Klimatintegrering",
-            "Klimat i besluten i alla förvaltningar, från stadsplanering till äldreomsorg.",
+            "Klimat i besluten i alla förvaltningar.",
           ),
           textArea(
             "collaboration",
             "Samverkan och medborgarengagemang",
-            "Klimatkontrakt med näringslivet, och dialog med invånare, särskilt unga och utsatta grupper.",
+            "Klimatkontrakt med näringslivet och dialog med invånarna.",
           ),
         ],
       },
@@ -228,32 +190,19 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
     kicker: "Del 3",
     sections: [
       {
-        title: "Process för uppföljning",
+        title: "Uppföljning",
         fields: [
           textArea(
-            "yearly-cycle",
-            "Årshjulet",
-            "Klimatmålen följs upp varje år, med samma vikt som de ekonomiska målen.",
-          ),
-          textArea(
-            "reporting",
-            "Återrapportering",
-            "Resultat till kommunstyrelse eller fullmäktige, och öppet till invånarna.",
+            "follow-up",
+            "Årshjulet och återrapportering",
+            "Hur målen följs upp varje år, hur resultaten når fullmäktige och invånarna, och hur planen justeras när en åtgärd inte fungerar.",
           ),
         ],
       },
       {
-        title: "Kvantitativa klimatnyckeltal",
-        intro:
-          "Fält märkta Klimatkollen är redan ifyllda. Övriga fylls i av kommunen.",
+        title: "Egna nyckeltal",
+        intro: "Klimatkollens siffror finns redan med under Nuläge.",
         groups: [
-          {
-            title: "Övergripande utsläpp",
-            fields: [
-              fromKlimatkollen("kpi-total", "Totala utsläpp", "tCO₂e"),
-              emptyInput("kpi-per-capita", "Utsläpp per invånare", "tCO₂e"),
-            ],
-          },
           {
             title: "Energi och uppvärmning",
             fields: [
@@ -265,54 +214,33 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
               emptyInput(
                 "district-heating",
                 "Klimatpåverkan från fjärrvärmen",
-                "ton CO₂e/kWh",
+                "g CO₂e/kWh",
               ),
-              emptyInput("solar", "Installerad effekt av solceller", "MW"),
-              emptyInput("wind", "Vindkraft", "MWh"),
-            ],
+              emptyInput("solar", "Elproduktion från solceller", "MWh/år"),
+              emptyInput("wind", "Elproduktion från vindkraft", "MWh/år"),
+            ].map(optional),
           },
           {
-            title: "Transporter",
+            title: "Kommunens egna fordon",
             fields: [
-              emptyInput(
-                "kpi-transport",
-                "Transportsektorns utsläpp per invånare",
-                "tCO₂e",
-              ),
-              emptyInput(
-                "modal-split",
-                "Färdmedelsfördelning",
-                undefined,
-                "Andel resor med gång, cykel, kollektivtrafik och bil.",
-              ),
-              emptyInput(
-                "fossil-free-vehicles",
-                "Andel fossiloberoende fordon och förnybara drivmedel",
-                "%",
-              ),
-              emptyInput(
-                "municipal-fleet",
-                "Kommunorganisationens egna fordon",
-                undefined,
-                "Andel miljöbilar och tjänsteresor.",
-              ),
-              fromKlimatkollen("kpi-ev-change", "Ökning av andel elbilar", "%"),
-              fromKlimatkollen("kpi-charge-points", "Elbilar per laddpunkt"),
-              fromKlimatkollen(
-                "kpi-bike-paths",
-                "Cykelvägsmeter per invånare",
-                "m",
+              optional(
+                emptyInput(
+                  "municipal-fleet",
+                  "Kommunorganisationens egna fordon",
+                  undefined,
+                  "Andel miljöbilar och tjänsteresor.",
+                ),
               ),
             ],
           },
           {
-            title: "Konsumtion och resurser",
+            title: "Mat och avfall",
             fields: [
               emptyInput(
                 "food-emissions",
                 "Matens klimatpåverkan",
                 undefined,
-                "Utsläpp per serverad portion eller kg inköpt livsmedel.",
+                "Per serverad portion eller kg inköpt livsmedel.",
               ),
               emptyInput(
                 "food-waste",
@@ -326,66 +254,33 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
                 "%",
                 "Andel hushållsavfall som samlas in för återvinning.",
               ),
-            ],
-          },
-          {
-            title: "Redan kartlagt i Klimatkollen",
-            fields: [
-              fromKlimatkollen("kpi-climate-plan", "Klimatplan"),
-              fromKlimatkollen("kpi-procurement", "Klimatkrav i upphandlingar"),
-            ],
+            ].map(optional),
           },
         ],
       },
       {
         title: "Kvalitativa åtgärdsnyckeltal",
-        intro:
-          "Om kommunen har processerna på plats för att driva omställningen.",
+        intro: "Finns processerna på plats för att driva omställningen?",
         fields: [
           check(
             "check-companies",
             "Bolagsstyrning",
-            "Finns krav på klimatneutralitet i ägardirektiven till kommunala bolag?",
+            "Krav på klimatneutralitet i ägardirektiven till kommunala bolag?",
           ),
           check(
             "check-construction",
             "Byggande",
-            "Ställs krav på livscykelanalys, träbyggnation och energieffektivisering vid markanvisningar och nybyggnation?",
+            "Krav på livscykelanalys och energieffektivisering vid nybyggnation?",
           ),
           check(
             "check-finance",
             "Finans",
-            "Är kommunens pensionskapital och aktier fossilfria?",
+            "Är pensionskapital och aktier fossilfria?",
           ),
           check(
             "check-procurement",
             "Upphandling",
-            "Ställs klimatkrav vid inköp av IT, möbler, entreprenader och transporttjänster?",
-          ),
-        ],
-      },
-    ],
-  },
-  {
-    kicker: "Del 4",
-    sections: [
-      {
-        title: "Öppen kommunikation",
-        fields: [
-          textArea(
-            "open-reporting",
-            "Informera och bygga tillit",
-            "Offentliga rapporter och kampanjer som gör uppföljningen begriplig för invånarna.",
-          ),
-          textArea(
-            "celebrate",
-            "Fira framgångar",
-            "Goda initiativ, klimatpris och de nyttor som kommer på köpet, som svalka, vatten och en bättre boendemiljö.",
-          ),
-          textArea(
-            "learning",
-            "Lärande kultur",
-            "Hur planen justeras när en åtgärd inte fungerar.",
+            "Klimatkrav vid inköp av IT, möbler, entreprenader och transporter?",
           ),
         ],
       },
@@ -405,6 +300,8 @@ export type WizardStep = {
   fields: ClimatePlanField[];
   /** A single text area grows to fill the step. */
   grow?: boolean;
+  /** The user ticks the step in before it becomes part of the plan. */
+  optional?: boolean;
 };
 
 const INPUTS_PER_STEP = 4;
@@ -420,11 +317,33 @@ function chunkFields(
   return chunks;
 }
 
+function fieldStep(
+  kicker: string,
+  title: string,
+  intro: string | undefined,
+  tip: string | undefined,
+  fields: ClimatePlanField[],
+  grow?: boolean,
+): WizardStep {
+  return {
+    id: fields[0].id,
+    kicker,
+    title,
+    intro,
+    tip,
+    kind: "fields",
+    fields,
+    grow,
+    optional: fields.every((field) => field.optional),
+  };
+}
+
 function pushFieldSteps(
   steps: WizardStep[],
   kicker: string,
   title: string,
   intro: string | undefined,
+  sectionTip: string | undefined,
   fields: ClimatePlanField[],
 ) {
   const textAreas = fields.filter((field) => field.kind === "textarea");
@@ -433,42 +352,36 @@ function pushFieldSteps(
 
   for (const [index, group] of chunkFields(inputs, INPUTS_PER_STEP).entries()) {
     const single = group.length === 1;
-    steps.push({
-      id: group[0].id,
-      kicker,
-      title: single
-        ? group[0].label
-        : index === 0
-          ? title
-          : `${title}, fortsättning`,
-      intro: single ? group[0].hint : index === 0 ? intro : undefined,
-      kind: "fields",
-      fields: group,
-    });
+    steps.push(
+      fieldStep(
+        kicker,
+        single
+          ? group[0].label
+          : index === 0
+            ? title
+            : `${title}, fortsättning`,
+        single ? group[0].hint : index === 0 ? intro : undefined,
+        sectionTip,
+        group,
+      ),
+    );
   }
 
   for (const field of textAreas) {
-    steps.push({
-      id: field.id,
-      kicker,
-      title: field.label,
-      intro: field.hint,
-      tip: field.tip,
-      kind: "fields",
-      fields: [field],
-      grow: true,
-    });
+    steps.push(
+      fieldStep(
+        kicker,
+        field.label,
+        field.hint,
+        sectionTip ?? field.tip,
+        [field],
+        true,
+      ),
+    );
   }
 
   if (checks.length > 0) {
-    steps.push({
-      id: checks[0].id,
-      kicker,
-      title,
-      intro,
-      kind: "fields",
-      fields: checks,
-    });
+    steps.push(fieldStep(kicker, title, intro, sectionTip, checks));
   }
 }
 
@@ -478,8 +391,7 @@ function buildWizardSteps(): WizardStep[] {
       id: "municipality",
       kicker: "Start",
       title: "Välj kommun",
-      intro:
-        "Sök eller välj i listan. Utsläppen hämtas från Klimatkollen för den kommun som valts.",
+      intro: "Utsläpp och nyckeltal hämtas från Klimatkollen.",
       kind: "municipality",
       fields: [],
     },
@@ -487,8 +399,7 @@ function buildWizardSteps(): WizardStep[] {
       id: "emissions",
       kicker: "Nuläge",
       title: "Utsläpp i kommunen",
-      intro:
-        "Territoriella utsläpp och fördelning per sektor. Fylls i automatiskt.",
+      intro: "Fylls i automatiskt från Klimatkollen.",
       kind: "emissions",
       fields: [],
     },
@@ -497,12 +408,23 @@ function buildWizardSteps(): WizardStep[] {
   for (const part of CLIMATE_PLAN_PARTS) {
     for (const section of part.sections) {
       const kicker = `${part.kicker} · ${section.title}`;
-      if (section.fields) {
+      if (section.fields && section.singleStep) {
+        steps.push(
+          fieldStep(
+            kicker,
+            section.title,
+            section.intro,
+            section.tip,
+            section.fields,
+          ),
+        );
+      } else if (section.fields) {
         pushFieldSteps(
           steps,
           kicker,
           section.title,
           section.intro,
+          section.tip,
           section.fields,
         );
       }
@@ -512,6 +434,7 @@ function buildWizardSteps(): WizardStep[] {
           kicker,
           group.title,
           index === 0 ? section.intro : undefined,
+          section.tip,
           group.fields,
         );
       });
@@ -522,8 +445,7 @@ function buildWizardSteps(): WizardStep[] {
     id: "download",
     kicker: "Klar",
     title: "Ladda ner klimatplanen",
-    intro:
-      "Word-filen fylls med kommunens siffror och det som skrivits i fälten.",
+    intro: "Word-filen fylls med kommunens siffror och dina svar.",
     kind: "download",
     fields: [],
   });
@@ -541,21 +463,4 @@ export function initialAnswers(): Record<string, string> {
     }
   }
   return answers;
-}
-
-/** Klimatkollen values win when present. A missing value can still be typed. */
-export function resolveClimatePlanAnswers(
-  userAnswers: Record<string, string>,
-  prefill: Record<string, string> | null,
-): Record<string, string> {
-  const resolved = { ...userAnswers };
-  for (const step of CLIMATE_PLAN_STEPS) {
-    for (const field of step.fields) {
-      if (!field.fromKlimatkollen) continue;
-      const filled = prefill?.[field.id]?.trim() ?? "";
-      resolved[field.id] =
-        filled || (prefill ? (userAnswers[field.id] ?? "") : "");
-    }
-  }
-  return resolved;
 }

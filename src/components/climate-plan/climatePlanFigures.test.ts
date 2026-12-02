@@ -5,10 +5,7 @@ import {
   buildClimatePlanDocument,
   climatePlanDocumentLines,
 } from "./climatePlanDocument";
-import {
-  CLIMATE_PLAN_STEPS,
-  resolveClimatePlanAnswers,
-} from "./climatePlanContent";
+import { CLIMATE_PLAN_STEPS } from "./climatePlanContent";
 import {
   buildClimatePlanFigures,
   type ClimatePlanMunicipality,
@@ -29,8 +26,13 @@ const municipality: ClimatePlanMunicipality = {
   ],
 };
 
+const fact = (
+  figures: ReturnType<typeof buildClimatePlanFigures>,
+  label: string,
+) => figures.knownFacts.find((item) => item.label === label)?.value;
+
 describe("buildClimatePlanFigures", () => {
-  it("fills Klimatkollen answers from the municipality", () => {
+  it("fills Klimatkollen figures from the municipality", () => {
     const figures = buildClimatePlanFigures(municipality, {
       "2023": {
         Transporter: 42,
@@ -40,13 +42,12 @@ describe("buildClimatePlanFigures", () => {
     });
 
     expect(figures.stats[0]?.caption).toBe("2023, inom kommungränsen");
-    expect(figures.answers["kpi-total"]).toBe(
-      formatEmissionsAbsolute(480000, "sv"),
-    );
-    expect(figures.answers["kpi-climate-plan"]).toBe("Antagen 2022");
-    expect(figures.answers["kpi-procurement"]).toBe("Ja");
-    expect(figures.answers["kpi-charge-points"]).toBe("8");
-    expect(figures.answers["consumption-per-capita"]).toBe("6,2");
+    expect(figures.stats[0]?.value).toBe(formatEmissionsAbsolute(480000, "sv"));
+    expect(figures.stats[2]?.value).toBe("6,2");
+    expect(fact(figures, "Klimatplan")).toBe("Antagen 2022");
+    expect(fact(figures, "Klimatkrav i upphandlingar")).toBe("Ja");
+    expect(fact(figures, "Elbilar per laddpunkt")).toBe("8");
+    expect(fact(figures, "Transporternas andel av utsläppen")).toBe("42");
     expect(figures.sectors.map((sector) => sector.label)).toEqual([
       "Transporter",
       "El och fjärrvärme",
@@ -69,9 +70,10 @@ describe("buildClimatePlanFigures", () => {
       undefined,
     );
 
-    expect(figures.answers["kpi-climate-plan"]).toBe("Saknar klimatplan");
-    expect(figures.answers["kpi-charge-points"]).toBe("Saknar laddpunkter");
-    expect(figures.answers["kpi-procurement"]).toBe("Nej");
+    expect(fact(figures, "Klimatplan")).toBe("Saknar klimatplan");
+    expect(fact(figures, "Elbilar per laddpunkt")).toBe("Saknar laddpunkter");
+    expect(fact(figures, "Klimatkrav i upphandlingar")).toBe("Nej");
+    expect(fact(figures, "Transporternas andel av utsläppen")).toBeUndefined();
     expect(figures.sectors).toEqual([]);
   });
 
@@ -85,7 +87,7 @@ describe("buildClimatePlanFigures", () => {
       undefined,
     );
 
-    expect(figures.answers["kpi-climate-plan"]).toBe("Plan utan angivet år");
+    expect(fact(figures, "Klimatplan")).toBe("Plan utan angivet år");
   });
 
   it("ignores an emissions year that is not a number", () => {
@@ -102,32 +104,6 @@ describe("buildClimatePlanFigures", () => {
   });
 });
 
-describe("resolveClimatePlanAnswers", () => {
-  it("keeps a typed value when Klimatkollen has no number, and drops it when no municipality is chosen", () => {
-    const kept = resolveClimatePlanAnswers(
-      { "kpi-total": "12", pledge: "Ett löfte" },
-      { "kpi-total": "" },
-    );
-    expect(kept["kpi-total"]).toBe("12");
-    expect(kept.pledge).toBe("Ett löfte");
-
-    const cleared = resolveClimatePlanAnswers(
-      { "kpi-total": "12", pledge: "Ett löfte" },
-      null,
-    );
-    expect(cleared["kpi-total"]).toBe("");
-    expect(cleared.pledge).toBe("Ett löfte");
-  });
-
-  it("uses the Klimatkollen value when one exists", () => {
-    const resolved = resolveClimatePlanAnswers(
-      { "kpi-total": "12" },
-      { "kpi-total": "480" },
-    );
-    expect(resolved["kpi-total"]).toBe("480");
-  });
-});
-
 describe("climate plan steps", () => {
   it("gives every step and field its own id", () => {
     const stepIds = CLIMATE_PLAN_STEPS.map((step) => step.id);
@@ -136,6 +112,22 @@ describe("climate plan steps", () => {
     );
     expect(new Set(stepIds).size).toBe(stepIds.length);
     expect(new Set(fieldIds).size).toBe(fieldIds.length);
+  });
+
+  it("leaves out the removed adaptation, justice and communication steps", () => {
+    const fieldIds = CLIMATE_PLAN_STEPS.flatMap((step) =>
+      step.fields.map((field) => field.id),
+    );
+    for (const removed of [
+      "climate-risk",
+      "adaptation-goals",
+      "justice-goals",
+      "open-reporting",
+      "yearly-cycle",
+      "reporting",
+    ]) {
+      expect(fieldIds).not.toContain(removed);
+    }
   });
 });
 
@@ -146,11 +138,11 @@ describe("climatePlanDocumentLines", () => {
       municipalityName: "Uppsala",
       figures,
       answers: {
-        ...figures.answers,
         pledge:
           "Kommunstyrelsen, 2030, halvera resorna med bil, via klimatkontrakt",
       },
       checks: { "check-companies": true },
+      included: { "food-actions": true },
       createdAt: new Date("2026-11-17T12:00:00Z"),
     });
 
@@ -167,11 +159,14 @@ describe("climatePlanDocumentLines", () => {
     expect(lines).toContain("Ej ifyllt");
     expect(lines).not.toContain("Visionen: Ej ifyllt");
     expect(lines).toContain("Bolagsstyrning: Ja");
-    const situation = "Nuläget: klimatpåverkan och utsatthet";
-    expect(lines.filter((line) => line.includes(situation))).toEqual([
-      `Del 1 · ${situation}`,
+    const vision = "Politiskt löfte och vision";
+    expect(lines.filter((line) => line.includes(vision))).toEqual([
+      `Del 1 · ${vision}`,
     ]);
     expect(lines.some((line) => line.startsWith("Totala utsläpp:"))).toBe(true);
+    expect(lines).toContain("Klimatplan: Antagen 2022");
+    expect(lines).toContain("Mat och konsumtion");
+    expect(lines).not.toContain("Natur och kolsänkor");
   });
 
   it("builds a docx file", async () => {
@@ -180,7 +175,7 @@ describe("climatePlanDocumentLines", () => {
       buildClimatePlanDocument({
         municipalityName: "Uppsala",
         figures,
-        answers: figures.answers,
+        answers: {},
         checks: {},
         createdAt: new Date("2026-11-17T12:00:00Z"),
       }),
