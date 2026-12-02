@@ -17,7 +17,6 @@ const municipality: ClimatePlanMunicipality = {
   electricCarChangePercent: 24,
   climatePlanYear: 2022,
   bicycleMetrePerCapita: 3.4,
-  totalConsumptionEmission: 6.2,
   electricVehiclePerChargePoints: 8,
   procurementScore: 2,
   emissions: [
@@ -38,12 +37,16 @@ describe("buildClimatePlanFigures", () => {
         Transporter: 42,
         Jordbruk: 18,
         "El och fjärrvärme": 40,
+        "Biogena utsläpp": 500,
       },
     });
 
     expect(figures.stats[0]?.caption).toBe("2023, inom kommungränsen");
     expect(figures.stats[0]?.value).toBe(formatEmissionsAbsolute(480000, "sv"));
-    expect(figures.stats[2]?.value).toBe("6,2");
+    expect(figures.stats.map((stat) => stat.label)).toEqual([
+      "Totala utsläpp",
+      "Förändring",
+    ]);
     expect(fact(figures, "Klimatplan")).toBe("Antagen 2022");
     expect(fact(figures, "Klimatkrav i upphandlingar")).toBe("Ja");
     expect(fact(figures, "Elbilar per laddpunkt")).toBe("8");
@@ -165,6 +168,9 @@ describe("climatePlanDocumentLines", () => {
     ]);
     expect(lines.some((line) => line.startsWith("Totala utsläpp:"))).toBe(true);
     expect(lines).toContain("Klimatplan: Antagen 2022");
+    expect(lines.some((line) => /konsumtionsutsläpp|biogen/i.test(line))).toBe(
+      false,
+    );
     expect(lines).toContain("Mat och konsumtion");
     expect(lines).not.toContain("Natur och kolsänkor");
   });

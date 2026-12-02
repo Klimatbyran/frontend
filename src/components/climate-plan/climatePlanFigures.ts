@@ -3,7 +3,6 @@ import { climatePlanStatusLabel } from "@/lib/climatePlanStatus";
 import {
   formatEmissionsAbsolute,
   formatPercentChange,
-  localizeUnit,
 } from "@/utils/formatting/localization";
 
 export type ClimatePlanMunicipality = {
@@ -14,7 +13,6 @@ export type ClimatePlanMunicipality = {
   /** When set without a year, KPI text is “plan without year”, not missing. */
   climatePlanLink?: string | null;
   bicycleMetrePerCapita: number;
-  totalConsumptionEmission: number;
   electricVehiclePerChargePoints: number | null;
   procurementScore: number;
   emissions: ({ year: string | number; value: number } | null)[];
@@ -111,8 +109,10 @@ function sectorShares(
   year: number | null,
 ): ClimatePlanSectorShare[] {
   if (!sectorsByYear || year == null) return [];
+  // Biogenic emissions are out of scope for the plan, even if the API adds them as a sector.
   const entries = Object.entries(sectorsByYear[String(year)] ?? {}).filter(
-    ([, value]) => Number.isFinite(value) && value > 0,
+    ([name, value]) =>
+      !/biogen/i.test(name) && Number.isFinite(value) && value > 0,
   );
   const total = entries.reduce((sum, [, value]) => sum + value, 0);
   if (total <= 0) return [];
@@ -159,11 +159,6 @@ export function buildClimatePlanFigures(
       ),
       caption: "sedan 2015",
       valueClassName: increased ? "text-pink-3" : "text-orange-2",
-    },
-    {
-      label: "Konsumtionsutsläpp per invånare",
-      value: localizeUnit(municipality.totalConsumptionEmission, "sv") ?? "–",
-      unit: "tCO₂e",
     },
   ];
 
