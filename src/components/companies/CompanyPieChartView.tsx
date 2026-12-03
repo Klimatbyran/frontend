@@ -102,9 +102,13 @@ const PieChartView: React.FC<PieChartViewProps> = ({
     total: filteredTotal,
   }));
 
+  const pieChartKey = dataWithTotal
+    .map((entry) => `${entry.name}-${entry.value}`)
+    .join("|");
+
   return (
     <ResponsiveContainer width="100%" height={Math.max(outerRadius * 2.5, 300)}>
-      <PieChart>
+      <PieChart key={pieChartKey}>
         <Pie
           data={dataWithTotal}
           dataKey="value"

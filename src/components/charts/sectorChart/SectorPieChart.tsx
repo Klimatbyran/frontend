@@ -174,9 +174,8 @@ const SectorPieChart: React.FC<SectorPieChartProps> = ({
       }`}
     >
       {outerRadius > 0 && (
-        <PieChart width={side} height={side}>
+        <PieChart key={pieAnimationKey} width={side} height={side}>
           <Pie
-            key={pieAnimationKey}
             data={pieDataWithTotal}
             dataKey="value"
             nameKey={displayNameKey}
