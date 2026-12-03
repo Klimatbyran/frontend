@@ -1,5 +1,5 @@
 import { Document, HeadingLevel, Packer, Paragraph, TextRun } from "docx";
-import { CLIMATE_PLAN_STEPS, type WizardStep } from "./climatePlanContent";
+import { visibleClimatePlanSteps, type WizardStep } from "./climatePlanContent";
 import type { ClimatePlanFigures, ClimatePlanStat } from "./climatePlanFigures";
 
 export type ClimatePlanDocumentInput = {
@@ -7,7 +7,7 @@ export type ClimatePlanDocumentInput = {
   figures: ClimatePlanFigures | null;
   answers: Record<string, string>;
   checks: Record<string, boolean>;
-  /** Optional steps the user ticked in. Others are left out of the file. */
+  /** Tillval the user picked. Others are left out of the file. */
   included?: Record<string, boolean>;
   createdAt?: Date;
 };
@@ -88,9 +88,8 @@ function documentBlocks(input: ClimatePlanDocumentInput): DocBlock[] {
   }
 
   let part = "";
-  for (const step of CLIMATE_PLAN_STEPS) {
+  for (const step of visibleClimatePlanSteps(input.included ?? {})) {
     if (step.kind !== "fields") continue;
-    if (step.optional && !input.included?.[step.id]) continue;
     if (step.kicker !== part) {
       part = step.kicker;
       blocks.push({ kind: "part", text: step.kicker });

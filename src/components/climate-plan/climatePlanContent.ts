@@ -288,7 +288,12 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
   },
 ];
 
-type WizardStepKind = "municipality" | "emissions" | "fields" | "download";
+type WizardStepKind =
+  | "municipality"
+  | "emissions"
+  | "sections"
+  | "fields"
+  | "download";
 
 export type WizardStep = {
   id: string;
@@ -300,7 +305,7 @@ export type WizardStep = {
   fields: ClimatePlanField[];
   /** A single text area grows to fill the step. */
   grow?: boolean;
-  /** The user ticks the step in before it becomes part of the plan. */
+  /** Only shown, and exported, when the user picks it as a tillval. */
   optional?: boolean;
 };
 
@@ -403,6 +408,15 @@ function buildWizardSteps(): WizardStep[] {
       kind: "emissions",
       fields: [],
     },
+    {
+      id: "sections",
+      kicker: "Upplägg",
+      title: "Välj tillval",
+      intro:
+        "Kärnan i planen är alltid med. Välj vilka tillval som ska ingå. Övriga hoppas över och kommer inte med i Word-filen.",
+      kind: "sections",
+      fields: [],
+    },
   ];
 
   for (const part of CLIMATE_PLAN_PARTS) {
@@ -454,6 +468,24 @@ function buildWizardSteps(): WizardStep[] {
 }
 
 export const CLIMATE_PLAN_STEPS = buildWizardSteps();
+
+export const OPTIONAL_STEPS = CLIMATE_PLAN_STEPS.filter(
+  (step) => step.optional,
+);
+
+/** The steps the wizard walks through and the Word file contains. */
+export function visibleClimatePlanSteps(
+  included: Record<string, boolean>,
+): WizardStep[] {
+  return CLIMATE_PLAN_STEPS.filter(
+    (step) => !step.optional || included[step.id],
+  );
+}
+
+/** Section name from the kicker, such as "Åtgärdspaket" from "Del 2 · Åtgärdspaket". */
+export function stepSectionName(step: WizardStep): string {
+  return step.kicker.split(" · ").at(-1) ?? step.kicker;
+}
 
 export function initialAnswers(): Record<string, string> {
   const answers: Record<string, string> = {};

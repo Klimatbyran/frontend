@@ -95,7 +95,7 @@ function CheckQuestion({
   );
 }
 
-function StepFields({
+export function FieldsStep({
   step,
   answers,
   checks,
@@ -155,52 +155,6 @@ function StepFields({
           hideLabel={single}
         />
       ))}
-    </div>
-  );
-}
-
-export function FieldsStep({
-  step,
-  answers,
-  checks,
-  included,
-  onAnswer,
-  onCheck,
-  onInclude,
-}: {
-  step: WizardStep;
-  answers: Record<string, string>;
-  checks: Record<string, boolean>;
-  included: boolean;
-  onAnswer: (id: string, value: string) => void;
-  onCheck: (id: string, checked: boolean) => void;
-  onInclude: (include: boolean) => void;
-}) {
-  const fields = (
-    <StepFields
-      step={step}
-      answers={answers}
-      checks={checks}
-      onAnswer={onAnswer}
-      onCheck={onCheck}
-    />
-  );
-  if (!step.optional) return fields;
-
-  return (
-    <div className={cn("flex flex-col gap-6", step.grow && "min-h-0 flex-1")}>
-      <CheckQuestion
-        id={`include-${step.id}`}
-        label="Ta med i planen"
-        hint={
-          step.fields.length > 1
-            ? `Tillval: ${step.fields.map((field) => field.label.toLocaleLowerCase("sv")).join(", ")}.`
-            : "Tillval. Utan bock lämnas avsnittet utanför planen."
-        }
-        checked={included}
-        onChange={onInclude}
-      />
-      {included && fields}
     </div>
   );
 }

@@ -3,7 +3,9 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ClimatePlanView } from "./ClimatePlanView";
 import { downloadClimatePlanDocx } from "./climatePlanDocument";
-import { CLIMATE_PLAN_STEPS } from "./climatePlanContent";
+import { visibleClimatePlanSteps } from "./climatePlanContent";
+
+const CORE_STEPS = visibleClimatePlanSteps({});
 
 const uppsala = {
   name: "Uppsala",
@@ -90,7 +92,7 @@ describe("ClimatePlanView", () => {
     expect(await screen.findByText("Transporter")).toBeInTheDocument();
     expect(screen.getByText("Jordbruk")).toBeInTheDocument();
 
-    for (let index = 1; index < CLIMATE_PLAN_STEPS.length - 1; index += 1) {
+    for (let index = 1; index < CORE_STEPS.length - 1; index += 1) {
       fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     }
 
@@ -118,7 +120,7 @@ describe("ClimatePlanView", () => {
     );
   });
 
-  it("hides an optional step's fields until it is ticked in", async () => {
+  it("walks only through the tillval picked early, and adds one from the last step", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => ({ json: async () => ({ sectors: {} }) })),
@@ -127,19 +129,39 @@ describe("ClimatePlanView", () => {
     renderWizard();
     fireEvent.focus(screen.getByRole("combobox"));
     fireEvent.click(await screen.findByRole("button", { name: "Uppsala" }));
+    fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
+    fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
 
-    const foodStep = CLIMATE_PLAN_STEPS.findIndex(
-      (step) => step.id === "food-actions",
+    const food = screen.getByRole("button", { name: /Mat och konsumtion/ });
+    expect(food).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(food);
+    expect(food).toHaveAttribute("aria-pressed", "true");
+
+    const withFood = visibleClimatePlanSteps({ "food-actions": true });
+    expect(screen.getByRole("progressbar")).toHaveAttribute(
+      "aria-valuemax",
+      String(withFood.length),
     );
-    for (let index = 0; index < foodStep; index += 1) {
-      fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
-    }
 
-    expect(screen.getByText("Mat och konsumtion")).toBeInTheDocument();
-    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Ta med i planen" }));
+    const seen: string[] = [];
+    for (let index = 3; index < withFood.length; index += 1) {
+      fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
+      seen.push(screen.getByRole("heading", { level: 2 }).textContent ?? "");
+    }
+    expect(seen).toContain("Mat och konsumtion");
+    expect(seen).not.toContain("Natur och kolsänkor");
     expect(
-      screen.getByRole("textbox", { name: "Mat och konsumtion" }),
+      screen.queryByRole("checkbox", { name: "Ta med i planen" }),
+    ).toBeNull();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Natur och kolsänkor" }),
+    );
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Natur och kolsänkor",
+    );
+    expect(
+      screen.getByRole("textbox", { name: "Natur och kolsänkor" }),
     ).toBeInTheDocument();
   });
 
@@ -167,10 +189,10 @@ describe("ClimatePlanView", () => {
       "2",
     );
     expect(screen.getByRole("progressbar").firstElementChild).toHaveStyle({
-      transform: `scaleX(${2 / CLIMATE_PLAN_STEPS.length})`,
+      transform: `scaleX(${2 / CORE_STEPS.length})`,
     });
 
-    const yearStep = CLIMATE_PLAN_STEPS.findIndex(
+    const yearStep = CORE_STEPS.findIndex(
       (step) => step.id === "net-zero-year",
     );
     for (let index = 1; index < yearStep; index += 1) {
