@@ -1,11 +1,6 @@
-import { Check, Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
-import {
-  actionButtonClassName,
-  focusOutlineClassName,
-  mutedTextClassName,
-} from "./climatePlanStyles";
+import { focusOutlineClassName, mutedTextClassName } from "./climatePlanStyles";
 import {
   OPTIONAL_STEPS,
   stepSectionName,
@@ -65,37 +60,5 @@ export function SectionPicker({
         );
       })}
     </ul>
-  );
-}
-
-export function AddSectionList({
-  included,
-  onAdd,
-}: {
-  included: Record<string, boolean>;
-  onAdd: (stepId: string) => void;
-}) {
-  const skipped = OPTIONAL_STEPS.filter((step) => !included[step.id]);
-  if (skipped.length === 0) return null;
-
-  return (
-    <div>
-      <p className="mb-3 text-base text-grey">Lägg till ett tillval</p>
-      <ul className="flex flex-wrap gap-2">
-        {skipped.map((step) => (
-          <li key={step.id}>
-            <Button
-              type="button"
-              variant="outline"
-              className={cn("gap-2", actionButtonClassName)}
-              onClick={() => onAdd(step.id)}
-            >
-              <Plus className="h-4 w-4" aria-hidden />
-              {step.title}
-            </Button>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

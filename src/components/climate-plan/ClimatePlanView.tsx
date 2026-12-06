@@ -14,16 +14,28 @@ import {
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
-import { climatePlanWizardSteps, type WizardStep } from "./climatePlanContent";
+import {
+  climatePlanWizardProgress,
+  climatePlanWizardSteps,
+  PICKER_STEP,
+  type WizardStep,
+} from "./climatePlanContent";
 import { FieldsStep } from "./ClimatePlanFieldsStep";
 import { actionButtonClassName, controlClassName } from "./climatePlanStyles";
-import { AddSectionList, SectionPicker } from "./ClimatePlanSectionPicker";
+import { SectionPicker } from "./ClimatePlanSectionPicker";
 import type { ClimatePlanFigures } from "./climatePlanFigures";
 import { useClimatePlanWizard } from "./useClimatePlanWizard";
 
-function FillProgress({ step, steps }: { step: number; steps: number }) {
+function FillProgress({
+  step,
+  steps,
+  scale,
+}: {
+  step: number;
+  steps: number;
+  scale: number;
+}) {
   const current = step + 1;
-  const scale = steps === 0 ? 0 : current / steps;
 
   return (
     <div>
@@ -327,12 +339,17 @@ function EmissionsStep({
 
 export function ClimatePlanView() {
   const wizard = useClimatePlanWizard();
-  const [stepIndex, setStepIndex] = useState(0);
   const steps = useMemo(
     () => climatePlanWizardSteps(wizard.included),
     [wizard.included],
   );
+  const [stepId, setStepId] = useState(steps[0].id);
+  const stepIndex = Math.max(
+    0,
+    steps.findIndex((item) => item.id === stepId),
+  );
   const step = steps[stepIndex];
+  const goTo = (index: number) => setStepId(steps[index].id);
   const isFirst = stepIndex === 0;
   const isLast = stepIndex === steps.length - 1;
   const centerStep = step.kind === "municipality" || step.kind === "download";
@@ -340,7 +357,11 @@ export function ClimatePlanView() {
 
   return (
     <div className="mx-auto flex h-[calc(100dvh-9rem)] min-h-[32rem] w-full max-w-[960px] flex-col">
-      <FillProgress step={stepIndex} steps={steps.length} />
+      <FillProgress
+        step={stepIndex}
+        steps={steps.length}
+        scale={climatePlanWizardProgress(steps, stepIndex)}
+      />
 
       <div
         className={cn(
@@ -379,7 +400,7 @@ export function ClimatePlanView() {
               />
             )}
             {step.kind === "download" && (
-              <div>
+              <div className="flex flex-col items-start">
                 <Button
                   type="button"
                   variant="outline"
@@ -407,20 +428,14 @@ export function ClimatePlanView() {
                     {wizard.downloadError}
                   </p>
                 )}
-                <div className="mt-10">
-                  <AddSectionList
-                    included={wizard.included}
-                    onAdd={(stepId) => {
-                      const next = { ...wizard.included, [stepId]: true };
-                      wizard.setIncluded(stepId, true);
-                      setStepIndex(
-                        climatePlanWizardSteps(next).findIndex(
-                          (item) => item.id === stepId,
-                        ),
-                      );
-                    }}
-                  />
-                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="mt-6 h-auto px-0 py-1 text-base underline underline-offset-4 hover:bg-transparent hover:text-white/80"
+                  onClick={() => setStepId(PICKER_STEP.id)}
+                >
+                  Ändra tillval
+                </Button>
               </div>
             )}
           </div>
@@ -433,7 +448,7 @@ export function ClimatePlanView() {
             type="button"
             variant="ghost"
             size="lg"
-            onClick={() => setStepIndex((current) => current - 1)}
+            onClick={() => goTo(stepIndex - 1)}
           >
             Tillbaka
           </Button>
@@ -445,7 +460,7 @@ export function ClimatePlanView() {
             size="lg"
             className={actionButtonClassName}
             disabled={!canContinue}
-            onClick={() => setStepIndex((current) => current + 1)}
+            onClick={() => goTo(stepIndex + 1)}
           >
             Nästa
           </Button>
