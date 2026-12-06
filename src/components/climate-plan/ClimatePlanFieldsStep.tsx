@@ -2,12 +2,7 @@ import type { ChangeEvent } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import type { ClimatePlanField, WizardStep } from "./climatePlanContent";
-
-export const controlClassName =
-  "w-full rounded-md border border-white/10 bg-black-1 px-3 py-2 text-base font-light text-white placeholder:text-grey focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40";
-
-const checkboxClassName =
-  "mt-1 border-white/40 data-[state=checked]:bg-orange-2 data-[state=checked]:text-black";
+import { checkboxClassName, controlClassName } from "./climatePlanStyles";
 
 function TextQuestion({
   field,
