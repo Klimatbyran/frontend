@@ -48,6 +48,13 @@ function StepHeading({ step }: { step: WizardStep }) {
       {step.intro && (
         <p className="mt-3 max-w-2xl text-base text-grey">{step.intro}</p>
       )}
+      {step.example && (
+        <p className="mt-3 max-w-2xl text-base italic text-grey">
+          <span className="not-italic text-white/80">Exempel: </span>
+          {step.example.text}{" "}
+          <span className="not-italic">(från {step.example.municipality})</span>
+        </p>
+      )}
       {step.tip && (
         <p className="mt-4 max-w-2xl border-l border-white/20 pl-3 text-base text-grey">
           <span className="text-white">Tips. </span>

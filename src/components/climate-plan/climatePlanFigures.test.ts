@@ -121,6 +121,16 @@ describe("climate plan steps", () => {
     expect(new Set(fieldIds).size).toBe(fieldIds.length);
   });
 
+  it("gives every form step an example with a municipality", () => {
+    const fieldSteps = CLIMATE_PLAN_STEPS.filter(
+      (step) => step.kind === "fields",
+    );
+    for (const step of fieldSteps) {
+      expect(step.example?.text, step.id).toBeTruthy();
+      expect(step.example?.municipality, step.id).toBeTruthy();
+    }
+  });
+
   it("keeps tillval out until they are picked", () => {
     const core = includedClimatePlanSteps({}).map((step) => step.id);
     expect(core).not.toContain("food-actions");
