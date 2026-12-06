@@ -51,7 +51,7 @@ const SECTOR_PRESENTATION: Record<string, { label: string; color: string }> = {
     color: "var(--blue-3)",
   },
   "El och fjärrvärme": { label: "El och fjärrvärme", color: "var(--blue-1)" },
-  Arbetsmaskiner: { label: "Arbetsmaskiner", color: "var(--blue-4)" },
+  Arbetsmaskiner: { label: "Arbetsmaskiner", color: "var(--blue-2)" },
   "Produktanvändning (inkl. lösningsmedel)": {
     label: "Produktanvändning",
     color: "var(--green-2)",
@@ -60,7 +60,7 @@ const SECTOR_PRESENTATION: Record<string, { label: string; color: string }> = {
   "Avfall (inkl.avlopp)": { label: "Avfall", color: "var(--pink-2)" },
   "Egen uppvärmning av bostäder och lokaler": {
     label: "Uppvärmning av byggnader",
-    color: "var(--pink-4)",
+    color: "var(--pink-3)",
   },
 };
 

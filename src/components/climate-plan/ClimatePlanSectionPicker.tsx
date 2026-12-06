@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import {
   actionButtonClassName,
   focusOutlineClassName,
+  mutedTextClassName,
 } from "./climatePlanStyles";
 import {
   OPTIONAL_STEPS,
@@ -51,11 +52,11 @@ export function SectionPicker({
                 {selected && <Check className="h-3.5 w-3.5" />}
               </span>
               <span>
-                <span className="block text-sm text-grey">
+                <span className={cn("block text-sm", mutedTextClassName)}>
                   {stepSectionName(step)}
                 </span>
                 <span className="block text-base text-white">{step.title}</span>
-                <span className="mt-1 block text-sm text-grey">
+                <span className={cn("mt-1 block text-sm", mutedTextClassName)}>
                   {stepSummary(step)}
                 </span>
               </span>
