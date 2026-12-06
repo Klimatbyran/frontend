@@ -1,7 +1,8 @@
 import type { ChangeEvent } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
-import type { ClimatePlanField, WizardStep } from "./climatePlanContent";
+import type { WizardStep } from "./climatePlanContent";
+import type { ClimatePlanField } from "./climatePlanQuestions";
 import { checkboxClassName, controlClassName } from "./climatePlanStyles";
 
 function TextQuestion({

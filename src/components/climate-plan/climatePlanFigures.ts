@@ -1,5 +1,7 @@
 import type { SectorEmissionsByYear } from "@/types/emissions";
 import { climatePlanStatusLabel } from "@/lib/climatePlanStatus";
+import { getTranslation } from "@/seo/routes/translation";
+import { getProcurementRequirementsText } from "@/utils/municipality/procurement";
 import {
   formatEmissionsAbsolute,
   formatPercentChange,
@@ -64,6 +66,9 @@ const SECTOR_PRESENTATION: Record<string, { label: string; color: string }> = {
   },
 };
 
+/** The plan is written in Swedish whatever the site language. */
+const swedish = (key: string) => getTranslation(key, "sv");
+
 function latestEmission(emissions: ClimatePlanMunicipality["emissions"]) {
   const points = emissions.filter(
     (point): point is { year: string | number; value: number } =>
@@ -85,12 +90,6 @@ function oneDecimal(value: number): string {
     minimumFractionDigits: 0,
     maximumFractionDigits: 1,
   }).format(value);
-}
-
-function procurementLabel(score: number): string {
-  if (score === 2) return "Ja";
-  if (score === 1) return "Kanske";
-  return "Nej";
 }
 
 function latestSectorYear(
@@ -187,7 +186,7 @@ export function buildClimatePlanFigures(
       label: "Elbilar per laddpunkt",
       value:
         municipality.electricVehiclePerChargePoints == null
-          ? "Saknar laddpunkter"
+          ? swedish("municipalityDetailPage.noChargePoints")
           : oneDecimal(municipality.electricVehiclePerChargePoints),
     },
     {
@@ -207,7 +206,10 @@ export function buildClimatePlanFigures(
     },
     {
       label: "Klimatkrav i upphandlingar",
-      value: procurementLabel(municipality.procurementScore),
+      value: getProcurementRequirementsText(
+        municipality.procurementScore,
+        swedish,
+      ),
     },
   ];
 

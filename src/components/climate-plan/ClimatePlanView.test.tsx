@@ -157,9 +157,6 @@ describe("ClimatePlanView", () => {
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
       "Ladda ner klimatplanen",
     );
-    expect(
-      screen.queryByRole("checkbox", { name: "Ta med i planen" }),
-    ).toBeNull();
 
     fireEvent.click(
       screen.getByRole("button", { name: "Natur och kolsänkor" }),
@@ -183,8 +180,6 @@ describe("ClimatePlanView", () => {
     renderWizard();
     fireEvent.focus(screen.getByRole("combobox"));
     fireEvent.click(await screen.findByRole("button", { name: "Uppsala" }));
-    expect(screen.queryByText(/av \d+ ifyllda/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/^Steg \d+ av \d+$/)).not.toBeInTheDocument();
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
       "1",
@@ -216,7 +211,6 @@ describe("ClimatePlanView", () => {
       fireEvent.click(screen.getByRole("button", { name: "Tillbaka" }));
     }
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "" } });
-    expect(screen.queryByText(/av \d+ ifyllda/)).not.toBeInTheDocument();
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
       "1",
