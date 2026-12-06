@@ -43,6 +43,13 @@ export function useClimatePlanWizard() {
       ? sectorEmissions.sectors
       : undefined;
 
+  const sectorsFailed =
+    sectorsError != null ||
+    (selected != null &&
+      !sectorsLoading &&
+      sectorEmissions != null &&
+      sectorData == null);
+
   const figures = useMemo<ClimatePlanFigures | null>(() => {
     if (!selected) return null;
     return buildClimatePlanFigures(selected, sectorData);
@@ -80,6 +87,7 @@ export function useClimatePlanWizard() {
       await downloadClimatePlanDocx({
         municipalityName: selectedName,
         figures,
+        sectorsFailed,
         answers,
         checks,
         included,
@@ -107,12 +115,7 @@ export function useClimatePlanWizard() {
     answers,
     setAnswer: (id: string, value: string) =>
       setAnswers((current) => ({ ...current, [id]: value })),
-    sectorsFailed:
-      sectorsError != null ||
-      (selected != null &&
-        !sectorsLoading &&
-        sectorEmissions != null &&
-        sectorData == null),
+    sectorsFailed,
     checks,
     setCheck: (id: string, checked: boolean) =>
       setChecks((current) => ({ ...current, [id]: checked })),

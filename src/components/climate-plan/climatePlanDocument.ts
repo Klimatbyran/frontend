@@ -10,12 +10,15 @@ export type ClimatePlanDocumentInput = {
   figures: ClimatePlanFigures | null;
   answers: Record<string, string>;
   checks: Record<string, boolean>;
+  /** Sector data could not be loaded, so the sector split and transport share are missing. */
+  sectorsFailed?: boolean;
   /** Tillval the user picked. Others are left out of the file. */
   included?: Record<string, boolean>;
   createdAt?: Date;
 };
 
 const EMPTY_ANSWER = "Ej ifyllt";
+const SECTORS_FAILED = "Sektorfördelningen kunde inte hämtas.";
 const MUTED = "666666";
 
 type DocBlock =
@@ -36,7 +39,10 @@ function fieldValue(
   answers: Record<string, string>,
   checks: Record<string, boolean>,
 ): string {
-  if (kind === "checkbox") return checks[fieldId] ? "Ja" : "Nej";
+  if (kind === "checkbox") {
+    if (checks[fieldId] == null) return EMPTY_ANSWER;
+    return checks[fieldId] ? "Ja" : "Nej";
+  }
   const value = (answers[fieldId] ?? "").trim();
   const field = step.fields.find((item) => item.id === fieldId);
   if (!value) return EMPTY_ANSWER;
@@ -80,7 +86,10 @@ function documentBlocks(input: ClimatePlanDocumentInput): DocBlock[] {
     blocks.push({ kind: "text", text: "Ingen kommun är vald." });
   } else {
     blocks.push(...input.figures.stats.map(statBlock));
-    if (input.figures.sectors.length > 0) {
+    if (input.sectorsFailed) {
+      blocks.push({ kind: "section", text: "Fördelning per sektor" });
+      blocks.push({ kind: "text", text: SECTORS_FAILED });
+    } else if (input.figures.sectors.length > 0) {
       blocks.push({ kind: "section", text: "Fördelning per sektor" });
       for (const sector of input.figures.sectors) {
         blocks.push(labeled(sector.label, `${sector.share} %`));
@@ -128,7 +137,7 @@ export function climatePlanDocumentLines(
 }
 
 function runForValue(value: string): TextRun {
-  if (value === EMPTY_ANSWER) {
+  if (value === EMPTY_ANSWER || value === SECTORS_FAILED) {
     return new TextRun({ text: value, italics: true, color: MUTED });
   }
   return new TextRun(value);

@@ -49,8 +49,17 @@ describe("buildClimatePlanFigures", () => {
     expect(figures.stats[0]?.value).toBe(formatEmissionsAbsolute(480000, "sv"));
     expect(figures.stats.map((stat) => stat.label)).toEqual([
       "Totala utsläpp",
-      "Förändring",
+      "Årlig förändring",
     ]);
+    expect(figures.stats[1]?.caption).toBe("genomsnitt per år sedan 2015");
+    const electricCars = figures.knownFacts.find(
+      (item) => item.label === "Förändring av andel elbilar",
+    );
+    expect(electricCars).toMatchObject({
+      value: "+24",
+      unit: "procentenheter",
+      caption: "per år, bland nyregistrerade bilar",
+    });
     expect(fact(figures, "Klimatplan")).toBe("Antagen 2022");
     expect(fact(figures, "Klimatkrav i upphandlingar")).toBe("Ja");
     expect(fact(figures, "Elbilar per laddpunkt")).toBe("8");
@@ -154,6 +163,22 @@ describe("climate plan steps", () => {
     );
   });
 
+  it("gives every own KPI input a unit", () => {
+    const kpiStep = (id: string) =>
+      CLIMATE_PLAN_STEPS.find((step) =>
+        step.fields.some((field) => field.id === id),
+      );
+    for (const id of [
+      "food-emissions",
+      "food-waste",
+      "municipal-fleet",
+      "business-travel",
+    ]) {
+      const field = kpiStep(id)?.fields.find((item) => item.id === id);
+      expect(field?.unit, id).toBeTruthy();
+    }
+  });
+
   it("leaves out the removed adaptation, justice and communication steps", () => {
     const fieldIds = CLIMATE_PLAN_STEPS.flatMap((step) =>
       step.fields.map((field) => field.id),
@@ -199,6 +224,8 @@ describe("climatePlanDocumentLines", () => {
     expect(lines).toContain("Ej ifyllt");
     expect(lines).not.toContain("Visionen: Ej ifyllt");
     expect(lines).toContain("Bolagsstyrning: Ja");
+    expect(lines).toContain("Byggande: Ej ifyllt");
+    expect(lines).not.toContain("Sektorfördelningen kunde inte hämtas.");
     const vision = "Politiskt löfte och vision";
     expect(lines.filter((line) => line.includes(vision))).toEqual([
       `Del 1 · ${vision}`,
@@ -210,6 +237,32 @@ describe("climatePlanDocumentLines", () => {
     );
     expect(lines).toContain("Mat och konsumtion");
     expect(lines).not.toContain("Natur och kolsänkor");
+  });
+
+  it("writes Nej only for a checkbox the user unticked", () => {
+    const lines = climatePlanDocumentLines({
+      municipalityName: "Uppsala",
+      figures: buildClimatePlanFigures(municipality, undefined),
+      answers: {},
+      checks: { "check-finance": false },
+    });
+
+    expect(lines).toContain("Finans: Nej");
+    expect(lines).toContain("Upphandling: Ej ifyllt");
+  });
+
+  it("notes when the sector split could not be loaded", () => {
+    const lines = climatePlanDocumentLines({
+      municipalityName: "Uppsala",
+      figures: buildClimatePlanFigures(municipality, undefined),
+      sectorsFailed: true,
+      answers: {},
+      checks: {},
+    });
+
+    const heading = lines.indexOf("Fördelning per sektor");
+    expect(heading).toBeGreaterThan(-1);
+    expect(lines[heading + 1]).toBe("Sektorfördelningen kunde inte hämtas.");
   });
 
   it("builds a docx file", async () => {

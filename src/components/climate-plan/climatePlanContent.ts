@@ -255,15 +255,19 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
             title: "Kommunens egna fordon",
             example: PLACEHOLDER_EXAMPLE,
             fields: [
-              optional(
-                emptyInput(
-                  "municipal-fleet",
-                  "Kommunorganisationens egna fordon",
-                  undefined,
-                  "Andel miljöbilar och tjänsteresor.",
-                ),
+              emptyInput(
+                "municipal-fleet",
+                "Andel miljöbilar",
+                "%",
+                "Av kommunorganisationens egna fordon.",
               ),
-            ],
+              emptyInput(
+                "business-travel",
+                "Tjänsteresor med bil",
+                "km/år",
+                "Körda kilometer i tjänsten, i kommunens och privata bilar.",
+              ),
+            ].map(optional),
           },
           {
             title: "Mat och avfall",
@@ -272,14 +276,14 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
               emptyInput(
                 "food-emissions",
                 "Matens klimatpåverkan",
-                undefined,
-                "Per serverad portion eller kg inköpt livsmedel.",
+                "kg CO₂e/portion",
+                "Per serverad portion i kommunens kök.",
               ),
               emptyInput(
                 "food-waste",
                 "Matsvinn",
-                undefined,
-                "Uppmätt svinn i skolor och äldreomsorg.",
+                "g/portion",
+                "Uppmätt svinn per serverad portion i skolor och äldreomsorg.",
               ),
               emptyInput(
                 "recycling",

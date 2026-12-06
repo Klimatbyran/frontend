@@ -152,12 +152,12 @@ export function buildClimatePlanFigures(
       caption: year ? `${year}, inom kommungränsen` : "Inom kommungränsen",
     },
     {
-      label: "Förändring",
+      label: "Årlig förändring",
       value: formatPercentChange(
         municipality.historicalEmissionChangePercent,
         "sv",
       ),
-      caption: "sedan 2015",
+      caption: "genomsnitt per år sedan 2015",
       valueClassName: increased ? "text-pink-3" : "text-orange-2",
     },
   ];
@@ -178,10 +178,10 @@ export function buildClimatePlanFigures(
         ]
       : []),
     {
-      label: "Ökning av andel elbilar",
+      label: "Förändring av andel elbilar",
       value: signedNumber(municipality.electricCarChangePercent),
-      unit: "%",
-      caption: "Per år, bland nyregistrerade bilar",
+      unit: "procentenheter",
+      caption: "per år, bland nyregistrerade bilar",
     },
     {
       label: "Elbilar per laddpunkt",
