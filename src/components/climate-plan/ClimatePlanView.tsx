@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 import { climatePlanWizardSteps, type WizardStep } from "./climatePlanContent";
-import { controlClassName, FieldsStep } from "./ClimatePlanFieldsStep";
+import { FieldsStep } from "./ClimatePlanFieldsStep";
+import { actionButtonClassName, controlClassName } from "./climatePlanStyles";
 import { AddSectionList, SectionPicker } from "./ClimatePlanSectionPicker";
 import type { ClimatePlanFigures } from "./climatePlanFigures";
 import { useClimatePlanWizard } from "./useClimatePlanWizard";
@@ -56,7 +57,7 @@ function StepHeading({ step }: { step: WizardStep }) {
         </p>
       )}
       {step.tip && (
-        <p className="mt-4 max-w-2xl border-l border-white/20 pl-3 text-base text-grey">
+        <p className="mt-4 max-w-2xl rounded-md bg-black-2 px-4 py-3 text-base text-grey">
           <span className="text-white">Tips. </span>
           {step.tip}
         </p>
@@ -327,7 +328,10 @@ export function ClimatePlanView() {
                     wizard.downloading ||
                     wizard.sectorsLoading
                   }
-                  className="w-fit gap-2 border border-white/15 disabled:opacity-50"
+                  className={cn(
+                    "w-fit gap-2 disabled:opacity-50",
+                    actionButtonClassName,
+                  )}
                   onClick={() => void wizard.download()}
                 >
                   <Download className="h-4 w-4" aria-hidden />
@@ -378,7 +382,7 @@ export function ClimatePlanView() {
             type="button"
             variant="outline"
             size="lg"
-            className="border border-white/15"
+            className={actionButtonClassName}
             disabled={!canContinue}
             onClick={() => setStepIndex((current) => current + 1)}
           >

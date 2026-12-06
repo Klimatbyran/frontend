@@ -2,6 +2,10 @@ import { Check, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
+  actionButtonClassName,
+  focusOutlineClassName,
+} from "./climatePlanStyles";
+import {
   OPTIONAL_STEPS,
   stepSectionName,
   type WizardStep,
@@ -30,18 +34,17 @@ export function SectionPicker({
               aria-pressed={selected}
               onClick={() => onToggle(step.id, !selected)}
               className={cn(
-                "flex h-full w-full items-start gap-3 rounded-md border p-4 text-left transition-colors",
+                "flex h-full w-full items-start gap-3 rounded-md p-4 text-left transition-colors",
+                focusOutlineClassName,
                 selected
-                  ? "border-orange-2 bg-black-2"
-                  : "border-white/10 bg-black-1 hover:border-white/30",
+                  ? "bg-orange-3/25 hover:bg-orange-3/30"
+                  : "bg-black-2 hover:bg-black-1",
               )}
             >
               <span
                 className={cn(
-                  "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                  selected
-                    ? "border-orange-2 bg-orange-2 text-black"
-                    : "border-white/40",
+                  "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
+                  selected ? "bg-orange-2 text-black" : "bg-white/20",
                 )}
                 aria-hidden
               >
@@ -83,7 +86,7 @@ export function AddSectionList({
             <Button
               type="button"
               variant="outline"
-              className="gap-2 border border-white/15"
+              className={cn("gap-2", actionButtonClassName)}
               onClick={() => onAdd(step.id)}
             >
               <Plus className="h-4 w-4" aria-hidden />
