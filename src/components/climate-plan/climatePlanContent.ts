@@ -408,15 +408,6 @@ function buildWizardSteps(): WizardStep[] {
       kind: "emissions",
       fields: [],
     },
-    {
-      id: "sections",
-      kicker: "Upplägg",
-      title: "Välj tillval",
-      intro:
-        "Kärnan i planen är alltid med. Välj vilka tillval som ska ingå. Övriga hoppas över och kommer inte med i Word-filen.",
-      kind: "sections",
-      fields: [],
-    },
   ];
 
   for (const part of CLIMATE_PLAN_PARTS) {
@@ -456,6 +447,16 @@ function buildWizardSteps(): WizardStep[] {
   }
 
   steps.push({
+    id: "sections",
+    kicker: "Tillval",
+    title: "Välj tillval",
+    intro:
+      "Kärnan i planen är klar. Välj tillval att lägga till. De fylls i härnäst och hamnar under sin del i Word-filen.",
+    kind: "sections",
+    fields: [],
+  });
+
+  steps.push({
     id: "download",
     kicker: "Klar",
     title: "Ladda ner klimatplanen",
@@ -473,13 +474,27 @@ export const OPTIONAL_STEPS = CLIMATE_PLAN_STEPS.filter(
   (step) => step.optional,
 );
 
-/** The steps the wizard walks through and the Word file contains. */
-export function visibleClimatePlanSteps(
+/** Core steps and picked tillval in thematic order, as in the Word file. */
+export function includedClimatePlanSteps(
   included: Record<string, boolean>,
 ): WizardStep[] {
   return CLIMATE_PLAN_STEPS.filter(
     (step) => !step.optional || included[step.id],
   );
+}
+
+/** Wizard order: core steps and the tillval picker first, then the picked tillval, then download. */
+export function climatePlanWizardSteps(
+  included: Record<string, boolean>,
+): WizardStep[] {
+  const core = CLIMATE_PLAN_STEPS.filter(
+    (step) => !step.optional && step.kind !== "download",
+  );
+  const picked = OPTIONAL_STEPS.filter((step) => included[step.id]);
+  const download = CLIMATE_PLAN_STEPS.filter(
+    (step) => step.kind === "download",
+  );
+  return [...core, ...picked, ...download];
 }
 
 /** Section name from the kicker, such as "Åtgärdspaket" from "Del 2 · Åtgärdspaket". */

@@ -1,5 +1,8 @@
 import { Document, HeadingLevel, Packer, Paragraph, TextRun } from "docx";
-import { visibleClimatePlanSteps, type WizardStep } from "./climatePlanContent";
+import {
+  includedClimatePlanSteps,
+  type WizardStep,
+} from "./climatePlanContent";
 import type { ClimatePlanFigures, ClimatePlanStat } from "./climatePlanFigures";
 
 export type ClimatePlanDocumentInput = {
@@ -88,7 +91,7 @@ function documentBlocks(input: ClimatePlanDocumentInput): DocBlock[] {
   }
 
   let part = "";
-  for (const step of visibleClimatePlanSteps(input.included ?? {})) {
+  for (const step of includedClimatePlanSteps(input.included ?? {})) {
     if (step.kind !== "fields") continue;
     if (step.kicker !== part) {
       part = step.kicker;
