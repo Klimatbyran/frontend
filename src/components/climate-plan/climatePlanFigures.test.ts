@@ -7,7 +7,8 @@ import {
 } from "./climatePlanDocument";
 import {
   CLIMATE_PLAN_STEPS,
-  visibleClimatePlanSteps,
+  climatePlanWizardSteps,
+  includedClimatePlanSteps,
 } from "./climatePlanContent";
 import {
   buildClimatePlanFigures,
@@ -121,12 +122,26 @@ describe("climate plan steps", () => {
   });
 
   it("keeps tillval out until they are picked", () => {
-    const core = visibleClimatePlanSteps({}).map((step) => step.id);
-    expect(core).toContain("sections");
+    const core = includedClimatePlanSteps({}).map((step) => step.id);
     expect(core).not.toContain("food-actions");
     expect(
-      visibleClimatePlanSteps({ "food-actions": true }).map((step) => step.id),
+      includedClimatePlanSteps({ "food-actions": true }).map((step) => step.id),
     ).toContain("food-actions");
+  });
+
+  it("puts picked tillval after the picker in the wizard but in their part in the export", () => {
+    const included = { "food-actions": true, "food-emissions": true };
+    const wizard = climatePlanWizardSteps(included).map((step) => step.id);
+    expect(wizard.slice(-4)).toEqual([
+      "sections",
+      "food-actions",
+      "food-emissions",
+      "download",
+    ]);
+    const exported = includedClimatePlanSteps(included).map((step) => step.id);
+    expect(exported.indexOf("food-actions")).toBe(
+      exported.indexOf("energy-actions") + 1,
+    );
   });
 
   it("leaves out the removed adaptation, justice and communication steps", () => {

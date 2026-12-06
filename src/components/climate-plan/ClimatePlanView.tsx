@@ -8,7 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
-import { visibleClimatePlanSteps, type WizardStep } from "./climatePlanContent";
+import { climatePlanWizardSteps, type WizardStep } from "./climatePlanContent";
 import { controlClassName, FieldsStep } from "./ClimatePlanFieldsStep";
 import { AddSectionList, SectionPicker } from "./ClimatePlanSectionPicker";
 import type { ClimatePlanFigures } from "./climatePlanFigures";
@@ -260,7 +260,7 @@ export function ClimatePlanView() {
   const wizard = useClimatePlanWizard();
   const [stepIndex, setStepIndex] = useState(0);
   const steps = useMemo(
-    () => visibleClimatePlanSteps(wizard.included),
+    () => climatePlanWizardSteps(wizard.included),
     [wizard.included],
   );
   const step = steps[stepIndex];
@@ -342,7 +342,7 @@ export function ClimatePlanView() {
                       const next = { ...wizard.included, [stepId]: true };
                       wizard.setIncluded(stepId, true);
                       setStepIndex(
-                        visibleClimatePlanSteps(next).findIndex(
+                        climatePlanWizardSteps(next).findIndex(
                           (item) => item.id === stepId,
                         ),
                       );
