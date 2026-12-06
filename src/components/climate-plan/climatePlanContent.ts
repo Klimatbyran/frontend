@@ -1,3 +1,8 @@
+export type ClimatePlanExample = {
+  text: string;
+  municipality: string;
+};
+
 export type ClimatePlanField = {
   id: string;
   label: string;
@@ -9,10 +14,13 @@ export type ClimatePlanField = {
   placeholder?: string;
   /** Left out of the plan unless the user ticks it in. */
   optional?: boolean;
+  /** What a municipality wrote here. Used when the field is its own step. */
+  example?: ClimatePlanExample;
 };
 
 type FieldGroup = {
   title: string;
+  example?: ClimatePlanExample;
   fields: ClimatePlanField[];
 };
 
@@ -23,6 +31,8 @@ type ClimatePlanSection = {
   tip?: string;
   /** All fields share one step instead of one step per text area. */
   singleStep?: boolean;
+  /** Shown on the section's shared steps: single-step sections, inputs and checkboxes. */
+  example?: ClimatePlanExample;
   fields?: ClimatePlanField[];
   groups?: FieldGroup[];
 };
@@ -30,6 +40,12 @@ type ClimatePlanSection = {
 type ClimatePlanPart = {
   kicker: string;
   sections: ClimatePlanSection[];
+};
+
+/** Swap per section for a real quote from a municipality's climate plan. */
+const PLACEHOLDER_EXAMPLE: ClimatePlanExample = {
+  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+  municipality: "Exempel kommun",
 };
 
 const SPECIFICITY_TIP = "Ange vem som ansvarar, när, vad och hur.";
@@ -62,11 +78,13 @@ const textArea = (
   id: string,
   label: string,
   hint: string,
+  example?: ClimatePlanExample,
 ): ClimatePlanField => ({
   id,
   label,
   kind: "textarea",
   hint,
+  example,
   placeholder: "Fylls i av kommunen",
 });
 
@@ -89,17 +107,20 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
               "pledge",
               "Offentligt åtagande",
               "Ledningens löfte om klimatåtgärder i linje med 1,5-gradersmålet.",
+              PLACEHOLDER_EXAMPLE,
             ),
           ),
           textArea(
             "vision",
             "Visionen",
             "Hur kommunen ser ut som klimatneutral, och vad det betyder för invånarna.",
+            PLACEHOLDER_EXAMPLE,
           ),
         ],
       },
       {
         title: "Målsättningar",
+        example: PLACEHOLDER_EXAMPLE,
         tip: `Gäller alla mål: ${SPECIFICITY_TIP.toLowerCase()}`,
         singleStep: true,
         fields: [
@@ -123,6 +144,7 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
               "transport-actions",
               "Transporter och mobilitet",
               "Cykel och gång, kollektivtrafik och laddinfrastruktur.",
+              PLACEHOLDER_EXAMPLE,
             ),
           ),
           withSpecificityTip(
@@ -130,6 +152,7 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
               "energy-actions",
               "Energi och bebyggelse",
               "Egna lokaler, lokal förnybar energi och klimatkrav vid nybyggnation.",
+              PLACEHOLDER_EXAMPLE,
             ),
           ),
           optional(
@@ -138,6 +161,7 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
                 "food-actions",
                 "Mat och konsumtion",
                 "Matsvinn, klimatsmart mat i skola och omsorg, återbruk och delning.",
+                PLACEHOLDER_EXAMPLE,
               ),
             ),
           ),
@@ -147,6 +171,7 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
                 "nature-actions",
                 "Natur och kolsänkor",
                 "Träd, grönområden och biokol som binder koldioxid.",
+                PLACEHOLDER_EXAMPLE,
               ),
             ),
           ),
@@ -159,12 +184,14 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
             "investment-plan",
             "Klimatinvesteringsplan",
             "Vad omställningen kostar och var pengarna kommer ifrån.",
+            PLACEHOLDER_EXAMPLE,
           ),
           optional(
             textArea(
               "green-procurement",
               "Hållbara inköp",
               "Hur upphandlingen används för att ställa klimatkrav.",
+              PLACEHOLDER_EXAMPLE,
             ),
           ),
         ],
@@ -176,11 +203,13 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
             "mainstreaming",
             "Klimatintegrering",
             "Klimat i besluten i alla förvaltningar.",
+            PLACEHOLDER_EXAMPLE,
           ),
           textArea(
             "collaboration",
             "Samverkan och medborgarengagemang",
             "Klimatkontrakt med näringslivet och dialog med invånarna.",
+            PLACEHOLDER_EXAMPLE,
           ),
         ],
       },
@@ -196,6 +225,7 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
             "follow-up",
             "Årshjulet och återrapportering",
             "Hur målen följs upp varje år, hur resultaten når fullmäktige och invånarna, och hur planen justeras när en åtgärd inte fungerar.",
+            PLACEHOLDER_EXAMPLE,
           ),
         ],
       },
@@ -205,6 +235,7 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
         groups: [
           {
             title: "Energi och uppvärmning",
+            example: PLACEHOLDER_EXAMPLE,
             fields: [
               emptyInput(
                 "renewable-share",
@@ -222,6 +253,7 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
           },
           {
             title: "Kommunens egna fordon",
+            example: PLACEHOLDER_EXAMPLE,
             fields: [
               optional(
                 emptyInput(
@@ -235,6 +267,7 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
           },
           {
             title: "Mat och avfall",
+            example: PLACEHOLDER_EXAMPLE,
             fields: [
               emptyInput(
                 "food-emissions",
@@ -260,6 +293,7 @@ const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
       },
       {
         title: "Kvalitativa åtgärdsnyckeltal",
+        example: PLACEHOLDER_EXAMPLE,
         intro: "Finns processerna på plats för att driva omställningen?",
         fields: [
           check(
@@ -307,6 +341,7 @@ export type WizardStep = {
   grow?: boolean;
   /** Only shown, and exported, when the user picks it as a tillval. */
   optional?: boolean;
+  example?: ClimatePlanExample;
 };
 
 const INPUTS_PER_STEP = 4;
@@ -328,7 +363,7 @@ function fieldStep(
   intro: string | undefined,
   tip: string | undefined,
   fields: ClimatePlanField[],
-  grow?: boolean,
+  { grow, example }: { grow?: boolean; example?: ClimatePlanExample } = {},
 ): WizardStep {
   return {
     id: fields[0].id,
@@ -340,6 +375,7 @@ function fieldStep(
     fields,
     grow,
     optional: fields.every((field) => field.optional),
+    example,
   };
 }
 
@@ -350,6 +386,7 @@ function pushFieldSteps(
   intro: string | undefined,
   sectionTip: string | undefined,
   fields: ClimatePlanField[],
+  example: ClimatePlanExample | undefined,
 ) {
   const textAreas = fields.filter((field) => field.kind === "textarea");
   const inputs = fields.filter((field) => field.kind === "input");
@@ -368,6 +405,7 @@ function pushFieldSteps(
         single ? group[0].hint : index === 0 ? intro : undefined,
         sectionTip,
         group,
+        { example },
       ),
     );
   }
@@ -380,13 +418,15 @@ function pushFieldSteps(
         field.hint,
         sectionTip ?? field.tip,
         [field],
-        true,
+        { grow: true, example: field.example },
       ),
     );
   }
 
   if (checks.length > 0) {
-    steps.push(fieldStep(kicker, title, intro, sectionTip, checks));
+    steps.push(
+      fieldStep(kicker, title, intro, sectionTip, checks, { example }),
+    );
   }
 }
 
@@ -421,6 +461,7 @@ function buildWizardSteps(): WizardStep[] {
             section.intro,
             section.tip,
             section.fields,
+            { example: section.example },
           ),
         );
       } else if (section.fields) {
@@ -431,6 +472,7 @@ function buildWizardSteps(): WizardStep[] {
           section.intro,
           section.tip,
           section.fields,
+          section.example,
         );
       }
       section.groups?.forEach((group, index) => {
@@ -441,6 +483,7 @@ function buildWizardSteps(): WizardStep[] {
           index === 0 ? section.intro : undefined,
           section.tip,
           group.fields,
+          group.example,
         );
       });
     }
