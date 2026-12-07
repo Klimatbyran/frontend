@@ -366,7 +366,7 @@ export function ClimatePlanView() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const shownStepId = useRef(step.id);
 
-  // The footer and "add tillval" buttons can unmount on step change, so focus
+  // The footer and "Ändra tillval" buttons can unmount on step change, so focus
   // moves to the new heading; that also announces the step to screen readers.
   useLayoutEffect(() => {
     if (shownStepId.current === step.id) return;

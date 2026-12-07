@@ -178,9 +178,8 @@ describe("ClimatePlanView", () => {
     );
     expect(screen.queryByRole("button", { name: "Nästa" })).toBeNull();
     expect(screen.getByRole("heading", { level: 2 })).toHaveFocus();
-    expect(
-      screen.queryByRole("checkbox", { name: "Ta med i planen" }),
-    ).toBeNull();
+    expect(bar()).toHaveStyle({ transform: "scaleX(1)" });
+    expect(screen.queryByRole("button", { name: "Hållbara inköp" })).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Ändra tillval" }));
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
