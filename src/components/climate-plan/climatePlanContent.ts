@@ -153,7 +153,6 @@ const MUNICIPALITY_STEP: WizardStep = {
   id: "municipality",
   kicker: "Start",
   title: "Välj kommun",
-  intro: "Utsläpp och nyckeltal hämtas från Klimatkollen.",
   kind: "municipality",
   fields: [],
 };
@@ -162,7 +161,6 @@ const EMISSIONS_STEP: WizardStep = {
   id: "emissions",
   kicker: "Nuläge",
   title: "Utsläpp i kommunen",
-  intro: "Fylls i automatiskt från Klimatkollen.",
   kind: "emissions",
   fields: [],
 };
@@ -230,7 +228,7 @@ export function climatePlanWizardProgress(
   return (picker + 1 + intoTillval) / segments;
 }
 
-/** Section name from the kicker, such as "Åtgärdspaket" from "Del 2 · Åtgärdspaket". */
+/** Section name from the kicker, such as "Åtgärder" from "Del 2 · Åtgärder". */
 export function stepSectionName(step: WizardStep): string {
   return step.kicker.split(" · ").at(-1) ?? step.kicker;
 }

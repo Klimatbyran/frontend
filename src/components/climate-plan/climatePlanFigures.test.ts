@@ -177,11 +177,11 @@ describe("climate plan steps", () => {
     const wizardStep = climatePlanWizardSteps(included).find(
       (step) => step.id === "food-actions",
     );
-    expect(wizardStep?.kicker).toBe("Tillval · Åtgärdspaket");
+    expect(wizardStep?.kicker).toBe("Tillval · Åtgärder");
     const exported = includedClimatePlanSteps(included).find(
       (step) => step.id === "food-actions",
     );
-    expect(exported?.kicker).toBe("Del 2 · Åtgärdspaket");
+    expect(exported?.kicker).toBe("Del 2 · Åtgärder");
   });
 
   it("never moves the progress bar backwards when tillval are picked", () => {
@@ -210,7 +210,7 @@ describe("climate plan steps", () => {
     expect(climatePlanWizardProgress(core, core.length - 1)).toBe(1);
   });
 
-  it("leaves out the removed adaptation, justice and communication steps", () => {
+  it("leaves out the removed adaptation, justice, communication, pledge, vision and mainstreaming steps", () => {
     const fieldIds = CLIMATE_PLAN_STEPS.flatMap((step) =>
       step.fields.map((field) => field.id),
     );
@@ -221,6 +221,9 @@ describe("climate plan steps", () => {
       "open-reporting",
       "yearly-cycle",
       "reporting",
+      "pledge",
+      "vision",
+      "mainstreaming",
     ]) {
       expect(fieldIds).not.toContain(removed);
     }
@@ -234,7 +237,7 @@ describe("climatePlanDocumentLines", () => {
       municipalityName: "Uppsala",
       figures,
       answers: {
-        pledge:
+        introduction:
           "Kommunstyrelsen, 2030, halvera resorna med bil, via klimatkontrakt",
       },
       checks: { "check-companies": true },
@@ -243,22 +246,25 @@ describe("climatePlanDocumentLines", () => {
     });
 
     expect(lines[0]).toBe("Klimatplan för Uppsala");
-    const pledge =
+    const introduction =
       "Kommunstyrelsen, 2030, halvera resorna med bil, via klimatkontrakt";
-    expect(lines).toContain("Offentligt åtagande");
-    expect(lines).toContain(pledge);
-    expect(lines).not.toContain(`Offentligt åtagande: ${pledge}`);
-    expect(
-      lines.filter((line) => line.includes("Offentligt åtagande")),
-    ).toEqual(["Offentligt åtagande"]);
-    expect(lines).toContain("Visionen");
-    expect(lines).toContain("Ej ifyllt");
-    expect(lines).not.toContain("Visionen: Ej ifyllt");
-    expect(lines).toContain("Bolagsstyrning: Ja");
-    const vision = "Politiskt löfte och vision";
-    expect(lines.filter((line) => line.includes(vision))).toEqual([
-      `Del 1 · ${vision}`,
+    expect(lines).toContain(introduction);
+    expect(lines.filter((line) => line.includes("Introduktion"))).toEqual([
+      "Del 1 · Introduktion",
     ]);
+    expect(lines).toContain("Del 1 · Utsläppsmål");
+    expect(lines).toContain("Del 2 · Åtgärder");
+    expect(lines).toContain("Energi och byggande");
+    expect(lines).toContain("Uppföljning och revidering");
+    expect(lines).toContain("Ej ifyllt");
+    expect(lines).toContain("Bolagsstyrning: Ja");
+    expect(
+      lines.some((line) =>
+        /Offentligt åtagande|Visionen|Klimatintegrering|Årshjulet|Redan kartlagt/.test(
+          line,
+        ),
+      ),
+    ).toBe(false);
     expect(lines.some((line) => line.startsWith("Totala utsläpp:"))).toBe(true);
     expect(lines).toContain("Klimatplan: Antagen 2022");
     expect(lines.some((line) => /konsumtionsutsläpp|biogen/i.test(line))).toBe(

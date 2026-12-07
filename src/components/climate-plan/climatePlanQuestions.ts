@@ -99,28 +99,19 @@ export const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
     kicker: "Del 1",
     sections: [
       {
-        title: "Politiskt löfte och vision",
+        title: "Introduktion",
         fields: [
-          withSpecificityTip(
-            textArea(
-              "pledge",
-              "Offentligt åtagande",
-              "Ledningens löfte om klimatåtgärder i linje med 1,5-gradersmålet.",
-              PLACEHOLDER_EXAMPLE,
-            ),
-          ),
           textArea(
-            "vision",
-            "Visionen",
-            "Hur kommunen ser ut som klimatneutral, och vad det betyder för invånarna.",
+            "introduction",
+            "Introduktion",
+            "Övergripande text om exempelvis syfte med planen, långsiktig vision och löfte till medborgarna",
             PLACEHOLDER_EXAMPLE,
           ),
         ],
       },
       {
-        title: "Målsättningar",
+        title: "Utsläppsmål",
         example: PLACEHOLDER_EXAMPLE,
-        tip: `Gäller alla mål: ${SPECIFICITY_TIP.toLowerCase()}`,
         singleStep: true,
         fields: [
           {
@@ -136,21 +127,21 @@ export const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
     kicker: "Del 2",
     sections: [
       {
-        title: "Åtgärdspaket",
+        title: "Åtgärder",
         fields: [
           withSpecificityTip(
             textArea(
               "transport-actions",
               "Transporter och mobilitet",
-              "Cykel och gång, kollektivtrafik och laddinfrastruktur.",
+              "Gång och cykel, kollektivtrafik, laddinfrastruktur med mera",
               PLACEHOLDER_EXAMPLE,
             ),
           ),
           withSpecificityTip(
             textArea(
               "energy-actions",
-              "Energi och bebyggelse",
-              "Egna lokaler, lokal förnybar energi och klimatkrav vid nybyggnation.",
+              "Energi och byggande",
+              "Egna lokaler, energiproduktion, nybyggnation med mera",
               PLACEHOLDER_EXAMPLE,
             ),
           ),
@@ -199,15 +190,9 @@ export const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
         title: "Styrning och samverkan",
         fields: [
           textArea(
-            "mainstreaming",
-            "Klimatintegrering",
-            "Klimat i besluten i alla förvaltningar.",
-            PLACEHOLDER_EXAMPLE,
-          ),
-          textArea(
             "collaboration",
             "Samverkan och medborgarengagemang",
-            "Klimatkontrakt med näringslivet och dialog med invånarna.",
+            "Dialog med näringsliv, organisationer och invånare",
             PLACEHOLDER_EXAMPLE,
           ),
         ],
@@ -222,8 +207,8 @@ export const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
         fields: [
           textArea(
             "follow-up",
-            "Årshjulet och återrapportering",
-            "Hur målen följs upp varje år, hur resultaten når fullmäktige och invånarna, och hur planen justeras när en åtgärd inte fungerar.",
+            "Uppföljning och revidering",
+            "Hur mål och åtgärder följs upp, när och hur förvaltning, beslutsfattare och invånare involveras och hur revideringar sker",
             PLACEHOLDER_EXAMPLE,
           ),
         ],

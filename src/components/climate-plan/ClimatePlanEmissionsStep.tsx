@@ -82,9 +82,6 @@ export function EmissionsStep({
         )}
       </div>
       <div className="mt-6">
-        <p className="mb-3 text-base text-grey">
-          Redan kartlagt i Klimatkollen
-        </p>
         <dl className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 md:grid-cols-3">
           {figures.knownFacts.map((fact) => (
             <div key={fact.label}>
