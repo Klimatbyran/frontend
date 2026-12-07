@@ -54,9 +54,16 @@ export function useClimatePlanWizard() {
       .map((municipality) => municipality.name)
       .sort((a, b) => a.localeCompare(b, "sv"));
     if (!needle) return names;
-    return names.filter((name) =>
-      name.toLocaleLowerCase("sv").includes(needle),
-    );
+    const exact: string[] = [];
+    const prefix: string[] = [];
+    const substring: string[] = [];
+    for (const name of names) {
+      const haystack = name.toLocaleLowerCase("sv");
+      if (haystack === needle) exact.push(name);
+      else if (haystack.startsWith(needle)) prefix.push(name);
+      else if (haystack.includes(needle)) substring.push(name);
+    }
+    return [...exact, ...prefix, ...substring];
   }, [municipalities, query]);
 
   function changeQuery(value: string) {

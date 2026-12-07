@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { getMunicipalities } from "@/lib/api";
 import { ClimatePlanView } from "./ClimatePlanView";
 import { downloadClimatePlanDocx } from "./climatePlanDocument";
 import { climatePlanWizardSteps } from "./climatePlanContent";
@@ -78,7 +79,7 @@ describe("ClimatePlanView", () => {
     expect(next).toBeDisabled();
 
     fireEvent.focus(screen.getByRole("combobox"));
-    fireEvent.click(await screen.findByRole("button", { name: "Uppsala" }));
+    fireEvent.click(await screen.findByRole("option", { name: "Uppsala" }));
 
     expect(next).toBeEnabled();
     fireEvent.click(next);
@@ -128,7 +129,7 @@ describe("ClimatePlanView", () => {
 
     renderWizard();
     fireEvent.focus(screen.getByRole("combobox"));
-    fireEvent.click(await screen.findByRole("button", { name: "Uppsala" }));
+    fireEvent.click(await screen.findByRole("option", { name: "Uppsala" }));
     const pickerStep = CORE_STEPS.findIndex((step) => step.id === "sections");
     expect(pickerStep).toBe(CORE_STEPS.length - 2);
     for (let index = 0; index < pickerStep; index += 1) {
@@ -172,6 +173,64 @@ describe("ClimatePlanView", () => {
     ).toBeInTheDocument();
   });
 
+  it("picks the exact match on Enter and supports arrow keys and Escape", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ json: async () => ({ sectors: {} }) })),
+    );
+    vi.mocked(getMunicipalities).mockResolvedValueOnce(
+      ["Hedemora", "Mora", "Malung-Sälen"].map((name) => ({
+        ...uppsala,
+        name,
+      })),
+    );
+
+    renderWizard();
+    const input = screen.getByRole("combobox");
+    fireEvent.focus(input);
+    await screen.findByRole("option", { name: "Mora" });
+
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(input).toHaveValue("");
+
+    fireEvent.change(input, { target: { value: "mora" } });
+    expect(
+      screen.getAllByRole("option").map((option) => option.textContent),
+    ).toEqual(["Mora", "Hedemora"]);
+    expect(input).toHaveAttribute(
+      "aria-activedescendant",
+      screen.getByRole("option", { name: "Mora" }).id,
+    );
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(input).toHaveValue("Mora");
+    expect(screen.queryByRole("option")).toBeNull();
+
+    fireEvent.change(input, { target: { value: "mora" } });
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    const hedemora = screen.getByRole("option", { name: "Hedemora" });
+    expect(hedemora).toHaveAttribute("aria-selected", "true");
+    expect(input).toHaveAttribute("aria-activedescendant", hedemora.id);
+    fireEvent.keyDown(input, { key: "ArrowUp" });
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(input).toHaveValue("Hedemora");
+
+    fireEvent.change(input, { target: { value: "m" } });
+    expect(input).toHaveAttribute("aria-expanded", "true");
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect(input).toHaveAttribute("aria-expanded", "false");
+    expect(input).not.toHaveAttribute("aria-activedescendant");
+    expect(screen.getByRole("listbox", { hidden: true })).toHaveAttribute(
+      "id",
+      input.getAttribute("aria-controls"),
+    );
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(input).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByRole("option", { name: "Malung-Sälen" }),
+    ).toHaveAttribute("aria-selected", "true");
+  });
+
   it("shows a one-field question once, and clears the figures when the municipality is removed", async () => {
     vi.stubGlobal(
       "fetch",
@@ -182,7 +241,7 @@ describe("ClimatePlanView", () => {
 
     renderWizard();
     fireEvent.focus(screen.getByRole("combobox"));
-    fireEvent.click(await screen.findByRole("button", { name: "Uppsala" }));
+    fireEvent.click(await screen.findByRole("option", { name: "Uppsala" }));
     expect(screen.queryByText(/av \d+ ifyllda/)).not.toBeInTheDocument();
     expect(screen.queryByText(/^Steg \d+ av \d+$/)).not.toBeInTheDocument();
     expect(screen.getByRole("progressbar")).toHaveAttribute(
