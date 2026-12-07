@@ -7,6 +7,7 @@ import {
 } from "./climatePlanDocument";
 import {
   CLIMATE_PLAN_STEPS,
+  climatePlanWizardProgress,
   climatePlanWizardSteps,
   includedClimatePlanSteps,
 } from "./climatePlanContent";
@@ -122,10 +123,7 @@ describe("climate plan steps", () => {
   });
 
   it("gives every form step an example with a municipality", () => {
-    const fieldSteps = CLIMATE_PLAN_STEPS.filter(
-      (step) => step.kind === "fields",
-    );
-    for (const step of fieldSteps) {
+    for (const step of CLIMATE_PLAN_STEPS) {
       expect(step.example?.text, step.id).toBeTruthy();
       expect(step.example?.municipality, step.id).toBeTruthy();
     }
@@ -152,6 +150,64 @@ describe("climate plan steps", () => {
     expect(exported.indexOf("food-actions")).toBe(
       exported.indexOf("energy-actions") + 1,
     );
+  });
+
+  it("builds the wizard from the field steps, with each step once", () => {
+    const included = { "food-actions": true, "nature-actions": true };
+    const wizard = climatePlanWizardSteps(included);
+    const ids = wizard.map((step) => step.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.slice(0, 2)).toEqual(["municipality", "emissions"]);
+    expect(
+      wizard.filter((step) => step.kind === "fields").map((step) => step.id),
+    ).toEqual(
+      expect.arrayContaining(
+        includedClimatePlanSteps(included).map((step) => step.id),
+      ),
+    );
+    expect(
+      includedClimatePlanSteps(included).every(
+        (step) => step.kind === "fields",
+      ),
+    ).toBe(true);
+  });
+
+  it("labels picked tillval as Tillval in the wizard but keeps their part in the export", () => {
+    const included = { "food-actions": true };
+    const wizardStep = climatePlanWizardSteps(included).find(
+      (step) => step.id === "food-actions",
+    );
+    expect(wizardStep?.kicker).toBe("Tillval · Åtgärdspaket");
+    const exported = includedClimatePlanSteps(included).find(
+      (step) => step.id === "food-actions",
+    );
+    expect(exported?.kicker).toBe("Del 2 · Åtgärdspaket");
+  });
+
+  it("never moves the progress bar backwards when tillval are picked", () => {
+    const core = climatePlanWizardSteps({});
+    const picked = climatePlanWizardSteps({
+      "food-actions": true,
+      "food-emissions": true,
+      "nature-actions": true,
+    });
+    const picker = core.findIndex((step) => step.kind === "sections");
+    expect(picked.findIndex((step) => step.kind === "sections")).toBe(picker);
+
+    for (let index = 0; index <= picker; index += 1) {
+      expect(climatePlanWizardProgress(picked, index)).toBe(
+        climatePlanWizardProgress(core, index),
+      );
+    }
+
+    const progress = picked.map((_, index) =>
+      climatePlanWizardProgress(picked, index),
+    );
+    for (let index = 1; index < progress.length; index += 1) {
+      expect(progress[index]).toBeGreaterThan(progress[index - 1]);
+    }
+    expect(progress.at(-1)).toBe(1);
+    expect(climatePlanWizardProgress(core, core.length - 1)).toBe(1);
   });
 
   it("leaves out the removed adaptation, justice and communication steps", () => {
