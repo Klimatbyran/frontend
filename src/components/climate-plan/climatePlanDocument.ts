@@ -3,11 +3,12 @@ import {
   includedClimatePlanSteps,
   type WizardStep,
 } from "./climatePlanContent";
+import type { ClimatePlanField } from "./climatePlanQuestions";
 import type { ClimatePlanFigures, ClimatePlanStat } from "./climatePlanFigures";
 
 export type ClimatePlanDocumentInput = {
   municipalityName: string;
-  figures: ClimatePlanFigures | null;
+  figures: ClimatePlanFigures;
   answers: Record<string, string>;
   checks: Record<string, boolean>;
   /** Tillval the user picked. Others are left out of the file. */
@@ -30,17 +31,14 @@ function createdOn(date: Date): string {
 }
 
 function fieldValue(
-  step: WizardStep,
-  fieldId: string,
-  kind: "input" | "textarea" | "checkbox",
+  field: ClimatePlanField,
   answers: Record<string, string>,
   checks: Record<string, boolean>,
 ): string {
-  if (kind === "checkbox") return checks[fieldId] ? "Ja" : "Nej";
-  const value = (answers[fieldId] ?? "").trim();
-  const field = step.fields.find((item) => item.id === fieldId);
+  if (field.kind === "checkbox") return checks[field.id] ? "Ja" : "Nej";
+  const value = (answers[field.id] ?? "").trim();
   if (!value) return EMPTY_ANSWER;
-  return field?.unit ? `${value} ${field.unit}` : value;
+  return field.unit ? `${value} ${field.unit}` : value;
 }
 
 function labeled(label: string, value: string): DocBlock {
@@ -76,19 +74,15 @@ function documentBlocks(input: ClimatePlanDocumentInput): DocBlock[] {
     { kind: "part", text: "Utsläpp i kommunen" },
   ];
 
-  if (!input.figures) {
-    blocks.push({ kind: "text", text: "Ingen kommun är vald." });
-  } else {
-    blocks.push(...input.figures.stats.map(statBlock));
-    if (input.figures.sectors.length > 0) {
-      blocks.push({ kind: "section", text: "Fördelning per sektor" });
-      for (const sector of input.figures.sectors) {
-        blocks.push(labeled(sector.label, `${sector.share} %`));
-      }
+  blocks.push(...input.figures.stats.map(statBlock));
+  if (input.figures.sectors.length > 0) {
+    blocks.push({ kind: "section", text: "Fördelning per sektor" });
+    for (const sector of input.figures.sectors) {
+      blocks.push(labeled(sector.label, `${sector.share} %`));
     }
-    blocks.push({ kind: "section", text: "Redan kartlagt i Klimatkollen" });
-    blocks.push(...input.figures.knownFacts.map(statBlock));
   }
+  blocks.push({ kind: "section", text: "Redan kartlagt i Klimatkollen" });
+  blocks.push(...input.figures.knownFacts.map(statBlock));
 
   let part = "";
   for (const step of includedClimatePlanSteps(input.included ?? {})) {
@@ -100,13 +94,7 @@ function documentBlocks(input: ClimatePlanDocumentInput): DocBlock[] {
       blocks.push({ kind: "section", text: step.title });
     }
     for (const field of step.fields) {
-      const value = fieldValue(
-        step,
-        field.id,
-        field.kind,
-        input.answers,
-        input.checks,
-      );
+      const value = fieldValue(field, input.answers, input.checks);
       if (titleCoversField(step, field.label)) {
         blocks.push({ kind: "text", text: value });
       } else {
