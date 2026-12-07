@@ -121,7 +121,7 @@ describe("ClimatePlanView", () => {
     );
   });
 
-  it("asks for tillval after the core steps, then walks the picked ones, and adds one from the last step", async () => {
+  it("asks for tillval after the core steps, walks the picked ones, and goes back to the picker from the last step", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => ({ json: async () => ({ sectors: {} }) })),
@@ -139,35 +139,53 @@ describe("ClimatePlanView", () => {
       "Välj tillval",
     );
 
+    const bar = () => screen.getByRole("progressbar").firstElementChild;
+    const pickerScale = `scaleX(${(pickerStep + 1) / CORE_STEPS.length})`;
+    expect(bar()).toHaveStyle({ transform: pickerScale });
+
     const food = screen.getByRole("button", { name: /Mat och konsumtion/ });
     expect(food).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(food);
     expect(food).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(
+      screen.getByRole("button", { name: /Natur och kolsänkor/ }),
+    );
 
-    const withFood = climatePlanWizardSteps({ "food-actions": true });
+    const picked = climatePlanWizardSteps({
+      "food-actions": true,
+      "nature-actions": true,
+    });
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuemax",
-      String(withFood.length),
+      String(picked.length),
     );
+    expect(bar()).toHaveStyle({ transform: pickerScale });
 
     fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
       "Mat och konsumtion",
     );
+    expect(screen.getByText("Tillval · Åtgärdspaket")).toBeInTheDocument();
+    expect(screen.queryByText(/^Del 2/)).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Natur och kolsänkor",
+    );
     fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
       "Ladda ner klimatplanen",
     );
+    expect(bar()).toHaveStyle({ transform: "scaleX(1)" });
+    expect(screen.queryByRole("button", { name: "Hållbara inköp" })).toBeNull();
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Natur och kolsänkor" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Ändra tillval" }));
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "Natur och kolsänkor",
+      "Välj tillval",
     );
     expect(
-      screen.getByRole("textbox", { name: "Natur och kolsänkor" }),
-    ).toBeInTheDocument();
+      screen.getByRole("button", { name: /Mat och konsumtion/ }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 
   it("picks the exact match on Enter and supports arrow keys and Escape", async () => {
@@ -239,8 +257,6 @@ describe("ClimatePlanView", () => {
     renderWizard();
     fireEvent.focus(screen.getByRole("combobox"));
     fireEvent.click(await screen.findByRole("option", { name: "Uppsala" }));
-    expect(screen.queryByText(/av \d+ ifyllda/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/^Steg \d+ av \d+$/)).not.toBeInTheDocument();
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
       "1",

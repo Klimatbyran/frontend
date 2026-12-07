@@ -86,7 +86,6 @@ function documentBlocks(input: ClimatePlanDocumentInput): DocBlock[] {
 
   let part = "";
   for (const step of includedClimatePlanSteps(input.included ?? {})) {
-    if (step.kind !== "fields") continue;
     if (step.kicker !== part) {
       part = step.kicker;
       blocks.push({ kind: "part", text: step.kicker });
