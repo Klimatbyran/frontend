@@ -1,10 +1,6 @@
-import { Check, Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
-import {
-  actionButtonClassName,
-  focusOutlineClassName,
-} from "./climatePlanStyles";
+import { focusOutlineClassName, mutedTextClassName } from "./climatePlanStyles";
 import {
   OPTIONAL_STEPS,
   stepSectionName,
@@ -51,11 +47,11 @@ export function SectionPicker({
                 {selected && <Check className="h-3.5 w-3.5" />}
               </span>
               <span>
-                <span className="block text-sm text-grey">
+                <span className={cn("block text-sm", mutedTextClassName)}>
                   {stepSectionName(step)}
                 </span>
                 <span className="block text-base text-white">{step.title}</span>
-                <span className="mt-1 block text-sm text-grey">
+                <span className={cn("mt-1 block text-sm", mutedTextClassName)}>
                   {stepSummary(step)}
                 </span>
               </span>
@@ -64,37 +60,5 @@ export function SectionPicker({
         );
       })}
     </ul>
-  );
-}
-
-export function AddSectionList({
-  included,
-  onAdd,
-}: {
-  included: Record<string, boolean>;
-  onAdd: (stepId: string) => void;
-}) {
-  const skipped = OPTIONAL_STEPS.filter((step) => !included[step.id]);
-  if (skipped.length === 0) return null;
-
-  return (
-    <div>
-      <p className="mb-3 text-base text-grey">Lägg till ett tillval</p>
-      <ul className="flex flex-wrap gap-2">
-        {skipped.map((step) => (
-          <li key={step.id}>
-            <Button
-              type="button"
-              variant="outline"
-              className={cn("gap-2", actionButtonClassName)}
-              onClick={() => onAdd(step.id)}
-            >
-              <Plus className="h-4 w-4" aria-hidden />
-              {step.title}
-            </Button>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }
