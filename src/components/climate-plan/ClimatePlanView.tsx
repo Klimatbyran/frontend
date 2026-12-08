@@ -47,12 +47,45 @@ function FillProgress({
   );
 }
 
+function DoneMark({ label }: { label: string }) {
+  return (
+    <div className="mb-4 flex items-center gap-4">
+      <span
+        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-orange-2 text-black duration-500 animate-in fade-in zoom-in-50 motion-reduce:animate-none"
+        aria-hidden
+      >
+        <svg
+          viewBox="0 0 24 24"
+          className="h-9 w-9"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={3}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path
+            d="M5 12.5l4.5 4.5L19 7.5"
+            pathLength={1}
+            strokeDasharray={1}
+            className="animate-check-draw motion-reduce:animate-none"
+          />
+        </svg>
+      </span>
+      <p className="text-4xl font-light text-white md:text-5xl">{label}</p>
+    </div>
+  );
+}
+
 const STEP_HEADING_ID = "climate-plan-step-heading";
 
 function StepHeading({ step }: { step: WizardStep }) {
   return (
     <div>
-      <p className="text-base text-grey">{step.kicker}</p>
+      {step.kind === "download" ? (
+        <DoneMark label={step.kicker} />
+      ) : (
+        <p className="text-base text-grey">{step.kicker}</p>
+      )}
       <Text
         variant="h4"
         as="h2"
@@ -102,8 +135,9 @@ export function ClimatePlanView() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const shownStepId = useRef(step.id);
 
-  // The footer and "Ändra tillval" buttons can unmount on step change, so focus
-  // moves to the new heading; that also announces the step to screen readers.
+  // The footer and "Lägg till eller ta bort åtgärder" buttons can unmount on
+  // step change, so focus moves to the new heading; that also announces the
+  // step to screen readers.
   useLayoutEffect(() => {
     if (shownStepId.current === step.id) return;
     shownStepId.current = step.id;
@@ -149,9 +183,7 @@ export function ClimatePlanView() {
               <FieldsStep
                 step={step}
                 answers={wizard.answers}
-                checks={wizard.checks}
                 onAnswer={wizard.setAnswer}
-                onCheck={wizard.setCheck}
               />
             )}
             {step.kind === "sections" && (
@@ -182,7 +214,7 @@ export function ClimatePlanView() {
                     ? "Skapar fil…"
                     : wizard.sectorsLoading
                       ? "Hämtar siffror…"
-                      : "Ladda ner Word"}
+                      : "Ladda ner"}
                 </Button>
                 {wizard.downloadError && (
                   <p className="mt-3 text-base text-pink-3">
@@ -195,7 +227,7 @@ export function ClimatePlanView() {
                   className="mt-6 h-auto px-0 py-1 text-base underline underline-offset-4 hover:bg-transparent hover:text-white/80"
                   onClick={() => setStepId(PICKER_STEP.id)}
                 >
-                  Ändra tillval
+                  Lägg till eller ta bort åtgärder
                 </Button>
               </div>
             )}

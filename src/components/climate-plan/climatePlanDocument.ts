@@ -10,7 +10,6 @@ export type ClimatePlanDocumentInput = {
   municipalityName: string;
   figures: ClimatePlanFigures;
   answers: Record<string, string>;
-  checks: Record<string, boolean>;
   /** Tillval the user picked. Others are left out of the file. */
   included?: Record<string, boolean>;
   createdAt?: Date;
@@ -33,9 +32,7 @@ function createdOn(date: Date): string {
 function fieldValue(
   field: ClimatePlanField,
   answers: Record<string, string>,
-  checks: Record<string, boolean>,
 ): string {
-  if (field.kind === "checkbox") return checks[field.id] ? "Ja" : "Nej";
   const value = (answers[field.id] ?? "").trim();
   if (!value) return EMPTY_ANSWER;
   return field.unit ? `${value} ${field.unit}` : value;
@@ -94,7 +91,7 @@ function documentBlocks(input: ClimatePlanDocumentInput): DocBlock[] {
       blocks.push({ kind: "section", text: step.title });
     }
     for (const field of step.fields) {
-      const value = fieldValue(field, input.answers, input.checks);
+      const value = fieldValue(field, input.answers);
       if (titleCoversField(step, field.label)) {
         blocks.push({ kind: "text", text: value });
       } else {
