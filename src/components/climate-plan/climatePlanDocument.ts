@@ -72,14 +72,13 @@ function documentBlocks(input: ClimatePlanDocumentInput): DocBlock[] {
   ];
 
   blocks.push(...input.figures.stats.map(statBlock));
+  blocks.push(...input.figures.knownFacts.map(statBlock));
   if (input.figures.sectors.length > 0) {
     blocks.push({ kind: "section", text: "Fördelning per sektor" });
     for (const sector of input.figures.sectors) {
       blocks.push(labeled(sector.label, `${sector.share} %`));
     }
   }
-  blocks.push({ kind: "section", text: "Redan kartlagt i Klimatkollen" });
-  blocks.push(...input.figures.knownFacts.map(statBlock));
 
   let part = "";
   for (const step of includedClimatePlanSteps(input.included ?? {})) {

@@ -173,7 +173,7 @@ describe("ClimatePlanView", () => {
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
       "Mat och konsumtion",
     );
-    expect(screen.getByText("Tillval · Åtgärdspaket")).toBeInTheDocument();
+    expect(screen.getByText("Tillval · Åtgärder")).toBeInTheDocument();
     expect(screen.queryByText(/^Del 2/)).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
@@ -299,7 +299,8 @@ describe("ClimatePlanView", () => {
       fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     }
     expect(screen.getAllByText("År för nettonoll")).toHaveLength(1);
-    expect(screen.getByText(/Gäller alla mål/)).toBeInTheDocument();
+    expect(screen.getByText("Del 1 · Utsläppsmål")).toBeInTheDocument();
+    expect(screen.queryByText(/Tips/)).toBeNull();
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
       String(yearStep + 1),
