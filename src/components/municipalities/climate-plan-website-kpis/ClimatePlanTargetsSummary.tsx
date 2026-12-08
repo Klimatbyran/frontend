@@ -97,14 +97,19 @@ function TargetCard({
         </p>
       ) : null}
       {alsoEnabling ? (
-        <p
-          className="mt-1 border-t border-black-1 pt-2 text-sm text-grey"
-          title={`${alsoEnabling.quote}\n\n${t(`${KPI_BASE}.enablingHint`)}`}
-        >
-          <span className="text-white">{t(`${KPI_BASE}.alsoEnabling`)} </span>
-          {alsoEnabling.value}
-          {alsoEnabling.detail ? ` · ${alsoEnabling.detail}` : ""}
-        </p>
+        <div className="mt-1 flex flex-col gap-1 border-t border-black-1 pt-2">
+          <p className="text-sm text-grey">
+            <span className="text-white">{t(`${KPI_BASE}.alsoEnabling`)} </span>
+            {alsoEnabling.value}
+            {alsoEnabling.detail ? ` · ${alsoEnabling.detail}` : ""}
+          </p>
+          <p
+            className="line-clamp-2 text-xs italic text-grey"
+            title={alsoEnabling.quote}
+          >
+            “{alsoEnabling.quote}”
+          </p>
+        </div>
       ) : null}
     </div>
   );

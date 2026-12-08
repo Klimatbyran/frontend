@@ -254,6 +254,9 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     expect(text).toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.climateNeutralBy:2045",
     );
+    expect(text).toContain(
+      "Skapa förutsättningar för klimatneutral konsumtion 2045",
+    );
     expect(text).not.toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.enablingTag",
     );
