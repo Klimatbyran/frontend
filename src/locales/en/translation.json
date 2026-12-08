@@ -1372,7 +1372,7 @@
       "largestSourceBadge": "Largest source",
       "chartTakeaway": "{{sector}} causes {{emissionShare}}% of local emissions and gets {{actionShare}}% of the plan’s actions.",
       "chartTakeawayNoActions": "None of the plan’s actions could be linked to an emission sector yet.",
-      "chartFootnote": "Action share = actions linked to a sector ÷ all sector links. An action linked to two sectors counts in both.",
+      "chartFootnote": "Emissions share = share of local emissions that map to these sectors. Action share = actions linked to a sector ÷ all sector links. An action linked to two sectors counts in both.",
       "chartAria": "Diverging bar chart: each sector’s share of local emissions on the left and share of the plan’s actions on the right",
       "chartNoData": "No sector emissions data for this municipality.",
       "transitionsSummary_one": "Based on {{count}} activity shift",
