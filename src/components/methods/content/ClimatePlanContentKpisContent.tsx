@@ -17,6 +17,9 @@ export const ClimatePlanContentKpisContent = () => {
   const caveats = t(`${base}.caveats`, {
     returnObjects: true,
   }) as string[];
+  const shiftCategories = t(`${base}.shiftCategories`, {
+    returnObjects: true,
+  }) as Array<{ name: string; definition: string; examples: string }>;
   const readingPoints = t(`${base}.readingPoints`, {
     returnObjects: true,
   }) as Array<{ label: string; body: string }>;
@@ -65,6 +68,19 @@ export const ClimatePlanContentKpisContent = () => {
             <div key={step.title}>
               <p className="font-medium text-white">{step.title}</p>
               <p className="text-sm text-grey">{step.body}</p>
+            </div>
+          ))}
+        </div>
+      </ContentSection>
+
+      <ContentSection title={t(`${base}.shiftCategoriesTitle`)}>
+        <p>{t(`${base}.shiftCategoriesLead`)}</p>
+        <div className="mt-4 space-y-4">
+          {shiftCategories.map((category) => (
+            <div key={category.name}>
+              <p className="font-medium text-white">{category.name}</p>
+              <p className="text-sm text-grey">{category.definition}</p>
+              <p className="text-sm text-grey">{category.examples}</p>
             </div>
           ))}
         </div>

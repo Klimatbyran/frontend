@@ -1026,16 +1026,17 @@
         }
       },
       "climatePlanContentKpis": {
-        "title": "Klimatplanens innehålls-KPI:er",
-        "description": "Hur vi skattar åtgärdsdetalj, träff mot största källa och antal åtgärder",
-        "paragraph1": "Vi poängsätter hur komplett varje analyserad klimatåtgärd är beskriven — vem som ansvarar, vad som ska göras, när och hur. Det primära talet är ett medelvärde över unika åtgärder. Separat redovisar vi om planen träffar den största lokala utsläppskällan och hur många unika åtgärder utdraget innehåller. Inget av dessa mått mäter ambition, klimatpåverkan eller leveranssannolikhet.",
-        "methodVersion": "v2.1-slots-primary-2026-03",
+        "title": "Klimatplanens mål och åtgärder",
+        "description": "Så läser vi mål, största källan, tydlighet och antal åtgärder ur klimatplaner",
+        "paragraph1": "Vi läser varje kommuns klimatplan för dess övergripande mål (nettonoll och 2030) och dess åtgärder. För åtgärderna redovisar vi tre saker: om de riktas mot den största lokala utsläppskällan, hur precist planen beskriver varje aktivitetsförskjutning den siktar på, och hur många unika åtgärder den innehåller. Ingen av siffrorna mäter om planen är tillräckligt ambitiös, hur mycket den minskar utsläppen eller om den genomförs.",
+        "methodVersion": "v3-transition-best-2026-12",
         "version": "Metodversion {{version}}",
         "whatItMeasuresTitle": "Vad det mäter",
         "whatItMeasures": [
-          "Hur ofta åtgärdstexten har identifierbar vem / vad / när / hur-detalj.",
-          "Om planen har åtgärder för sektorn som dominerar lokala utsläpp.",
-          "Hur många unika åtgärder utdraget innehåller."
+          "Om planen anger ett år för nettonoll (eller klimatneutralitet) och ett utsläppsmål för 2030.",
+          "Om planen har åtgärder för den sektor som står för mest lokala utsläpp.",
+          "Hur precist planen beskriver varje aktivitetsförskjutning: vem / vad / när / hur.",
+          "Hur många unika åtgärder planen innehåller."
         ],
         "whatItDoesNotTitle": "Vad det inte mäter",
         "whatItDoesNotMeasure": [
@@ -1043,49 +1044,89 @@
           "Om åtgärderna minskar utsläppen tillräckligt, eller alls.",
           "Om fler åtgärder är bättre."
         ],
-        "readingTitle": "Så läser du de tre vyerna tillsammans",
-        "readingLead": "Klimatplantydlighet, Största källan och Klimatplansåtgärder svarar på olika frågor. Föredra färre, väl specificerade åtgärder mot den största källan framför många ospecificerade som missar den.",
+        "readingTitle": "Så läser du siffrorna tillsammans",
+        "readingLead": "Målen visar vart kommunen vill nå; de andra siffrorna beskriver åtgärderna som ska ta den dit. Föredra färre, väl specificerade åtgärder mot den största källan framför många vaga som missar den.",
         "readingPoints": [
           {
-            "label": "Klimatplantydlighet",
-            "body": "Hur fullständigt planens åtgärder är beskrivna (vem / vad / när / hur). Högre betyder mer komplett formulering i snitt — inte större klimatpåverkan."
+            "label": "Mål",
+            "body": "Nettonoll: året då planen säger att kommunen når nettonoll eller klimatneutralitet. 2030: planens procentuella minskning av alla utsläpp till 2030 och dess basår. Mål för enskilda sektorer visas inte. Har planen flera mål föredrar vi mål för hela det geografiska området framför mål för kommunens egen verksamhet. Direkta mål visas först på varje kort. Har planen också ett möjliggörande mål (kommunen lovar att skapa förutsättningar, t.ex. för invånarnas konsumtion, i stället för att själv nå resultatet) visas det under det direkta målet, eller märks ”Möjliggörande mål” om det är det enda."
           },
           {
             "label": "Största källan",
-            "body": "Om vi hittat åtgärder för sektorn som dominerar lokala utsläpp, och om den sektorn också har en stor del av planens kartlagda åtgärder."
+            "body": "Om planens åtgärder riktas mot den sektor som står för mest lokala utsläpp."
+          },
+          {
+            "label": "Klimatplantydlighet",
+            "body": "Hur precist varje aktivitetsförskjutning beskrivs, bedömt på den mest precisa åtgärden per förskjutning. Mäter inte klimateffekt."
           },
           {
             "label": "Klimatplansåtgärder",
-            "body": "Antal unika klimatrelaterade åtgärder efter sammanslagning. Endast volym."
+            "body": "Unika klimatåtgärder efter att nästan likadana slagits ihop. Endast volym."
           }
         ],
-        "biggestSourceMethod": "Med territoriella utsläpp i sex kartlagda sektorer identifierar vi den största. Inga åtgärder där → Inte riktigt. Några åtgärder, men sektorn är inte bland toppantalen eller under 25 % av planens åtgärder → Delvis. Bland toppantalen och ≥25 % → Ja.",
-        "stepsTitle": "Så beräknas åtgärdsdetalj",
+        "biggestSourceMethod": "Största källan: territoriella utsläpp grupperas i sex sektorer och den största identifieras. Ja: sektorn har flest åtgärder (lika antal tillåts) och minst 25 % av planens åtgärder. Delvis: några åtgärder, men färre än en annan sektor eller under 25 %. Inte riktigt: inga åtgärder hittades för den.",
+        "stepsTitle": "Så beräknas klimatplantydlighet",
         "steps": [
           {
-            "title": "1. Utgå från unika åtgärder",
-            "body": "Vi använder klimatrelaterade åtgärder som redan extraherats från kommunens plan. Liknande åtaganden slås ihop uppströms."
+            "title": "1. Gruppera åtgärder efter aktivitetsförskjutning",
+            "body": "Varje åtgärd kopplas till de förskjutningar den siktar på, skrivna som från → till (t.ex. bil → cykel, bil → gång, olja → fjärrvärme). Varje unikt från → till-par är en egen grupp; en åtgärd kan ingå i flera. Åtgärder som inte anger både från och till räknas inte."
           },
           {
-            "title": "2. Markera vem / vad / när / hur",
-            "body": "Varje fält är binärt: ifyllt om icke-tomt och inte platshållaren “none”."
+            "title": "2. Kontrollera vem / vad / när / hur",
+            "body": "För varje åtgärd kontrollerar vi om planen anger vem som berörs eller ansvarar, vad som ska göras, när det gäller och hur det fungerar. Varje del räknas som angiven eller saknad."
           },
           {
-            "title": "3. Kräv ett identifierbart vad",
-            "body": "Om vad saknas blir poängen 0 även om övriga fält är ifyllda."
+            "title": "3. Poängsätt varje åtgärd",
+            "body": "Per åtgärd: 100 × (0,35·vad + 0,25·hur + 0,20·vem + 0,20·när). Saknas vad får åtgärden 0."
           },
           {
-            "title": "4. Bygg primärpoängen",
-            "body": "Per åtgärd: 100 × (0,35·vad + 0,25·hur + 0,20·vem + 0,20·när). Kommuntalet är det oviktade medelvärdet över unika åtgärder."
+            "title": "4. Behåll den mest precisa åtgärden per förskjutning",
+            "body": "I varje grupp representerar den högst poängsatta åtgärden förskjutningen. Kommunens poäng är snittet över förskjutningarna, så en plan belönas eller straffas inte för att upprepa samma idé. Vid lika poäng behålls den åtgärd som kommer först i planen. Staplarna för vem / vad / när / hur visar snittet över dessa bästa åtgärder."
+          }
+        ],
+        "shiftCategoriesTitle": "Kategorier av aktivitetsförskjutningar",
+        "shiftCategoriesLead": "Varje förskjutning sorteras in i en av sex kategorier från Transition Element Framework. Plandetaljerna visar kategorierna för varje åtgärd; klimatplantydligheten grupperar fortfarande åtgärderna efter deras exakta förskjutning från → till.",
+        "shiftCategories": [
+          {
+            "name": "Typförskjutning",
+            "definition": "Själva aktiviteten eller tekniken byts mot en med lägre utsläpp.",
+            "examples": "Exempel: bensinbil → elbil; gaspanna → värmepump."
+          },
+          {
+            "name": "Resursförskjutning",
+            "definition": "Aktiviteten är densamma men drivs med ett bränsle eller en insats med lägre utsläpp.",
+            "examples": "Exempel: diesel → biogas i stadsbussar; olja → flis i ett värmeverk."
+          },
+          {
+            "name": "Nyttjandeförskjutning",
+            "definition": "Aktiviteten behövs mindre eller delas, så att den sker mer sällan.",
+            "examples": "Exempel: alla kör ensamma → bilpool; köpa nytt → reparera och återbruka."
+          },
+          {
+            "name": "Arbetseffektivitetsförskjutning",
+            "definition": "Mindre arbete behövs för att nå samma resultat.",
+            "examples": "Exempel: värma en dåligt isolerad byggnad → en energirenoverad byggnad; spridda leveranser → samordnade godsrutter."
+          },
+          {
+            "name": "Resurseffektivitetsförskjutning",
+            "definition": "Mindre av en resurs används per producerad enhet.",
+            "examples": "Exempel: äldre värmepump → effektivare värmepump; gammal gatubelysning → LED-belysning."
+          },
+          {
+            "name": "Kolförskjutning",
+            "definition": "Kol fångas in, lagras eller hålls kvar i stället för att släppas ut.",
+            "examples": "Exempel: avfallsförbränning → förbränning med koldioxidavskiljning (CCS); dikade våtmarker → återställda våtmarker."
           }
         ],
         "caveatsTitle": "Förbehåll",
         "caveats": [
-          "Extraktionskvalitet kan få konkreta åtgärder att se vaga ut.",
-          "Vem/vad/när/hur är modellparafraser, inte ordagranna citat.",
+          "Extraktionskvaliteten kan få precisa åtgärder att se vaga ut, eller missa mål som finns i planen.",
+          "Vem / vad / när / hur är modellsammanfattningar, inte ordagranna citat.",
           "Tydlig formulering ≠ effektiv åtgärd; vag formulering ≠ oambitiös plan.",
+          "Åtgärder som inte anger en från → till-förskjutning ingår inte i tydlighetspoängen.",
+          "Förskjutningarnas namn kommer från extraktionen, så nära synonymer (t.ex. bil och privatbil) kan räknas som två förskjutningar.",
           "Antal åtgärder är volym, inte kvalitet.",
-          "Täckningen är långt under alla 290 kommuner medan utdrag granskas."
+          "Alla 290 kommuner har inte en analyserad plan än."
         ]
       }
     }
@@ -1327,34 +1368,25 @@
     "bicycleMetrePerCapita": "Cykelvägsmeter per invånare",
     "climatePlanWebsiteKpis": {
       "title": "Vad klimatplanen säger",
-      "lead": "Tre oberoende avläsningar av planutdraget: hur specificerade åtgärderna är, om de träffar den största lokala utsläppskällan, och hur många unika åtgärder vi hittat. Ingen ensam betyder att planen är bra eller effektiv.",
-      "methodLink": "Läs metodanteckningarna",
-      "earlyEstimate": "Tidig uppskattning — temamärkning är ofullständig",
-      "strengthEyebrow": "Styrkeöversikt",
-      "strengthTitle": "Tre vyer av samma plan — inte ett kvalitetspoäng",
-      "strengthLead": "Varje axel är en egen signal. En stor triangel betyder inte att planen är effektiv; en liten betyder inte att den misslyckas.",
-      "triangleAria": "Triangeldiagram för åtgärdsdetalj, träff mot största källa och antal åtgärder",
+      "lead": "Vad kommunens klimatplan åtar sig, och hur åtgärderna förhåller sig till de lokala utsläppen. Siffrorna beskriver plantexten — inte om den genomförs eller hur mycket den minskar utsläppen.",
+      "methodLink": "Så läser vi planerna",
+      "earlyEstimate": "Tidig uppskattning — alla åtgärder är inte kopplade till klimatteman än",
       "guideEyebrow": "Läsguide",
-      "guideTitle": "Så läser du de tre vyerna tillsammans",
-      "guideLead": "Klimatplantydlighet, Största källan och Klimatplansåtgärder svarar på olika frågor. Några konkreta åtgärder mot den största källan kan vara mer användbara än många vaga som missar den.",
+      "guideTitle": "Så läser du siffrorna tillsammans",
+      "guideLead": "Målen visar vart kommunen vill nå. Största källan och klimatplantydlighet visar hur planens åtgärder stödjer det. Några precisa åtgärder mot den största utsläppskällan kan betyda mer än en lång lista med vaga.",
       "guide": {
         "actionDetail": {
           "label": "Klimatplantydlighet",
-          "body": "Hur fullständigt planens åtgärder är beskrivna (vem / vad / när / hur). Högre betyder mer komplett formulering i snitt — inte större klimatpåverkan."
+          "body": "Hur precist planen beskriver varje aktivitetsförskjutning den siktar på (vem / vad / när / hur), bedömt på den bästa åtgärden per förskjutning. Mäter inte klimateffekt."
         },
         "biggestSource": {
           "label": "Största källan",
-          "body": "Om vi hittat åtgärder för sektorn som dominerar lokala utsläpp, och om den sektorn också har en stor del av planens kartlagda åtgärder."
+          "body": "Om planens åtgärder riktas mot den sektor som står för mest lokala utsläpp."
         },
         "actionsFound": {
           "label": "Klimatplansåtgärder",
-          "body": "Antal unika klimatrelaterade åtgärder efter sammanslagning av liknande. Endast volym — fler är inte automatiskt bättre."
+          "body": "Unika klimatåtgärder i planen efter att nästan likadana slagits ihop. Endast volym — fler är inte automatiskt bättre."
         }
-      },
-      "axes": {
-        "actionDetail": "Klimatplantydlighet",
-        "biggestSource": "Största källan",
-        "actionsFound": "Klimatplansåtgärder"
       },
       "focus": {
         "match": "Ja",
@@ -1369,19 +1401,18 @@
         "how": "Hur"
       },
       "actionDetailTitle": "Klimatplantydlighet",
-      "actionDetailQuestion": "Hur fullständigt är planens åtgärder beskrivna?",
-      "actionDetailCaveat": "En plan med några precisa åtgärder kan få högre poäng än en med många vaga. Poängen mäter inte ambition eller förväntade utsläppsminskningar.",
+      "actionDetailQuestion": "Hur precist beskriver planen sina aktivitetsförskjutningar?",
+      "actionDetailCaveat": "För varje förskjutning planen siktar på — som bil → cykel — bedömer vi den mest precisa åtgärden på vem / vad / när / hur. Det mäter formulering, inte ambition eller förväntade utsläppsminskningar.",
       "actionDetailLearnMore": "Så beräknas klimatplantydlighet",
-      "actionDetailLearnMoreBody1": "Varje unik åtgärd kontrolleras för vem / vad / när / hur. Staplarna visar varje fälts genomsnittliga bidrag till kommunpoängen.",
-      "actionDetailLearnMoreBody2": "Om vad saknas får åtgärden 0 även om andra fält är ifyllda — så mål med aktör och år men utan tydlig åtgärd höjer inte poängen.",
-      "actionDetailLearnMoreBody3": "Högre betyder mer komplett formulering i snitt — inte större klimatpåverkan, och inte att planen kommer att genomföras.",
+      "actionDetailLearnMoreBody1": "Vi grupperar planens åtgärder efter aktivitetsförskjutning (från → till, t.ex. bil → cykel eller olja → fjärrvärme) och behåller den mest precisa åtgärden i varje grupp. Poängen är snittet av de bästa åtgärderna, så upprepade vaga åtgärder varken höjer eller sänker den.",
+      "actionDetailLearnMoreBody2": "Varje åtgärd kontrolleras för vem som berörs eller ansvarar, vad som ska göras, när och hur. Vad väger tyngst; saknas vad får åtgärden 0. Staplarna visar hur mycket varje del bidrar till poängen, i snitt över den bästa åtgärden per förskjutning.",
+      "actionDetailLearnMoreBody3": "Åtgärder som inte anger en förskjutning (från → till) visas i plandetaljerna men poängsätts inte här.",
       "biggestSourceTitle": "Största källan",
-      "biggestSourceQuestion": "Träffar planen den största lokala utsläppskällan?",
-      "biggestSourceLearnMore": "Så avgörs ja / delvis / inte riktigt",
-      "biggestSourceLearnMoreBody1": "Med territoriella utsläpp grupperade i sex kartlagda sektorer identifierar vi den största sektorn. Inga åtgärder där → Inte riktigt. Några åtgärder, men sektorn är inte bland de högsta åtgärdsantalen eller under 25 % av planens åtgärder → Delvis. Bland de högsta och ≥25 % av åtgärderna → Ja (lika antal tillåts).",
-      "biggestSourceLearnMoreBody2": "Detta räknar hittade åtgärder, inte hur mycket var och en skulle minska. Om åtgärderna är väl specificerade hör till klimatplantydlighet.",
+      "biggestSourceQuestion": "Går planens åtgärder dit utsläppen finns?",
+      "biggestSourceLearnMore": "Så avgörs Ja / Delvis / Inte riktigt",
+      "biggestSourceLearnMoreBody1": "Vi grupperar territoriella utsläpp i sex sektorer och hittar den största. Ja: sektorn har flest åtgärder (lika antal tillåts) och minst 25 % av planens åtgärder. Delvis: den har några åtgärder, men färre än en annan sektor eller under 25 %. Inte riktigt: inga åtgärder hittades för den.",
+      "biggestSourceLearnMoreBody2": "Detta räknar åtgärder, inte hur mycket var och en minskar utsläppen. Hur precisa åtgärderna är visas av klimatplantydlighet.",
       "actionsFoundTitle": "Klimatplansåtgärder",
-      "actionsFoundCaveat": "Detta är volym efter sammanslagning av liknande åtgärder — inte effektivitet. Några precisa åtgärder mot den största utsläppskällan kan betyda mer än en lång lista med vaga.",
       "sectors": {
         "transport": "Transporter",
         "industry": "Industri",
@@ -1393,11 +1424,17 @@
       },
       "actionsCount_one": "{{count}} åtgärd",
       "actionsCount_other": "{{count}} åtgärder",
-      "actionsFoundInSector_one": "Åtgärder hittade ({{count}})",
-      "actionsFoundInSector_other": "Åtgärder hittade ({{count}})",
       "noneFound": "Inga hittade",
       "slotMissing": "Saknas",
-      "activityShiftLabel": "Aktivitetsförskjutning",
+      "activityShiftLabel": "Kategori av aktivitetsförskjutning",
+      "shiftCategoryNames": {
+        "TypeShift": "Typförskjutning",
+        "ResourceShift": "Resursförskjutning",
+        "UtilisationShift": "Nyttjandeförskjutning",
+        "WorkEfficiencyShift": "Arbetseffektivitetsförskjutning",
+        "ResourceEfficiencyShift": "Resurseffektivitetsförskjutning",
+        "CarbonShift": "Kolförskjutning"
+      },
       "catalogueEyebrow": "Detaljer",
       "catalogueTitle": "Se vad som finns i planen",
       "catalogueSummary": "{{actions}} åtgärder i planen · {{themes}} tydligt namngivna teman vi kunde matcha",
@@ -1405,9 +1442,41 @@
       "catalogueHide": "Dölj detaljer",
       "catalogueBySector": "Åtgärder hittade per sektor",
       "catalogueEmpty": "Inga åtgärder hittades i detta planutdrag ännu.",
-      "volumeCaption": "· volym",
-      "actionsFoundLead_one": "Unika klimatrelaterade åtgärder i utdraget. {{count}} tydligt namngivet klimattema matchades.",
-      "actionsFoundLead_other": "Unika klimatrelaterade åtgärder i utdraget. {{count}} tydligt namngivna klimatteman matchades."
+      "actionsFoundLead": "Unika klimatåtgärder i planen, efter att nästan likadana slagits ihop.",
+      "targetsTitle": "Mål i planen",
+      "targetNotAssessed": "Inte granskat än",
+      "netZeroLabel": "Nettonollmål",
+      "netZeroBy": "Nettonoll {{year}}",
+      "climateNeutralBy": "Klimatneutral {{year}}",
+      "netZeroNone": "Inget hittat",
+      "by2030Label": "Mål för 2030",
+      "by2030Value": "−{{percent}} % till 2030",
+      "by2030Base": "Jämfört med {{year}}",
+      "by2030BaseUnknown": "Basår anges inte",
+      "by2030None": "Inget hittat",
+      "enablingTag": "Möjliggörande mål",
+      "enablingHint": "Kommunen lovar att skapa förutsättningar för detta, inte att själv nå det.",
+      "alsoEnabling": "Vill också möjliggöra:",
+      "scopeOrganisation": "Gäller bara kommunens egen verksamhet",
+      "scopeConsumption": "Konsumtionsbaserade utsläpp",
+      "chartEmissionsSide": "Andel av utsläppen",
+      "chartActionsSide": "Andel av planens åtgärder",
+      "largestSourceBadge": "Största källan",
+      "chartTakeaway": "{{sector}} står för {{emissionShare}} % av de lokala utsläppen i dessa sektorer och får {{actionShare}} % av planens sektorkopplade åtgärder.",
+      "chartTakeawayNoActions": "Inga av planens åtgärder har kunnat kopplas till en utsläppssektor än.",
+      "chartFootnote": "Andel utsläpp = andel av de lokala utsläppen som kan kopplas till dessa sektorer. Andel åtgärder = åtgärder kopplade till en sektor ÷ alla sektorkopplingar. En åtgärd kopplad till två sektorer räknas i båda.",
+      "chartAria": "Divergerande stapeldiagram: varje sektors andel av de lokala utsläppen i dessa sektorer till vänster och andel av planens sektorkopplade åtgärder till höger",
+      "chartNoData": "Det finns inga sektorsutsläpp för den här kommunen.",
+      "transitionsSummary_one": "Baserat på {{count}} aktivitetsförskjutning",
+      "transitionsSummary_other": "Baserat på {{count}} aktivitetsförskjutningar",
+      "transitionsTitle": "Mest precisa åtgärden per förskjutning",
+      "transitionsEmpty": "Inga aktivitetsförskjutningar (som bil → cykel) hittade i planen än.",
+      "transitionGroupSize_one": "bäst av {{count}} åtgärd",
+      "transitionGroupSize_other": "bäst av {{count}} åtgärder",
+      "transitionsShowAll": "Visa alla {{count}} förskjutningar",
+      "transitionsShowFewer": "Visa färre",
+      "transitionsShow": "Visa",
+      "transitionsHide": "Dölj"
     }
   },
   "sector": {
@@ -2110,22 +2179,22 @@
         },
         "planActionDetail": {
           "label": "Klimatplantydlighet",
-          "description": "Hur komplett åtgärderna i planen är specificerade",
-          "detailedDescription": "Genomsnittlig kompletthet för vem / vad / när / hur över unika klimatåtgärder (0–100). Mäter formulering, inte ambition eller effekt. Stage-prototyp — begränsad täckning.",
+          "description": "Hur precist planerna beskriver sina aktivitetsförskjutningar",
+          "detailedDescription": "Genomsnittlig klimatplantydlighet för länets kommuner med en analyserad plan. Varje kommuns poäng är snittet av den mest precisa åtgärden per aktivitetsförskjutning (0–100). Mäter formulering, inte ambition eller effekt.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag ännu"
         },
         "biggestSourceFit": {
           "label": "Största källan",
           "description": "Tar planen tag i den största utsläppssektorn?",
-          "detailedDescription": "Om utdragna åtgärder täcker kommunens största kartlagda utsläppssektor. Kartskala: Ja = 1, Delvis = 0.5, Inte riktigt = 0. Räknar åtgärder, inte hur mycket varje skulle minska. Stage-prototyp.",
+          "detailedDescription": "Snitt av kommunernas träff mot största källan (Ja = 1, Delvis = 0,5, Inte riktigt = 0) — om planens åtgärder riktas mot varje kommuns största utsläppssektor. Räknar åtgärder, inte hur mycket var och en minskar utsläppen.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag ännu"
         },
         "actionsFound": {
           "label": "Klimatplansåtgärder",
           "description": "Unika klimatrelaterade åtgärder i planutdraget",
-          "detailedDescription": "Antal unika klimatrelaterade åtgärder efter sammanslagning. Endast volym — fler är inte automatiskt bättre. Stage-prototyp med begränsad täckning.",
+          "detailedDescription": "Totalt antal unika klimatåtgärder i länets analyserade planer, efter att nästan likadana slagits ihop. Endast volym — fler är inte automatiskt bättre.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag ännu"
         }
@@ -2244,22 +2313,22 @@
         },
         "planActionDetail": {
           "label": "Klimatplantydlighet",
-          "description": "Hur komplett åtgärderna i planen är specificerade",
-          "detailedDescription": "Genomsnittlig kompletthet för vem / vad / när / hur över unika klimatåtgärder (0–100). Mäter formulering, inte ambition eller effekt. Stage-prototyp — begränsad täckning.",
+          "description": "Hur precist planen beskriver sina aktivitetsförskjutningar",
+          "detailedDescription": "För varje aktivitetsförskjutning i planen (t.ex. bil → cykel) bedöms den mest precisa åtgärden på vem / vad / när / hur; siffran är snittet över förskjutningarna (0–100). Mäter formulering, inte ambition eller effekt.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag ännu"
         },
         "biggestSourceFit": {
           "label": "Största källan",
           "description": "Tar planen tag i den största utsläppssektorn?",
-          "detailedDescription": "Om utdragna åtgärder täcker kommunens största kartlagda utsläppssektor. Kartskala: Ja = 1, Delvis = 0.5, Inte riktigt = 0. Räknar åtgärder, inte hur mycket varje skulle minska. Stage-prototyp.",
+          "detailedDescription": "Om planens åtgärder riktas mot kommunens största utsläppssektor. Kartskala: Ja = 1, Delvis = 0,5, Inte riktigt = 0. Räknar åtgärder, inte hur mycket var och en minskar utsläppen.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag ännu"
         },
         "actionsFound": {
           "label": "Klimatplansåtgärder",
           "description": "Unika klimatrelaterade åtgärder i planutdraget",
-          "detailedDescription": "Antal unika klimatrelaterade åtgärder efter sammanslagning. Endast volym — fler är inte automatiskt bättre. Stage-prototyp med begränsad täckning.",
+          "detailedDescription": "Unika klimatåtgärder i planen efter att nästan likadana slagits ihop. Endast volym — fler är inte automatiskt bättre.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag ännu"
         }
