@@ -15,13 +15,29 @@ export type ClimatePlanSectorRow = ClimatePlanContent["sectorRows"][number] & {
   labelKey: string;
 };
 
+export type ClimatePlanTargets = NonNullable<
+  ClimatePlanContent["climateTargets"]
+>;
+
+export type ClimatePlanClarityTransition =
+  ClimatePlanContent["clarityTransitions"][number];
+
 /** UI shape for the municipality detail section: API content plus sector labels. */
 export type ClimatePlanWebsiteKpiPlace = Omit<
   ClimatePlanContent,
-  "sectorRows" | "catalogueMeasures"
+  "sectorRows" | "catalogueMeasures" | "clarityTransitions" | "climateTargets"
 > & {
   sectorRows: ClimatePlanSectorRow[];
   catalogueMeasures: NonNullable<ClimatePlanContent["catalogueMeasures"]>;
+  clarityTransitions: ClimatePlanClarityTransition[];
+  /** null until the plan's commitments have been checked for targets. */
+  climateTargets: ClimatePlanTargets | null;
+};
+
+/** One sector in the emissions-vs-actions comparison (shares are 0–1). */
+export type EmissionsVsActionsRow = ClimatePlanSectorRow & {
+  actionShare: number;
+  isLargestSource: boolean;
 };
 
 export type ClimatePlanWebsiteKpiOverview = {

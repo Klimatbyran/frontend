@@ -979,16 +979,17 @@
         }
       },
       "climatePlanContentKpis": {
-        "title": "Climate plan content KPIs",
-        "description": "How we estimate plan action detail, biggest-source fit, and actions found",
-        "paragraph1": "We score how completely each analysed climate-plan action is described — who is responsible, what will be done, when, and how. That primary number is an average of unique actions. Separately, we report whether the plan engages the biggest local emission source, and how many unique actions the extract contains. None of these numbers measure ambition, climate impact, or likelihood of delivery.",
-        "methodVersion": "v2.1-slots-primary-2026-03",
+        "title": "Climate plan targets and actions",
+        "description": "How we read targets, largest-source focus, clarity and action counts from climate plans",
+        "paragraph1": "We read each municipal climate plan for its headline targets (net zero and 2030) and its actions. For actions we report three things: whether they go to the largest local emission source, how specifically the plan describes each activity shift it aims for, and how many unique actions it contains. None of these numbers measure whether the plan is ambitious enough, how much it will cut, or whether it will be delivered.",
+        "methodVersion": "v3-transition-best-2026-12",
         "version": "Method version {{version}}",
         "whatItMeasuresTitle": "What it measures",
         "whatItMeasures": [
-          "How often the extracted action text includes identifiable who / what / when / how detail.",
-          "Whether the plan has actions for the sector that dominates local emissions.",
-          "How many unique actions the extract contains."
+          "Whether the plan states a net-zero (or climate-neutral) year and a 2030 emissions reduction target.",
+          "Whether the plan has actions for the sector that causes most local emissions.",
+          "How specifically the plan describes each activity shift: who / what / when / how.",
+          "How many unique actions the plan contains."
         ],
         "whatItDoesNotTitle": "What it does not measure",
         "whatItDoesNotMeasure": [
@@ -996,49 +997,89 @@
           "Whether actions will cut emissions enough, or at all.",
           "Whether more actions are better."
         ],
-        "readingTitle": "How to read the three views together",
-        "readingLead": "Climate Plan Clarity, Largest-source focus, and Climate Plan Actions answer different questions. Prefer a municipality with fewer, well-specified actions that address the biggest source over one with many underspecified lines that miss it.",
+        "readingTitle": "How to read these figures together",
+        "readingLead": "Targets say where the municipality wants to get to; the other figures describe the actions meant to get it there. Prefer fewer, well-specified actions aimed at the biggest source over many vague lines that miss it.",
         "readingPoints": [
           {
-            "label": "Climate Plan Clarity",
-            "body": "How fully the plan’s actions are written up (who / what / when / how). Higher means more complete wording on average — not more climate impact."
+            "label": "Targets",
+            "body": "Net zero: the year the plan says the municipality reaches net-zero or climate-neutral emissions. 2030: the plan’s % reduction for all emissions by 2030 and its base year. Sector-only targets are not shown. When a plan has several, we prefer targets for the whole geographic area over ones for the municipality’s own operations. Direct targets lead each card. If the plan also has an enabling target (the municipality promises to create the conditions, e.g. for residents’ consumption, rather than reach the result itself), it is shown under the direct one, or tagged “Enabling target” when it is the only one."
           },
           {
             "label": "Largest-source focus",
-            "body": "Whether we found actions for the sector that dominates local emissions, and whether that sector also has a large share of the plan’s mapped actions."
+            "body": "Whether the plan’s actions go to the sector that causes most local emissions."
+          },
+          {
+            "label": "Climate Plan Clarity",
+            "body": "How specifically each activity shift is described, scored on the most specific action per shift. Not a measure of climate impact."
           },
           {
             "label": "Climate Plan Actions",
-            "body": "Count of unique climate-related actions after similar ones are merged. Volume only."
+            "body": "Unique climate actions after near-duplicates are merged. Volume only."
           }
         ],
-        "biggestSourceMethod": "Using territorial emissions grouped into six mapped sectors, we identify the largest sector. No actions mapped there → Not really. Some actions, but that sector is not among the top action counts or under 25% of the plan’s actions → Partly. Among the top count(s) and ≥25% of actions → Yes.",
-        "stepsTitle": "How plan action detail is calculated",
+        "biggestSourceMethod": "Largest-source focus: territorial emissions are grouped into six sectors and the largest is identified. Yes: that sector has the most actions (ties allowed) and at least 25% of the plan’s actions. Partly: some actions, but fewer than another sector or under 25%. Not really: no actions found for it.",
+        "stepsTitle": "How Climate Plan Clarity is calculated",
         "steps": [
           {
-            "title": "1. Start from unique actions",
-            "body": "We use climate-related actions already extracted from the municipal plan. Similar commitments are collapsed upstream."
+            "title": "1. Group actions by activity shift",
+            "body": "Each action is linked to the shifts it aims for, written as from → to (e.g. car → cycling, car → walking, oil → district heating). Every distinct from → to pair is its own group; an action can belong to several. Actions that do not name both a from and a to are left out."
           },
           {
-            "title": "2. Mark who / what / when / how",
-            "body": "Each field is binary: filled if non-empty and not the placeholder “none”."
+            "title": "2. Check who / what / when / how",
+            "body": "For every action we check whether the plan says who is targeted or responsible, what will be done, when it applies and how it works. Each part counts as present or missing."
           },
           {
-            "title": "3. Require an identifiable what",
-            "body": "If what is empty, the action scores 0 even when other slots are filled."
+            "title": "3. Score each action",
+            "body": "Per action: 100 × (0.35·what + 0.25·how + 0.20·who + 0.20·when). If what is missing, the action scores 0."
           },
           {
-            "title": "4. Build the primary score",
-            "body": "Per action: 100 × (0.35·what + 0.25·how + 0.20·who + 0.20·when). The municipal figure is the unweighted mean across unique actions."
+            "title": "4. Keep the most specific action per shift",
+            "body": "Within each group, the highest-scoring action represents that shift. The municipal score is the average across shifts, so a plan is not rewarded or penalised for repeating the same idea. On a tie, the action that comes first in the plan is kept. The who / what / when / how bars show the average over these best actions."
+          }
+        ],
+        "shiftCategoriesTitle": "Activity shift categories",
+        "shiftCategoriesLead": "Each shift is sorted into one of six categories from the Transition Element Framework. The plan details show these categories for each action; the clarity score still groups actions by their exact from → to shift.",
+        "shiftCategories": [
+          {
+            "name": "Type Shift",
+            "definition": "The activity or technology itself is replaced by a lower-carbon one.",
+            "examples": "Examples: petrol car → electric car; gas boiler → heat pump."
+          },
+          {
+            "name": "Resource Shift",
+            "definition": "The activity stays the same but runs on a lower-carbon fuel or input.",
+            "examples": "Examples: diesel → biogas in city buses; oil → wood chips in a heating plant."
+          },
+          {
+            "name": "Utilisation Shift",
+            "definition": "Less of the activity is needed, or it is shared, so it happens less often.",
+            "examples": "Examples: everyone driving alone → car-sharing; buying new → repair and reuse."
+          },
+          {
+            "name": "Work Efficiency Shift",
+            "definition": "Less work is needed to get the same result.",
+            "examples": "Examples: heating a poorly insulated building → a retrofitted building; scattered deliveries → coordinated freight routes."
+          },
+          {
+            "name": "Resource Efficiency Shift",
+            "definition": "Less of a resource is used for each unit of output.",
+            "examples": "Examples: older heat pump → more efficient heat pump; old street lights → LED street lighting."
+          },
+          {
+            "name": "Carbon Shift",
+            "definition": "Carbon is captured, stored or kept in place instead of released.",
+            "examples": "Examples: waste incineration → incineration with carbon capture (CCS); draining wetlands → restoring them."
           }
         ],
         "caveatsTitle": "Caveats",
         "caveats": [
-          "Extraction quality can make specific actions look vague.",
-          "Who/what/when/how are model paraphrases, not verbatim quotes.",
+          "Extraction quality can make specific actions look vague, or miss targets that are in the plan.",
+          "Who / what / when / how are model summaries, not verbatim quotes.",
           "Clear wording ≠ effective action; vague wording ≠ unambitious plan.",
+          "Actions that do not name a from → to shift are not part of the clarity score.",
+          "Shift names come from the extraction, so near-synonyms (e.g. car and private car) can count as two shifts.",
           "Action count is volume, not quality.",
-          "Coverage is far below all 290 municipalities while extracts are reviewed."
+          "Not all 290 municipalities have an analysed plan yet."
         ]
       }
     }
@@ -1280,34 +1321,25 @@
     "bicycleMetrePerCapita": "Bicycle path metres per capita",
     "climatePlanWebsiteKpis": {
       "title": "What the climate plan says",
-      "lead": "Three independent reads of the plan extract: how specified the actions are, whether they engage the biggest local emission source, and how many unique actions we found. None alone means the plan is good or effective.",
-      "methodLink": "Read the method notes",
-      "earlyEstimate": "Early estimate — theme labelling is incomplete",
-      "strengthEyebrow": "Strength snapshot",
-      "strengthTitle": "Three views of the same plan — not one quality score",
-      "strengthLead": "Each spoke is an independent signal. A large triangle does not mean the plan is effective; a small one does not mean it fails.",
-      "triangleAria": "Three-axis diagram for action detail, biggest-source fit, and actions found",
+      "lead": "What the municipality’s climate plan commits to, and how its actions line up with local emissions. These figures describe the plan text — not whether it will be delivered or how much it will cut.",
+      "methodLink": "How we read the plans",
+      "earlyEstimate": "Early estimate — not all actions are linked to climate themes yet",
       "guideEyebrow": "Reading guide",
-      "guideTitle": "How to read these three views together",
-      "guideLead": "Climate Plan Clarity, Largest-source focus, and Climate Plan Actions answer different questions. A few concrete actions aimed at the largest emission source can be more useful than many vague actions that miss it.",
+      "guideTitle": "How to read these figures together",
+      "guideLead": "Targets say where the municipality wants to get to. Largest-source focus and Climate Plan Clarity show how the plan’s actions support that. A few specific actions aimed at the largest emission source can matter more than a long list of vague ones.",
       "guide": {
         "actionDetail": {
           "label": "Climate Plan Clarity",
-          "body": "How fully the plan’s actions are written up (who / what / when / how). Higher means more complete wording on average — not more climate impact."
+          "body": "How specifically the plan describes each activity shift it aims for (who / what / when / how), scored on the best action per shift. Not a measure of climate impact."
         },
         "biggestSource": {
           "label": "Largest-source focus",
-          "body": "Whether we found actions for the sector that dominates local emissions, and whether that sector also has a large share of the plan’s mapped actions."
+          "body": "Whether the plan’s actions go to the sector that causes most local emissions."
         },
         "actionsFound": {
           "label": "Climate Plan Actions",
-          "body": "Count of unique climate-related actions after similar ones are merged. Volume only — more is not automatically better."
+          "body": "Unique climate actions in the plan after near-duplicates are merged. Volume only — more is not automatically better."
         }
-      },
-      "axes": {
-        "actionDetail": "Climate Plan Clarity",
-        "biggestSource": "Largest-source focus",
-        "actionsFound": "Climate Plan Actions"
       },
       "focus": {
         "match": "Yes",
@@ -1322,19 +1354,18 @@
         "how": "How"
       },
       "actionDetailTitle": "Climate Plan Clarity",
-      "actionDetailQuestion": "How fully are the plan’s actions written up?",
-      "actionDetailCaveat": "A plan with a few precise actions can score higher than one with many broad ones. This score does not measure ambition or expected emissions cuts.",
+      "actionDetailQuestion": "How specifically does the plan describe its activity shifts?",
+      "actionDetailCaveat": "For each shift the plan aims for — like car → cycling — we score its most specific action on who / what / when / how. This measures wording, not ambition or expected emissions cuts.",
       "actionDetailLearnMore": "How Climate Plan Clarity is scored",
-      "actionDetailLearnMoreBody1": "Each unique action is checked for who / what / when / how. The bars show the average contribution of each slot to the municipal score.",
-      "actionDetailLearnMoreBody2": "If what is missing, that action scores 0 even when other slots are filled — so actor-and-year targets without a clear action do not inflate the score.",
-      "actionDetailLearnMoreBody3": "Higher means more complete wording on average — not more climate impact, and not that the plan will be delivered.",
+      "actionDetailLearnMoreBody1": "We group the plan’s actions by activity shift (from → to, e.g. car → cycling or oil → district heating) and keep the most specific action in each group. The score is the average of those best actions, so repeating vague actions neither raises nor lowers it.",
+      "actionDetailLearnMoreBody2": "Each action is checked for who is targeted or responsible, what will be done, when and how. What weighs most; if what is missing, the action scores 0. The bars show how much each part adds to the score, averaged over the best action per shift.",
+      "actionDetailLearnMoreBody3": "Actions that do not name a shift (from → to) are listed in the plan details but not scored here.",
       "biggestSourceTitle": "Largest-source focus",
-      "biggestSourceQuestion": "Does the plan engage the biggest local emission source?",
-      "biggestSourceLearnMore": "How this yes / partly / not really is decided",
-      "biggestSourceLearnMoreBody1": "Using territorial emissions grouped into six mapped sectors, we identify the largest sector. No actions mapped there → Not really. Some actions, but that sector is not among the top action counts or under 25% of the plan’s actions → Partly. Among the top count(s) and ≥25% of actions → Yes (ties allowed).",
-      "biggestSourceLearnMoreBody2": "This counts actions found, not how much each would cut. Whether those actions are well specified is the separate Climate Plan Clarity score.",
+      "biggestSourceQuestion": "Do the plan’s actions go where the emissions are?",
+      "biggestSourceLearnMore": "How Yes / Partly / Not really is decided",
+      "biggestSourceLearnMoreBody1": "We group territorial emissions into six sectors and find the largest. Yes: that sector has the most actions (ties allowed) and at least 25% of the plan’s actions. Partly: it has some actions, but fewer than another sector or under 25%. Not really: no actions found for it.",
+      "biggestSourceLearnMoreBody2": "This counts actions, not how much each would cut. How specific those actions are is shown by Climate Plan Clarity.",
       "actionsFoundTitle": "Climate Plan Actions",
-      "actionsFoundCaveat": "This is volume after similar actions are merged — not effectiveness. A few specific actions aimed at the biggest emission source can matter more than a long list of vague ones.",
       "sectors": {
         "transport": "Transport",
         "industry": "Industry",
@@ -1346,11 +1377,17 @@
       },
       "actionsCount_one": "{{count}} action",
       "actionsCount_other": "{{count}} actions",
-      "actionsFoundInSector_one": "Actions found ({{count}})",
-      "actionsFoundInSector_other": "Actions found ({{count}})",
       "noneFound": "None found",
       "slotMissing": "Missing",
-      "activityShiftLabel": "Activity shift",
+      "activityShiftLabel": "Activity shift category",
+      "shiftCategoryNames": {
+        "TypeShift": "Type Shift",
+        "ResourceShift": "Resource Shift",
+        "UtilisationShift": "Utilisation Shift",
+        "WorkEfficiencyShift": "Work Efficiency Shift",
+        "ResourceEfficiencyShift": "Resource Efficiency Shift",
+        "CarbonShift": "Carbon Shift"
+      },
       "catalogueEyebrow": "Details",
       "catalogueTitle": "See what's in the plan",
       "catalogueSummary": "{{actions}} actions in the plan · {{themes}} clearly named themes we could match",
@@ -1358,9 +1395,41 @@
       "catalogueHide": "Hide details",
       "catalogueBySector": "Actions found by sector",
       "catalogueEmpty": "No actions found in this plan extract yet.",
-      "volumeCaption": "· volume",
-      "actionsFoundLead_one": "Unique climate-related actions in the extract. {{count}} clearly named climate theme matched.",
-      "actionsFoundLead_other": "Unique climate-related actions in the extract. {{count}} clearly named climate themes matched."
+      "actionsFoundLead": "Unique climate actions in the plan, after near-duplicates are merged.",
+      "targetsTitle": "Targets in the plan",
+      "targetNotAssessed": "Not checked yet",
+      "netZeroLabel": "Net-zero target",
+      "netZeroBy": "Net zero by {{year}}",
+      "climateNeutralBy": "Climate neutral by {{year}}",
+      "netZeroNone": "None found",
+      "by2030Label": "2030 target",
+      "by2030Value": "−{{percent}}% by 2030",
+      "by2030Base": "Compared with {{year}}",
+      "by2030BaseUnknown": "Base year not stated",
+      "by2030None": "None found",
+      "enablingTag": "Enabling target",
+      "enablingHint": "The municipality commits to creating the conditions for this, not to reaching it directly.",
+      "alsoEnabling": "Also aims to enable:",
+      "scopeOrganisation": "Covers the municipality’s own operations only",
+      "scopeConsumption": "Consumption-based emissions",
+      "chartEmissionsSide": "Share of emissions",
+      "chartActionsSide": "Share of plan actions",
+      "largestSourceBadge": "Largest source",
+      "chartTakeaway": "{{sector}} causes {{emissionShare}}% of local emissions in these sectors and gets {{actionShare}}% of the plan’s sector-linked actions.",
+      "chartTakeawayNoActions": "None of the plan’s actions could be linked to an emission sector yet.",
+      "chartFootnote": "Emissions share = share of local emissions that map to these sectors. Action share = actions linked to a sector ÷ all sector links. An action linked to two sectors counts in both.",
+      "chartAria": "Diverging bar chart: each sector’s share of local emissions in these sectors on the left and share of the plan’s sector-linked actions on the right",
+      "chartNoData": "No sector emissions data for this municipality.",
+      "transitionsSummary_one": "Based on {{count}} activity shift",
+      "transitionsSummary_other": "Based on {{count}} activity shifts",
+      "transitionsTitle": "Most specific action per shift",
+      "transitionsEmpty": "No activity shifts (like car → cycling) found in this plan yet.",
+      "transitionGroupSize_one": "best of {{count}} action",
+      "transitionGroupSize_other": "best of {{count}} actions",
+      "transitionsShowAll": "Show all {{count}} shifts",
+      "transitionsShowFewer": "Show fewer",
+      "transitionsShow": "Show",
+      "transitionsHide": "Hide"
     }
   },
   "sector": {
@@ -2064,22 +2133,22 @@
         },
         "planActionDetail": {
           "label": "Climate Plan Clarity",
-          "description": "How completely plan actions are specified",
-          "detailedDescription": "Average who / what / when / how completeness across unique climate-plan actions (0–100). Measures wording detail, not ambition or impact. Stage prototype — limited municipality coverage.",
+          "description": "How specifically the plans describe their activity shifts",
+          "detailedDescription": "Average Climate Plan Clarity of the region’s municipalities with an analysed plan. Each municipality’s score averages the most specific action per activity shift (0–100). Measures wording, not ambition or impact.",
           "source": "Klimatkollen climate-plan extracts (Validate)",
           "nullValues": "No extract yet"
         },
         "biggestSourceFit": {
           "label": "Largest-source focus",
           "description": "Does the plan engage the largest emission sector?",
-          "detailedDescription": "Whether extracted actions cover the municipality’s largest mapped emission sector. Map scale: Yes = 1, Partly = 0.5, Not really = 0. Counts actions found, not how much each would cut. Stage prototype.",
+          "detailedDescription": "Average of municipalities’ largest-source focus (Yes = 1, Partly = 0.5, Not really = 0) — whether plan actions go to each municipality’s largest emission sector. Counts actions, not how much each would cut.",
           "source": "Klimatkollen climate-plan extracts (Validate)",
           "nullValues": "No extract yet"
         },
         "actionsFound": {
           "label": "Climate Plan Actions",
           "description": "Unique climate-related actions in the plan extract",
-          "detailedDescription": "Count of unique climate-related actions after similar ones are merged. Volume only — more is not automatically better. Stage prototype with limited coverage.",
+          "detailedDescription": "Total unique climate actions across the region’s analysed plans, after near-duplicates are merged. Volume only — more is not automatically better.",
           "source": "Klimatkollen climate-plan extracts (Validate)",
           "nullValues": "No extract yet"
         }
@@ -2198,22 +2267,22 @@
         },
         "planActionDetail": {
           "label": "Climate Plan Clarity",
-          "description": "How completely plan actions are specified",
-          "detailedDescription": "Average who / what / when / how completeness across unique climate-plan actions (0–100). Measures wording detail, not ambition or impact. Stage prototype — limited municipality coverage.",
+          "description": "How specifically the plan describes its activity shifts",
+          "detailedDescription": "For each activity shift in the plan (e.g. car → cycling), the most specific action is scored on who / what / when / how; the figure is the average across shifts (0–100). Measures wording, not ambition or impact.",
           "source": "Klimatkollen climate-plan extracts (Validate)",
           "nullValues": "No extract yet"
         },
         "biggestSourceFit": {
           "label": "Largest-source focus",
           "description": "Does the plan engage the largest emission sector?",
-          "detailedDescription": "Whether extracted actions cover the municipality’s largest mapped emission sector. Map scale: Yes = 1, Partly = 0.5, Not really = 0. Counts actions found, not how much each would cut. Stage prototype.",
+          "detailedDescription": "Whether the plan’s actions go to the municipality’s largest emission sector. Map scale: Yes = 1, Partly = 0.5, Not really = 0. Counts actions, not how much each would cut.",
           "source": "Klimatkollen climate-plan extracts (Validate)",
           "nullValues": "No extract yet"
         },
         "actionsFound": {
           "label": "Climate Plan Actions",
           "description": "Unique climate-related actions in the plan extract",
-          "detailedDescription": "Count of unique climate-related actions after similar ones are merged. Volume only — more is not automatically better. Stage prototype with limited coverage.",
+          "detailedDescription": "Unique climate actions in the plan after near-duplicates are merged. Volume only — more is not automatically better.",
           "source": "Klimatkollen climate-plan extracts (Validate)",
           "nullValues": "No extract yet"
         }

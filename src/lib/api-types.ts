@@ -2023,7 +2023,59 @@ export interface paths {
                                     /** @enum {string} */
                                     sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
                                     activityShifts: string[];
+                                    /** @enum {string} */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
                                 }[];
+                                /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
+                                clarityTransitions: {
+                                    transition: string;
+                                    measureCount: number;
+                                    score: number;
+                                    measureText: string;
+                                    slots: {
+                                        who: boolean;
+                                        what: boolean;
+                                        when: boolean;
+                                        how: boolean;
+                                    };
+                                }[];
+                                /** @description Headline targets read from the plan: net-zero / climate-neutral year and a whole-area 2030 % reduction. null when the plan's commitments have not been target-classified yet; a null member means no such target was found. */
+                                climateTargets: {
+                                    netZero: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030Enabling: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                } | null;
                                 methodVersion: string;
                             } | null;
                         }[];
@@ -2129,7 +2181,59 @@ export interface paths {
                                     /** @enum {string} */
                                     sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
                                     activityShifts: string[];
+                                    /** @enum {string} */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
                                 }[];
+                                /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
+                                clarityTransitions: {
+                                    transition: string;
+                                    measureCount: number;
+                                    score: number;
+                                    measureText: string;
+                                    slots: {
+                                        who: boolean;
+                                        what: boolean;
+                                        when: boolean;
+                                        how: boolean;
+                                    };
+                                }[];
+                                /** @description Headline targets read from the plan: net-zero / climate-neutral year and a whole-area 2030 % reduction. null when the plan's commitments have not been target-classified yet; a null member means no such target was found. */
+                                climateTargets: {
+                                    netZero: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030Enabling: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                } | null;
                                 methodVersion: string;
                             } | null;
                         };
@@ -2332,7 +2436,59 @@ export interface paths {
                                     /** @enum {string} */
                                     sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
                                     activityShifts: string[];
+                                    /** @enum {string} */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
                                 }[];
+                                /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
+                                clarityTransitions: {
+                                    transition: string;
+                                    measureCount: number;
+                                    score: number;
+                                    measureText: string;
+                                    slots: {
+                                        who: boolean;
+                                        what: boolean;
+                                        when: boolean;
+                                        how: boolean;
+                                    };
+                                }[];
+                                /** @description Headline targets read from the plan: net-zero / climate-neutral year and a whole-area 2030 % reduction. null when the plan's commitments have not been target-classified yet; a null member means no such target was found. */
+                                climateTargets: {
+                                    netZero: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030Enabling: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                } | null;
                                 methodVersion: string;
                             } | null;
                         }[];
@@ -2489,7 +2645,59 @@ export interface paths {
                                     /** @enum {string} */
                                     sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
                                     activityShifts: string[];
+                                    /** @enum {string} */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
                                 }[];
+                                /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
+                                clarityTransitions: {
+                                    transition: string;
+                                    measureCount: number;
+                                    score: number;
+                                    measureText: string;
+                                    slots: {
+                                        who: boolean;
+                                        what: boolean;
+                                        when: boolean;
+                                        how: boolean;
+                                    };
+                                }[];
+                                /** @description Headline targets read from the plan: net-zero / climate-neutral year and a whole-area 2030 % reduction. null when the plan's commitments have not been target-classified yet; a null member means no such target was found. */
+                                climateTargets: {
+                                    netZero: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030Enabling: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                } | null;
                                 methodVersion: string;
                             } | null;
                         };
