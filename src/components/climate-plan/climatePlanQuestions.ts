@@ -8,7 +8,7 @@ export type ClimatePlanField = {
   label: string;
   hint?: string;
   tip?: string;
-  kind: "input" | "textarea" | "checkbox";
+  kind: "input" | "textarea";
   unit?: string;
   placeholder?: string;
   /** Only shown, and exported, when the user picks it as a tillval. */
@@ -30,7 +30,7 @@ type ClimatePlanSection = {
   tip?: string;
   /** All fields share one step instead of one step per text area. */
   singleStep?: boolean;
-  /** Shown on the section's shared steps: single-step sections, inputs and checkboxes. */
+  /** Shown on the section's shared steps: single-step sections and inputs. */
   example?: ClimatePlanExample;
   fields?: ClimatePlanField[];
   groups?: FieldGroup[];
@@ -85,13 +85,6 @@ const textArea = (
   hint,
   example,
   placeholder: "Fylls i av kommunen",
-});
-
-const check = (id: string, label: string, hint: string): ClimatePlanField => ({
-  id,
-  label,
-  kind: "checkbox",
-  hint,
 });
 
 export const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
@@ -150,7 +143,7 @@ export const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
               textArea(
                 "food-actions",
                 "Mat och konsumtion",
-                "Matsvinn, klimatsmart mat i skola och omsorg, återbruk och delning.",
+                "Matsvinn, klimatsmart mat i offentliga kök, återbruk och delning.",
                 PLACEHOLDER_EXAMPLE,
               ),
             ),
@@ -215,10 +208,10 @@ export const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
       },
       {
         title: "Egna nyckeltal",
-        intro: "Klimatkollens siffror finns redan med under Nuläge.",
+        intro: "Här kompletteras nulägesbilden med fler nyckeltal",
         groups: [
           {
-            title: "Energi och uppvärmning",
+            title: "Nyckeltal Energi",
             example: PLACEHOLDER_EXAMPLE,
             fields: [
               emptyInput(
@@ -244,62 +237,11 @@ export const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
                   "municipal-fleet",
                   "Kommunorganisationens egna fordon",
                   undefined,
-                  "Andel miljöbilar och tjänsteresor.",
+                  "Andel miljöbilar, fossilfria tjänsteresor med mera",
                 ),
               ),
             ],
           },
-          {
-            title: "Mat och avfall",
-            example: PLACEHOLDER_EXAMPLE,
-            fields: [
-              emptyInput(
-                "food-emissions",
-                "Matens klimatpåverkan",
-                undefined,
-                "Per serverad portion eller kg inköpt livsmedel.",
-              ),
-              emptyInput(
-                "food-waste",
-                "Matsvinn",
-                undefined,
-                "Uppmätt svinn i skolor och äldreomsorg.",
-              ),
-              emptyInput(
-                "recycling",
-                "Materialåtervinning",
-                "%",
-                "Andel hushållsavfall som samlas in för återvinning.",
-              ),
-            ].map(optional),
-          },
-        ],
-      },
-      {
-        title: "Kvalitativa åtgärdsnyckeltal",
-        example: PLACEHOLDER_EXAMPLE,
-        intro: "Finns processerna på plats för att driva omställningen?",
-        fields: [
-          check(
-            "check-companies",
-            "Bolagsstyrning",
-            "Krav på klimatneutralitet i ägardirektiven till kommunala bolag?",
-          ),
-          check(
-            "check-construction",
-            "Byggande",
-            "Krav på livscykelanalys och energieffektivisering vid nybyggnation?",
-          ),
-          check(
-            "check-finance",
-            "Finans",
-            "Är pensionskapital och aktier fossilfria?",
-          ),
-          check(
-            "check-procurement",
-            "Upphandling",
-            "Klimatkrav vid inköp av IT, möbler, entreprenader och transporter?",
-          ),
         ],
       },
     ],

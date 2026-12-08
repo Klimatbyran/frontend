@@ -21,7 +21,6 @@ export function useClimatePlanWizard() {
   const [listOpen, setListOpen] = useState(false);
   const [selectedName, setSelectedName] = useState<string | null>(null);
   const [answers, setAnswers] = useState(initialAnswers);
-  const [checks, setChecks] = useState<Record<string, boolean>>({});
   const [included, setIncluded] = useState<Record<string, boolean>>({});
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
@@ -88,7 +87,6 @@ export function useClimatePlanWizard() {
         municipalityName: selectedName,
         figures,
         answers,
-        checks,
         included,
       });
     } catch {
@@ -120,9 +118,6 @@ export function useClimatePlanWizard() {
         !sectorsLoading &&
         sectorEmissions != null &&
         sectorData == null),
-    checks,
-    setCheck: (id: string, checked: boolean) =>
-      setChecks((current) => ({ ...current, [id]: checked })),
     included,
     setIncluded: (stepId: string, include: boolean) =>
       setIncluded((current) => ({ ...current, [stepId]: include })),

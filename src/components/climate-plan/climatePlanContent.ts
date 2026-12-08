@@ -59,7 +59,6 @@ function pushFieldSteps(
 ) {
   const textAreas = fields.filter((field) => field.kind === "textarea");
   const inputs = fields.filter((field) => field.kind === "input");
-  const checks = fields.filter((field) => field.kind === "checkbox");
 
   if (inputs.length > 0) {
     const single = inputs.length === 1;
@@ -85,12 +84,6 @@ function pushFieldSteps(
         [field],
         { grow: true, example: field.example },
       ),
-    );
-  }
-
-  if (checks.length > 0) {
-    steps.push(
-      fieldStep(kicker, title, intro, sectionTip, checks, { example }),
     );
   }
 }
@@ -168,9 +161,9 @@ const EMISSIONS_STEP: WizardStep = {
 export const PICKER_STEP: WizardStep = {
   id: "sections",
   kicker: "Tillval",
-  title: "Välj tillval",
+  title: "Lägg till fler åtgärder",
   intro:
-    "Kärnan i planen är klar. Välj tillval att lägga till. De fylls i härnäst och hamnar under sin del i Word-filen.",
+    "Kärnan i planen är nu klar. Välj gärna fler åtgärder nedan. Markerade områden fylls i vid nästa steg",
   kind: "sections",
   fields: [],
 };
@@ -179,7 +172,8 @@ const DOWNLOAD_STEP: WizardStep = {
   id: "download",
   kicker: "Klar",
   title: "Ladda ner klimatplanen",
-  intro: "Word-filen fylls med kommunens siffror och dina svar.",
+  intro:
+    "Första utkast på klimatplan i Word med kommunens siffror och dina svar",
   kind: "download",
   fields: [],
 };
@@ -236,9 +230,7 @@ export function stepSectionName(step: WizardStep): string {
 export function initialAnswers(): Record<string, string> {
   const answers: Record<string, string> = {};
   for (const step of CLIMATE_PLAN_STEPS) {
-    for (const field of step.fields) {
-      if (field.kind !== "checkbox") answers[field.id] = "";
-    }
+    for (const field of step.fields) answers[field.id] = "";
   }
   return answers;
 }

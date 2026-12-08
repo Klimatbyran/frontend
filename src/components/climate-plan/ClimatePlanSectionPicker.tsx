@@ -9,7 +9,13 @@ import {
 
 function stepSummary(step: WizardStep): string | undefined {
   if (step.fields.length === 1) return step.fields[0].hint ?? step.intro;
-  return step.fields.map((field) => field.label).join(", ");
+  return step.fields
+    .map((field, index) =>
+      index === 0
+        ? field.label
+        : field.label.charAt(0).toLocaleLowerCase("sv") + field.label.slice(1),
+    )
+    .join(", ");
 }
 
 export function SectionPicker({

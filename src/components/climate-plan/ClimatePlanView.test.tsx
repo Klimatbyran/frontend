@@ -97,10 +97,8 @@ describe("ClimatePlanView", () => {
       fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     }
 
-    expect(
-      screen.getByRole("button", { name: "Ladda ner Word" }),
-    ).toBeEnabled();
-    fireEvent.click(screen.getByRole("button", { name: "Ladda ner Word" }));
+    expect(screen.getByRole("button", { name: "Ladda ner" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Ladda ner" }));
 
     expect(downloadClimatePlanDocx).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -136,12 +134,22 @@ describe("ClimatePlanView", () => {
       fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     }
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "Välj tillval",
+      "Lägg till fler åtgärder",
     );
 
     const bar = () => screen.getByRole("progressbar").firstElementChild;
     const pickerScale = `scaleX(${(pickerStep + 1) / CORE_STEPS.length})`;
     expect(bar()).toHaveStyle({ transform: pickerScale });
+
+    expect(
+      screen.getByText(
+        "Självförsörjningsgrad av lokal förnybar el, klimatpåverkan från fjärrvärmen, elproduktion från solceller, elproduktion från vindkraft",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Andel miljöbilar, fossilfria tjänsteresor med mera"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Mat och avfall/)).toBeNull();
 
     const food = screen.getByRole("button", { name: /Mat och konsumtion/ });
     expect(food).toHaveAttribute("aria-pressed", "false");
@@ -176,12 +184,15 @@ describe("ClimatePlanView", () => {
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
       "Ladda ner klimatplanen",
     );
+    expect(screen.getByText("Klar")).toHaveClass("text-4xl");
     expect(bar()).toHaveStyle({ transform: "scaleX(1)" });
     expect(screen.queryByRole("button", { name: "Hållbara inköp" })).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: "Ändra tillval" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Lägg till eller ta bort åtgärder" }),
+    );
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "Välj tillval",
+      "Lägg till fler åtgärder",
     );
     expect(
       screen.getByRole("button", { name: /Mat och konsumtion/ }),
