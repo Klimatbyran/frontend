@@ -1073,7 +1073,7 @@
           },
           {
             "title": "2. Hitta precisa förskjutningar i varje sektor",
-            "body": "Vi använder samma från → till-förskjutningar som i klimatplantydlighet. En förskjutning räknas som precis när dess mest precisa åtgärd får minst 50/100. En förskjutning kopplad till två sektorer räknas i båda."
+            "body": "Vi använder samma från → till-förskjutningar som i klimatplantydlighet. En förskjutning räknas som precis när minst en av dess åtgärder säger vad som faktiskt ska göras (ett konkret vad), inte bara en avsikt. Ribban är medvetet lägre än i klimatplantydlighet, så att täckningen visar var planen agerar snarare än hur väl den är formulerad. En förskjutning kopplad till två sektorer räknas i båda."
           },
           {
             "title": "3. Markera täckta sektorer",
@@ -1146,7 +1146,7 @@
           "Förskjutningarnas namn kommer från extraktionen, så nära synonymer (t.ex. bil och privatbil) kan räknas som två förskjutningar.",
           "Utsläppstäckningen visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen eller om de räcker för sektorn.",
           "Industrin räknas med i utsläppstäckningen, men stora anläggningar styrs ofta mer av EU:s utsläppshandel än av kommunen.",
-          "Gränserna för utsläppstäckning (2 förskjutningar, 50/100) är en bedömning och kan justeras.",
+          "Reglerna för utsläppstäckning (2 förskjutningar per sektor, ett konkret vad per förskjutning) är en bedömning och kan justeras.",
           "Antal åtgärder är volym, inte kvalitet.",
           "Alla 290 kommuner har inte en analyserad plan än."
         ]
@@ -1428,7 +1428,7 @@
       "coverageValueLabel": "av de lokala utsläppen finns i sektorer där planen har precisa åtgärder",
       "coverageNotAssessable": "Otillräcklig data",
       "coverageLearnMore": "Så beräknas utsläppstäckningen",
-      "coverageLearnMoreBody1": "En sektor räknas som täckt när planen har minst 2 olika aktivitetsförskjutningar i den (från → till, t.ex. bil → cykel) vars mest precisa åtgärd får minst 50/100 i klimatplantydlighet. Siffran är andelen av de lokala utsläppen som finns i täckta sektorer.",
+      "coverageLearnMoreBody1": "En sektor räknas som täckt när planen har minst 2 olika aktivitetsförskjutningar i den (från → till, t.ex. bil → cykel) där minst en åtgärd säger vad som faktiskt ska göras. Siffran är andelen av de lokala utsläppen som finns i täckta sektorer.",
       "coverageLearnMoreBody2": "Utsläppen är SMHI:s territoriella utsläpp för senaste året, grupperade i sex sektorer. Utrikes flyg och sjöfart, arbetsmaskiner och produktanvändning räknas inte, eftersom de inte kan styras lokalt eller säkert kopplas till en sektor.",
       "coverageLearnMoreBody3": "Täckningen visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen. Industrin ingår, trots att stora anläggningar ofta styrs mer av EU:s utsläppshandel än av kommunen.",
       "actionsFoundTitle": "Klimatplansåtgärder",
@@ -2343,7 +2343,7 @@
         "emissionsCoverage": {
           "label": "Utsläppstäckning",
           "description": "Andel av de lokala utsläppen i sektorer med precisa åtgärder i planen",
-          "detailedDescription": "Andelen av kommunens territoriella utsläpp (senaste året, sex sektorer) i sektorer där planen har minst 2 precisa aktivitetsförskjutningar: förskjutningar vars mest precisa åtgärd får minst 50/100 i klimatplantydlighet. Utrikes transporter, arbetsmaskiner och produktanvändning räknas inte. Visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen.",
+          "detailedDescription": "Andelen av kommunens territoriella utsläpp (senaste året, sex sektorer) i sektorer där planen har minst 2 precisa aktivitetsförskjutningar: förskjutningar där minst en åtgärd säger vad som faktiskt ska göras. Utrikes transporter, arbetsmaskiner och produktanvändning räknas inte. Visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen.",
           "source": "Klimatkollens klimatplansutdrag (Validate)",
           "nullValues": "Inget utdrag eller utsläppsdata ännu"
         },

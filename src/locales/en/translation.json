@@ -1026,7 +1026,7 @@
           },
           {
             "title": "2. Find specific shifts in each sector",
-            "body": "We use the same from → to shifts as Climate Plan Clarity. A shift counts as specific when its most specific action scores at least 50/100. A shift linked to two sectors counts in both."
+            "body": "We use the same from → to shifts as Climate Plan Clarity. A shift counts as specific when at least one of its actions says what will actually be done (a concrete what), not only an intention. This is a lighter bar than Climate Plan Clarity on purpose, so coverage shows where the plan acts rather than how well it is worded. A shift linked to two sectors counts in both."
           },
           {
             "title": "3. Mark covered sectors",
@@ -1099,7 +1099,7 @@
           "Shift names come from the extraction, so near-synonyms (e.g. car and private car) can count as two shifts.",
           "Emissions coverage shows where specific actions exist, not how much they will cut or whether they are enough for the sector.",
           "Industry counts toward emissions coverage, but large plants are often governed more by EU emissions trading than by the municipality.",
-          "The emissions coverage thresholds (2 shifts, 50/100) are a judgement call and may be adjusted.",
+          "The emissions coverage rules (2 shifts per sector, a concrete what per shift) are a judgement call and may be adjusted.",
           "Action count is volume, not quality.",
           "Not all 290 municipalities have an analysed plan yet."
         ]
@@ -1381,7 +1381,7 @@
       "coverageValueLabel": "of local emissions are in sectors the plan addresses with specific actions",
       "coverageNotAssessable": "Not enough data",
       "coverageLearnMore": "How emissions coverage is calculated",
-      "coverageLearnMoreBody1": "A sector counts as covered when the plan has at least 2 different activity shifts in it (from → to, like car → cycling) whose most specific action scores at least 50/100 on Climate Plan Clarity. The figure is the share of local emissions in covered sectors.",
+      "coverageLearnMoreBody1": "A sector counts as covered when the plan has at least 2 different activity shifts in it (from → to, like car → cycling) where at least one action says what will actually be done. The figure is the share of local emissions in covered sectors.",
       "coverageLearnMoreBody2": "Emissions are SMHI territorial emissions for the latest year, grouped into six sectors. International aviation and shipping, work machinery and product use are left out because they cannot be steered locally or reliably linked to a sector.",
       "coverageLearnMoreBody3": "Coverage shows where specific actions exist, not how much they will cut. Industry is included, even though large plants are often governed more by EU emissions trading than by the municipality.",
       "actionsFoundTitle": "Climate Plan Actions",
@@ -2297,7 +2297,7 @@
         "emissionsCoverage": {
           "label": "Emissions coverage",
           "description": "Share of local emissions in sectors with specific plan actions",
-          "detailedDescription": "Share of the municipality’s territorial emissions (latest year, six sectors) in sectors where the plan has at least 2 specific activity shifts: shifts whose most specific action scores at least 50/100 on Climate Plan Clarity. International transport, work machinery and product use are left out. Shows where specific actions exist, not how much they will cut.",
+          "detailedDescription": "Share of the municipality’s territorial emissions (latest year, six sectors) in sectors where the plan has at least 2 specific activity shifts: shifts where at least one action says what will actually be done. International transport, work machinery and product use are left out. Shows where specific actions exist, not how much they will cut.",
           "source": "Klimatkollen climate-plan extracts (Validate)",
           "nullValues": "No extract or emissions data yet"
         },
