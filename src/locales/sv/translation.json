@@ -1049,7 +1049,7 @@
         "readingPoints": [
           {
             "label": "Mål",
-            "body": "Nettonoll: året då planen säger att kommunen når nettonoll eller klimatneutralitet. 2030: planens procentuella minskning av alla utsläpp till 2030 och dess basår. Mål för enskilda sektorer visas inte. Har planen flera mål föredrar vi mål för hela det geografiska området framför mål för kommunens egen verksamhet."
+            "body": "Nettonoll: året då planen säger att kommunen når nettonoll eller klimatneutralitet. 2030: planens procentuella minskning av alla utsläpp till 2030 och dess basår. Mål för enskilda sektorer visas inte. Har planen flera mål föredrar vi mål för hela det geografiska området framför mål för kommunens egen verksamhet. Direkta mål visas först på varje kort. Har planen också ett möjliggörande mål (kommunen lovar att skapa förutsättningar, t.ex. för invånarnas konsumtion, i stället för att själv nå resultatet) visas det under det direkta målet, eller märks ”Möjliggörande mål” om det är det enda."
           },
           {
             "label": "Största källan",
@@ -1082,6 +1082,40 @@
           {
             "title": "4. Behåll den mest precisa åtgärden per förskjutning",
             "body": "I varje grupp representerar den högst poängsatta åtgärden förskjutningen. Kommunens poäng är snittet över förskjutningarna, så en plan belönas eller straffas inte för att upprepa samma idé. Vid lika poäng behålls den åtgärd som kommer först i planen. Staplarna för vem / vad / när / hur visar snittet över dessa bästa åtgärder."
+          }
+        ],
+        "shiftCategoriesTitle": "Kategorier av aktivitetsförskjutningar",
+        "shiftCategoriesLead": "Varje förskjutning sorteras in i en av sex kategorier från Transition Element Framework. Plandetaljerna visar kategorierna för varje åtgärd; klimatplantydligheten grupperar fortfarande åtgärderna efter deras exakta förskjutning från → till.",
+        "shiftCategories": [
+          {
+            "name": "Typförskjutning",
+            "definition": "Själva aktiviteten eller tekniken byts mot en med lägre utsläpp.",
+            "examples": "Exempel: bensinbil → elbil; gaspanna → värmepump."
+          },
+          {
+            "name": "Resursförskjutning",
+            "definition": "Aktiviteten är densamma men drivs med ett bränsle eller en insats med lägre utsläpp.",
+            "examples": "Exempel: diesel → biogas i stadsbussar; olja → flis i ett värmeverk."
+          },
+          {
+            "name": "Nyttjandeförskjutning",
+            "definition": "Aktiviteten behövs mindre eller delas, så att den sker mer sällan.",
+            "examples": "Exempel: alla kör ensamma → bilpool; köpa nytt → reparera och återbruka."
+          },
+          {
+            "name": "Arbetseffektivitetsförskjutning",
+            "definition": "Mindre arbete behövs för att nå samma resultat.",
+            "examples": "Exempel: värma en dåligt isolerad byggnad → en energirenoverad byggnad; spridda leveranser → samordnade godsrutter."
+          },
+          {
+            "name": "Resurseffektivitetsförskjutning",
+            "definition": "Mindre av en resurs används per producerad enhet.",
+            "examples": "Exempel: äldre värmepump → effektivare värmepump; gammal gatubelysning → LED-belysning."
+          },
+          {
+            "name": "Kolförskjutning",
+            "definition": "Kol fångas in, lagras eller hålls kvar i stället för att släppas ut.",
+            "examples": "Exempel: avfallsförbränning → förbränning med koldioxidavskiljning (CCS); dikade våtmarker → återställda våtmarker."
           }
         ],
         "caveatsTitle": "Förbehåll",
@@ -1392,7 +1426,15 @@
       "actionsCount_other": "{{count}} åtgärder",
       "noneFound": "Inga hittade",
       "slotMissing": "Saknas",
-      "activityShiftLabel": "Aktivitetsförskjutning",
+      "activityShiftLabel": "Kategori av aktivitetsförskjutning",
+      "shiftCategoryNames": {
+        "TypeShift": "Typförskjutning",
+        "ResourceShift": "Resursförskjutning",
+        "UtilisationShift": "Nyttjandeförskjutning",
+        "WorkEfficiencyShift": "Arbetseffektivitetsförskjutning",
+        "ResourceEfficiencyShift": "Resurseffektivitetsförskjutning",
+        "CarbonShift": "Kolförskjutning"
+      },
       "catalogueEyebrow": "Detaljer",
       "catalogueTitle": "Se vad som finns i planen",
       "catalogueSummary": "{{actions}} åtgärder i planen · {{themes}} tydligt namngivna teman vi kunde matcha",
@@ -1412,6 +1454,9 @@
       "by2030Base": "Jämfört med {{year}}",
       "by2030BaseUnknown": "Basår anges inte",
       "by2030None": "Inget hittat",
+      "enablingTag": "Möjliggörande mål",
+      "enablingHint": "Kommunen lovar att skapa förutsättningar för detta, inte att själv nå det.",
+      "alsoEnabling": "Vill också möjliggöra:",
       "scopeOrganisation": "Gäller bara kommunens egen verksamhet",
       "scopeConsumption": "Konsumtionsbaserade utsläpp",
       "chartEmissionsSide": "Andel av utsläppen",
@@ -1429,7 +1474,9 @@
       "transitionGroupSize_one": "bäst av {{count}} åtgärd",
       "transitionGroupSize_other": "bäst av {{count}} åtgärder",
       "transitionsShowAll": "Visa alla {{count}} förskjutningar",
-      "transitionsShowFewer": "Visa färre"
+      "transitionsShowFewer": "Visa färre",
+      "transitionsShow": "Visa",
+      "transitionsHide": "Dölj"
     }
   },
   "sector": {

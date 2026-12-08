@@ -44,13 +44,22 @@ export function climatePlanWebsiteKpiPlaceFromContent(
   const hasShiftScore = clarityTransitions.length > 0;
   return {
     ...content,
-    catalogueMeasures: content.catalogueMeasures ?? [],
+    catalogueMeasures: (content.catalogueMeasures ?? []).map((measure) => ({
+      ...measure,
+      shiftCategories: measure.shiftCategories ?? [],
+    })),
     planActionDetail: hasShiftScore ? content.planActionDetail : null,
     slotPoints: hasShiftScore
       ? content.slotPoints
       : { who: null, what: null, when: null, how: null },
     clarityTransitions,
-    climateTargets: content.climateTargets ?? null,
+    climateTargets: content.climateTargets
+      ? {
+          ...content.climateTargets,
+          netZeroEnabling: content.climateTargets.netZeroEnabling ?? null,
+          by2030Enabling: content.climateTargets.by2030Enabling ?? null,
+        }
+      : null,
     sectorRows: content.sectorRows.map((row) => ({
       ...row,
       labelKey: climatePlanSectorLabelKey(row.sectorId),

@@ -1002,7 +1002,7 @@
         "readingPoints": [
           {
             "label": "Targets",
-            "body": "Net zero: the year the plan says the municipality reaches net-zero or climate-neutral emissions. 2030: the plan’s % reduction for all emissions by 2030 and its base year. Sector-only targets are not shown. When a plan has several, we prefer targets for the whole geographic area over ones for the municipality’s own operations."
+            "body": "Net zero: the year the plan says the municipality reaches net-zero or climate-neutral emissions. 2030: the plan’s % reduction for all emissions by 2030 and its base year. Sector-only targets are not shown. When a plan has several, we prefer targets for the whole geographic area over ones for the municipality’s own operations. Direct targets lead each card. If the plan also has an enabling target (the municipality promises to create the conditions, e.g. for residents’ consumption, rather than reach the result itself), it is shown under the direct one, or tagged “Enabling target” when it is the only one."
           },
           {
             "label": "Largest-source focus",
@@ -1035,6 +1035,40 @@
           {
             "title": "4. Keep the most specific action per shift",
             "body": "Within each group, the highest-scoring action represents that shift. The municipal score is the average across shifts, so a plan is not rewarded or penalised for repeating the same idea. On a tie, the action that comes first in the plan is kept. The who / what / when / how bars show the average over these best actions."
+          }
+        ],
+        "shiftCategoriesTitle": "Activity shift categories",
+        "shiftCategoriesLead": "Each shift is sorted into one of six categories from the Transition Element Framework. The plan details show these categories for each action; the clarity score still groups actions by their exact from → to shift.",
+        "shiftCategories": [
+          {
+            "name": "Type Shift",
+            "definition": "The activity or technology itself is replaced by a lower-carbon one.",
+            "examples": "Examples: petrol car → electric car; gas boiler → heat pump."
+          },
+          {
+            "name": "Resource Shift",
+            "definition": "The activity stays the same but runs on a lower-carbon fuel or input.",
+            "examples": "Examples: diesel → biogas in city buses; oil → wood chips in a heating plant."
+          },
+          {
+            "name": "Utilisation Shift",
+            "definition": "Less of the activity is needed, or it is shared, so it happens less often.",
+            "examples": "Examples: everyone driving alone → car-sharing; buying new → repair and reuse."
+          },
+          {
+            "name": "Work Efficiency Shift",
+            "definition": "Less work is needed to get the same result.",
+            "examples": "Examples: heating a poorly insulated building → a retrofitted building; scattered deliveries → coordinated freight routes."
+          },
+          {
+            "name": "Resource Efficiency Shift",
+            "definition": "Less of a resource is used for each unit of output.",
+            "examples": "Examples: older heat pump → more efficient heat pump; old street lights → LED street lighting."
+          },
+          {
+            "name": "Carbon Shift",
+            "definition": "Carbon is captured, stored or kept in place instead of released.",
+            "examples": "Examples: waste incineration → incineration with carbon capture (CCS); draining wetlands → restoring them."
           }
         ],
         "caveatsTitle": "Caveats",
@@ -1345,7 +1379,15 @@
       "actionsCount_other": "{{count}} actions",
       "noneFound": "None found",
       "slotMissing": "Missing",
-      "activityShiftLabel": "Activity shift",
+      "activityShiftLabel": "Activity shift category",
+      "shiftCategoryNames": {
+        "TypeShift": "Type Shift",
+        "ResourceShift": "Resource Shift",
+        "UtilisationShift": "Utilisation Shift",
+        "WorkEfficiencyShift": "Work Efficiency Shift",
+        "ResourceEfficiencyShift": "Resource Efficiency Shift",
+        "CarbonShift": "Carbon Shift"
+      },
       "catalogueEyebrow": "Details",
       "catalogueTitle": "See what's in the plan",
       "catalogueSummary": "{{actions}} actions in the plan · {{themes}} clearly named themes we could match",
@@ -1365,6 +1407,9 @@
       "by2030Base": "Compared with {{year}}",
       "by2030BaseUnknown": "Base year not stated",
       "by2030None": "None found",
+      "enablingTag": "Enabling target",
+      "enablingHint": "The municipality commits to creating the conditions for this, not to reaching it directly.",
+      "alsoEnabling": "Also aims to enable:",
       "scopeOrganisation": "Covers the municipality’s own operations only",
       "scopeConsumption": "Consumption-based emissions",
       "chartEmissionsSide": "Share of emissions",
@@ -1382,7 +1427,9 @@
       "transitionGroupSize_one": "best of {{count}} action",
       "transitionGroupSize_other": "best of {{count}} actions",
       "transitionsShowAll": "Show all {{count}} shifts",
-      "transitionsShowFewer": "Show fewer"
+      "transitionsShowFewer": "Show fewer",
+      "transitionsShow": "Show",
+      "transitionsHide": "Hide"
     }
   },
   "sector": {

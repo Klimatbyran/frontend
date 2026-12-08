@@ -43,8 +43,7 @@ function MeasureTile({ measure }: { measure: ClimatePlanCatalogueMeasure }) {
       value: measure.how,
     },
   ] as const;
-  const shiftChips = measure.activityShifts.slice(0, 3);
-  const extraShifts = measure.activityShifts.length - shiftChips.length;
+  const categories = measure.shiftCategories;
 
   return (
     <article className="space-y-2 rounded-level-2 border border-black-1 bg-black-1/50 px-3.5 py-3">
@@ -75,7 +74,7 @@ function MeasureTile({ measure }: { measure: ClimatePlanCatalogueMeasure }) {
           );
         })}
       </div>
-      {shiftChips.length > 0 ? (
+      {categories.length > 0 ? (
         <div className="space-y-1">
           <div className="text-[10px] uppercase tracking-wide text-grey">
             {t(
@@ -83,17 +82,16 @@ function MeasureTile({ measure }: { measure: ClimatePlanCatalogueMeasure }) {
             )}
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {shiftChips.map((shift) => (
+            {categories.map((category) => (
               <span
-                key={shift}
+                key={category}
                 className="rounded-md border border-orange-2/40 bg-orange-2/10 px-2 py-0.5 text-[11px] text-orange-2"
               >
-                {shift}
+                {t(
+                  `municipalityDetailPage.climatePlanWebsiteKpis.shiftCategoryNames.${category}`,
+                )}
               </span>
             ))}
-            {extraShifts > 0 ? (
-              <span className="text-[11px] text-grey">+{extraShifts}</span>
-            ) : null}
           </div>
         </div>
       ) : null}

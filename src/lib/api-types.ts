@@ -2023,6 +2023,8 @@ export interface paths {
                                     /** @enum {string} */
                                     sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
                                     activityShifts: string[];
+                                    /** @enum {string} */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
                                 }[];
                                 /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
                                 clarityTransitions: {
@@ -2048,7 +2050,24 @@ export interface paths {
                                         enabling: boolean;
                                         text: string;
                                     } | null;
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
                                     by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030Enabling: {
                                         reductionPercent: number;
                                         baseYear: number | null;
                                         /** @enum {string|null} */
@@ -2162,6 +2181,8 @@ export interface paths {
                                     /** @enum {string} */
                                     sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
                                     activityShifts: string[];
+                                    /** @enum {string} */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
                                 }[];
                                 /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
                                 clarityTransitions: {
@@ -2187,7 +2208,24 @@ export interface paths {
                                         enabling: boolean;
                                         text: string;
                                     } | null;
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
                                     by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030Enabling: {
                                         reductionPercent: number;
                                         baseYear: number | null;
                                         /** @enum {string|null} */
@@ -2398,6 +2436,8 @@ export interface paths {
                                     /** @enum {string} */
                                     sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
                                     activityShifts: string[];
+                                    /** @enum {string} */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
                                 }[];
                                 /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
                                 clarityTransitions: {
@@ -2423,7 +2463,24 @@ export interface paths {
                                         enabling: boolean;
                                         text: string;
                                     } | null;
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
                                     by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030Enabling: {
                                         reductionPercent: number;
                                         baseYear: number | null;
                                         /** @enum {string|null} */
@@ -2588,6 +2645,8 @@ export interface paths {
                                     /** @enum {string} */
                                     sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
                                     activityShifts: string[];
+                                    /** @enum {string} */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
                                 }[];
                                 /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
                                 clarityTransitions: {
@@ -2613,7 +2672,24 @@ export interface paths {
                                         enabling: boolean;
                                         text: string;
                                     } | null;
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
                                     by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        /** @enum {string|null} */
+                                        boundary: "TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED" | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    by2030Enabling: {
                                         reductionPercent: number;
                                         baseYear: number | null;
                                         /** @enum {string|null} */

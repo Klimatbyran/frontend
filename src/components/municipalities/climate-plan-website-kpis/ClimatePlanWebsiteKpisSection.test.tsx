@@ -29,6 +29,7 @@ const UMEA_CONTENT: ClimatePlanContent = {
       how: "procurement",
       sectors: ["transport"],
       activityShifts: ["diesel bus → electric bus"],
+      shiftCategories: ["TypeShift"],
     },
     {
       text: "Promote cycling",
@@ -38,6 +39,7 @@ const UMEA_CONTENT: ClimatePlanContent = {
       how: "none",
       sectors: ["transport"],
       activityShifts: ["car → bike"],
+      shiftCategories: ["TypeShift", "UtilisationShift"],
     },
     {
       text: "Expand district heating",
@@ -47,6 +49,7 @@ const UMEA_CONTENT: ClimatePlanContent = {
       how: "investment",
       sectors: ["energy"],
       activityShifts: ["oil → district heat"],
+      shiftCategories: ["ResourceShift"],
     },
   ],
   clarityTransitions: [
@@ -73,6 +76,14 @@ const UMEA_CONTENT: ClimatePlanContent = {
       enabling: false,
       text: "Umeå ska vara klimatneutralt 2040",
     },
+    netZeroEnabling: {
+      year: 2045,
+      type: "CLIMATE_NEUTRAL",
+      boundary: "CONSUMPTION",
+      enabling: true,
+      text: "Skapa förutsättningar för klimatneutral konsumtion 2045",
+    },
+    by2030Enabling: null,
     by2030: {
       reductionPercent: 63,
       baseYear: 1990,
@@ -230,13 +241,57 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     );
   });
 
+  it("shows an enabling target under the direct one, or tagged when alone", () => {
+    const { container, rerender } = render(
+      <MemoryRouter>
+        <ClimatePlanWebsiteKpisSection content={UMEA_CONTENT} />
+      </MemoryRouter>,
+    );
+    const text = container.textContent ?? "";
+    expect(text).toContain(
+      "municipalityDetailPage.climatePlanWebsiteKpis.alsoEnabling",
+    );
+    expect(text).toContain(
+      "municipalityDetailPage.climatePlanWebsiteKpis.climateNeutralBy:2045",
+    );
+    expect(text).not.toContain(
+      "municipalityDetailPage.climatePlanWebsiteKpis.enablingTag",
+    );
+
+    rerender(
+      <MemoryRouter>
+        <ClimatePlanWebsiteKpisSection
+          content={{
+            ...UMEA_CONTENT,
+            climateTargets: {
+              ...UMEA_CONTENT.climateTargets!,
+              netZero: null,
+            },
+          }}
+        />
+      </MemoryRouter>,
+    );
+    const alone = container.textContent ?? "";
+    expect(alone).toContain(
+      "municipalityDetailPage.climatePlanWebsiteKpis.enablingTag",
+    );
+    expect(alone).not.toContain(
+      "municipalityDetailPage.climatePlanWebsiteKpis.alsoEnabling",
+    );
+  });
+
   it("says when no targets were found vs not checked yet", () => {
     const { container, rerender } = render(
       <MemoryRouter>
         <ClimatePlanWebsiteKpisSection
           content={{
             ...UMEA_CONTENT,
-            climateTargets: { netZero: null, by2030: null },
+            climateTargets: {
+              netZero: null,
+              netZeroEnabling: null,
+              by2030: null,
+              by2030Enabling: null,
+            },
           }}
         />
       </MemoryRouter>,
@@ -276,6 +331,13 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     expect(container.textContent).toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.transitionsSummary:2",
     );
+    const toggle = screen.getByRole("button", {
+      name: /municipalityDetailPage.climatePlanWebsiteKpis.transitionsTitle/,
+    });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByText("car → bike")).not.toBeInTheDocument();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("car → bike")).toBeInTheDocument();
     expect(container.textContent).toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.transitionGroupSize:2",
@@ -305,12 +367,19 @@ describe("ClimatePlanWebsiteKpisSection", () => {
         name: /municipalityDetailPage.climatePlanWebsiteKpis.sectors.transport/,
       }),
     ).toHaveAttribute("aria-selected", "true");
-    expect(screen.getAllByText("Buy electric buses").length).toBeGreaterThan(1);
+    expect(screen.getByText("Buy electric buses")).toBeInTheDocument();
+    expect(screen.getByText("Promote cycling")).toBeInTheDocument();
     expect(
-      screen.getAllByText("diesel bus → electric bus").length,
-    ).toBeGreaterThan(1);
-    expect(screen.getAllByText("Promote cycling").length).toBeGreaterThan(1);
-    expect(screen.getAllByText("car → bike").length).toBeGreaterThan(1);
+      screen.getAllByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.shiftCategoryNames.TypeShift",
+      ),
+    ).toHaveLength(2);
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.shiftCategoryNames.UtilisationShift",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("car → bike")).not.toBeInTheDocument();
     expect(
       screen.queryByText("Expand district heating"),
     ).not.toBeInTheDocument();
@@ -322,8 +391,12 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     );
 
     expect(screen.getByText("Expand district heating")).toBeInTheDocument();
-    expect(screen.getByText("oil → district heat")).toBeInTheDocument();
-    expect(screen.getAllByText("Buy electric buses")).toHaveLength(1);
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.shiftCategoryNames.ResourceShift",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Buy electric buses")).not.toBeInTheDocument();
   });
 
   it("flags provisional content as an early estimate", () => {

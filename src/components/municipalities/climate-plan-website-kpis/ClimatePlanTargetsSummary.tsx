@@ -13,19 +13,64 @@ function scopeKey(boundary: Boundary): string | null {
   return null;
 }
 
+type NetZeroTarget = NonNullable<ClimatePlanTargets["netZero"]>;
+type Target2030 = NonNullable<ClimatePlanTargets["by2030"]>;
+type TFunction = ReturnType<typeof useTranslation>["t"];
+
+function netZeroValue(t: TFunction, target: NetZeroTarget): string {
+  return t(
+    target.type === "CLIMATE_NEUTRAL"
+      ? `${KPI_BASE}.climateNeutralBy`
+      : `${KPI_BASE}.netZeroBy`,
+    { year: target.year },
+  );
+}
+
+function netZeroDetail(t: TFunction, target: NetZeroTarget): string | null {
+  const scope = scopeKey(target.boundary);
+  return scope ? t(scope) : null;
+}
+
+function target2030Value(t: TFunction, target: Target2030): string {
+  return t(`${KPI_BASE}.by2030Value`, {
+    percent: Math.round(target.reductionPercent),
+  });
+}
+
+function target2030Detail(t: TFunction, target: Target2030): string {
+  const scope = scopeKey(target.boundary);
+  return [
+    target.baseYear != null
+      ? t(`${KPI_BASE}.by2030Base`, { year: target.baseYear })
+      : t(`${KPI_BASE}.by2030BaseUnknown`),
+    scope ? t(scope) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+type SecondaryTarget = { value: string; detail: string | null; quote: string };
+
 function TargetCard({
   label,
   value,
   found,
   detail,
   quote,
+  enabling = false,
+  alsoEnabling,
 }: {
   label: string;
   value: string;
   found: boolean;
   detail?: string | null;
   quote?: string | null;
+  /** The lead target only promises to create the conditions for the result. */
+  enabling?: boolean;
+  /** An enabling target shown under the direct one. */
+  alsoEnabling?: SecondaryTarget | null;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex min-w-0 flex-col gap-1.5 rounded-level-2 bg-black-2 px-4 py-4 sm:px-5">
       <p className="text-xs uppercase tracking-wide text-grey">{label}</p>
@@ -37,17 +82,38 @@ function TargetCard({
       >
         {value}
       </p>
+      {enabling ? (
+        <p className="text-sm text-grey">
+          <span className="mr-1.5 rounded-full border border-orange-2/40 bg-orange-2/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-orange-2">
+            {t(`${KPI_BASE}.enablingTag`)}
+          </span>
+          {t(`${KPI_BASE}.enablingHint`)}
+        </p>
+      ) : null}
       {detail ? <p className="text-sm text-grey">{detail}</p> : null}
       {quote ? (
         <p className="line-clamp-2 text-xs italic text-grey" title={quote}>
           “{quote}”
         </p>
       ) : null}
+      {alsoEnabling ? (
+        <p
+          className="mt-1 border-t border-black-1 pt-2 text-sm text-grey"
+          title={`${alsoEnabling.quote}\n\n${t(`${KPI_BASE}.enablingHint`)}`}
+        >
+          <span className="text-white">{t(`${KPI_BASE}.alsoEnabling`)} </span>
+          {alsoEnabling.value}
+          {alsoEnabling.detail ? ` · ${alsoEnabling.detail}` : ""}
+        </p>
+      ) : null}
     </div>
   );
 }
 
-/** Net-zero and 2030 targets plus the unique action count, at the top of the plan section. */
+/**
+ * Net-zero and 2030 targets plus the unique action count, at the top of the plan section.
+ * Direct targets lead; an enabling target is shown under it, or tagged when it is the only one.
+ */
 export function ClimatePlanTargetsSummary({
   targets,
   actionsFound,
@@ -56,17 +122,11 @@ export function ClimatePlanTargetsSummary({
   actionsFound: number;
 }) {
   const { t } = useTranslation();
-  const netZero = targets?.netZero ?? null;
-  const by2030 = targets?.by2030 ?? null;
+  const netZero = targets?.netZero ?? targets?.netZeroEnabling ?? null;
+  const netZeroAlso = targets?.netZero ? targets.netZeroEnabling : null;
+  const by2030 = targets?.by2030 ?? targets?.by2030Enabling ?? null;
+  const by2030Also = targets?.by2030 ? targets.by2030Enabling : null;
   const notAssessed = t(`${KPI_BASE}.targetNotAssessed`);
-
-  const netZeroScope = netZero ? scopeKey(netZero.boundary) : null;
-  const by2030Scope = by2030 ? scopeKey(by2030.boundary) : null;
-  const by2030Base = by2030
-    ? by2030.baseYear != null
-      ? t(`${KPI_BASE}.by2030Base`, { year: by2030.baseYear })
-      : t(`${KPI_BASE}.by2030BaseUnknown`)
-    : null;
 
   return (
     <section aria-label={t(`${KPI_BASE}.targetsTitle`)}>
@@ -79,39 +139,46 @@ export function ClimatePlanTargetsSummary({
           found={netZero != null}
           value={
             netZero
-              ? t(
-                  netZero.type === "CLIMATE_NEUTRAL"
-                    ? `${KPI_BASE}.climateNeutralBy`
-                    : `${KPI_BASE}.netZeroBy`,
-                  { year: netZero.year },
-                )
+              ? netZeroValue(t, netZero)
               : targets
                 ? t(`${KPI_BASE}.netZeroNone`)
                 : notAssessed
           }
-          detail={netZeroScope ? t(netZeroScope) : null}
+          detail={netZero ? netZeroDetail(t, netZero) : null}
           quote={netZero?.text}
+          enabling={netZero?.enabling}
+          alsoEnabling={
+            netZeroAlso
+              ? {
+                  value: netZeroValue(t, netZeroAlso),
+                  detail: netZeroDetail(t, netZeroAlso),
+                  quote: netZeroAlso.text,
+                }
+              : null
+          }
         />
         <TargetCard
           label={t(`${KPI_BASE}.by2030Label`)}
           found={by2030 != null}
           value={
             by2030
-              ? t(`${KPI_BASE}.by2030Value`, {
-                  percent: Math.round(by2030.reductionPercent),
-                })
+              ? target2030Value(t, by2030)
               : targets
                 ? t(`${KPI_BASE}.by2030None`)
                 : notAssessed
           }
-          detail={
-            by2030
-              ? [by2030Base, by2030Scope ? t(by2030Scope) : null]
-                  .filter(Boolean)
-                  .join(" · ")
+          detail={by2030 ? target2030Detail(t, by2030) : null}
+          quote={by2030?.text}
+          enabling={by2030?.enabling}
+          alsoEnabling={
+            by2030Also
+              ? {
+                  value: target2030Value(t, by2030Also),
+                  detail: target2030Detail(t, by2030Also),
+                  quote: by2030Also.text,
+                }
               : null
           }
-          quote={by2030?.text}
         />
         <div className="flex min-w-0 flex-col gap-1.5 rounded-level-2 bg-black-2 px-4 py-4 sm:px-5">
           <p className="text-xs uppercase tracking-wide text-grey">
