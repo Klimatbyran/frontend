@@ -184,6 +184,8 @@ describe("ClimatePlanView", () => {
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
       "Ladda ner klimatplanen",
     );
+    expect(screen.queryByRole("button", { name: "Nästa" })).toBeNull();
+    expect(screen.getByRole("heading", { level: 2 })).toHaveFocus();
     expect(screen.getByText("Klar")).toHaveClass("text-4xl");
     expect(bar()).toHaveStyle({ transform: "scaleX(1)" });
     expect(screen.queryByRole("button", { name: "Hållbara inköp" })).toBeNull();
@@ -194,6 +196,7 @@ describe("ClimatePlanView", () => {
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
       "Lägg till fler åtgärder",
     );
+    expect(screen.getByRole("heading", { level: 2 })).toHaveFocus();
     expect(
       screen.getByRole("button", { name: /Mat och konsumtion/ }),
     ).toHaveAttribute("aria-pressed", "true");
@@ -273,11 +276,18 @@ describe("ClimatePlanView", () => {
       "1",
     );
 
+    const heading = screen.getByRole("heading", { level: 2 });
+    expect(heading).not.toHaveFocus();
+    const scrollArea = heading.closest(".overflow-y-auto") as HTMLElement;
+    scrollArea.scrollTop = 400;
+
     fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
       "2",
     );
+    expect(scrollArea.scrollTop).toBe(0);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveFocus();
     expect(screen.getByRole("progressbar").firstElementChild).toHaveStyle({
       transform: `scaleX(${2 / CORE_STEPS.length})`,
     });

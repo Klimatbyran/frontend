@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
@@ -76,6 +76,8 @@ function DoneMark({ label }: { label: string }) {
   );
 }
 
+const STEP_HEADING_ID = "climate-plan-step-heading";
+
 function StepHeading({ step }: { step: WizardStep }) {
   return (
     <div>
@@ -84,7 +86,13 @@ function StepHeading({ step }: { step: WizardStep }) {
       ) : (
         <p className="text-base text-grey">{step.kicker}</p>
       )}
-      <Text variant="h4" as="h2" className="mt-1">
+      <Text
+        variant="h4"
+        as="h2"
+        id={STEP_HEADING_ID}
+        tabIndex={-1}
+        className="mt-1 focus:outline-none"
+      >
         {step.title}
       </Text>
       {step.intro && (
@@ -124,6 +132,18 @@ export function ClimatePlanView() {
   const isLast = stepIndex === steps.length - 1;
   const centerStep = step.kind === "municipality" || step.kind === "download";
   const canContinue = !isFirst || wizard.selectedName != null;
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const shownStepId = useRef(step.id);
+
+  // The footer and "Lägg till eller ta bort åtgärder" buttons can unmount on
+  // step change, so focus moves to the new heading; that also announces the
+  // step to screen readers.
+  useLayoutEffect(() => {
+    if (shownStepId.current === step.id) return;
+    shownStepId.current = step.id;
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    document.getElementById(STEP_HEADING_ID)?.focus({ preventScroll: true });
+  }, [step.id]);
 
   return (
     <div className="mx-auto flex h-[calc(100dvh-9rem)] min-h-[32rem] w-full max-w-[960px] flex-col">
@@ -134,12 +154,17 @@ export function ClimatePlanView() {
       />
 
       <div
-        className={cn(
-          "flex min-h-0 flex-1 flex-col overflow-y-auto py-6",
-          centerStep && "justify-center",
-        )}
+        ref={scrollRef}
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto py-6"
       >
-        <div className={cn(step.grow && "flex min-h-0 flex-1 flex-col")}>
+        {/* my-auto, not justify-center: centred content taller than the
+            container would overflow upwards, out of scroll reach. */}
+        <div
+          className={cn(
+            centerStep && "my-auto",
+            step.grow && "flex min-h-0 flex-1 flex-col",
+          )}
+        >
           <StepHeading step={step} />
           <div
             className={cn("mt-6", step.grow && "flex min-h-0 flex-1 flex-col")}
