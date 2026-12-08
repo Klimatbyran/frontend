@@ -279,9 +279,7 @@ describe("ClimatePlanView", () => {
     const heading = screen.getByRole("heading", { level: 2 });
     expect(heading).not.toHaveFocus();
     expect(heading.closest(".overflow-y-auto")).toBeNull();
-    const scrollTo = vi
-      .spyOn(window, "scrollTo")
-      .mockImplementation(() => {});
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 
     fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     expect(screen.getByRole("progressbar")).toHaveAttribute(
