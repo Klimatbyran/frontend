@@ -2000,18 +2000,24 @@ export interface paths {
                                     when: number | null;
                                     how: number | null;
                                 };
+                                /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (most specific measure scores ≥ 50 on clarity). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
+                                emissionsCoverage: number | null;
                                 /**
-                                 * @description Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
+                                 * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
                                  * @enum {string}
                                  */
                                 biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
-                                /** @description Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
+                                /** @description Deprecated: replaced by `emissionsCoverage`. Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
                                 biggestSourceMapValue: number | null;
                                 sectorRows: {
                                     /** @enum {string} */
                                     sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
                                     emissionShare: number;
                                     measureCount: number;
+                                    /** @description Specific "from → to" shifts in the sector; null when the plan data predates this field. */
+                                    specificShiftCount: number | null;
+                                    /** @description True when the sector has at least 2 specific shifts and so counts toward `emissionsCoverage`. */
+                                    covered: boolean;
                                 }[];
                                 actionsFound: number;
                                 exactTefCount: number;
@@ -2159,18 +2165,24 @@ export interface paths {
                                     when: number | null;
                                     how: number | null;
                                 };
+                                /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (most specific measure scores ≥ 50 on clarity). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
+                                emissionsCoverage: number | null;
                                 /**
-                                 * @description Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
+                                 * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
                                  * @enum {string}
                                  */
                                 biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
-                                /** @description Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
+                                /** @description Deprecated: replaced by `emissionsCoverage`. Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
                                 biggestSourceMapValue: number | null;
                                 sectorRows: {
                                     /** @enum {string} */
                                     sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
                                     emissionShare: number;
                                     measureCount: number;
+                                    /** @description Specific "from → to" shifts in the sector; null when the plan data predates this field. */
+                                    specificShiftCount: number | null;
+                                    /** @description True when the sector has at least 2 specific shifts and so counts toward `emissionsCoverage`. */
+                                    covered: boolean;
                                 }[];
                                 actionsFound: number;
                                 exactTefCount: number;
@@ -2415,18 +2427,24 @@ export interface paths {
                                     when: number | null;
                                     how: number | null;
                                 };
+                                /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (most specific measure scores ≥ 50 on clarity). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
+                                emissionsCoverage: number | null;
                                 /**
-                                 * @description Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
+                                 * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
                                  * @enum {string}
                                  */
                                 biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
-                                /** @description Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
+                                /** @description Deprecated: replaced by `emissionsCoverage`. Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
                                 biggestSourceMapValue: number | null;
                                 sectorRows: {
                                     /** @enum {string} */
                                     sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
                                     emissionShare: number;
                                     measureCount: number;
+                                    /** @description Specific "from → to" shifts in the sector; null when the plan data predates this field. */
+                                    specificShiftCount: number | null;
+                                    /** @description True when the sector has at least 2 specific shifts and so counts toward `emissionsCoverage`. */
+                                    covered: boolean;
                                 }[];
                                 actionsFound: number;
                                 exactTefCount: number;
@@ -2543,6 +2561,7 @@ export interface paths {
                             electricCarChangePercent: number;
                             climatePlan: boolean;
                             planActionDetail?: number | null;
+                            emissionsCoverage?: number | null;
                             biggestSourceFit?: number | null;
                             actionsFound?: number | null;
                         }[];
@@ -2625,18 +2644,24 @@ export interface paths {
                                     when: number | null;
                                     how: number | null;
                                 };
+                                /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (most specific measure scores ≥ 50 on clarity). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
+                                emissionsCoverage: number | null;
                                 /**
-                                 * @description Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
+                                 * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
                                  * @enum {string}
                                  */
                                 biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
-                                /** @description Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
+                                /** @description Deprecated: replaced by `emissionsCoverage`. Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
                                 biggestSourceMapValue: number | null;
                                 sectorRows: {
                                     /** @enum {string} */
                                     sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
                                     emissionShare: number;
                                     measureCount: number;
+                                    /** @description Specific "from → to" shifts in the sector; null when the plan data predates this field. */
+                                    specificShiftCount: number | null;
+                                    /** @description True when the sector has at least 2 specific shifts and so counts toward `emissionsCoverage`. */
+                                    covered: boolean;
                                 }[];
                                 actionsFound: number;
                                 exactTefCount: number;
@@ -2946,6 +2971,7 @@ export interface paths {
                             meetsParis: boolean;
                             historicalEmissionChangePercent: number;
                             planActionDetail?: number | null;
+                            emissionsCoverage?: number | null;
                             biggestSourceFit?: number | null;
                             actionsFound?: number | null;
                         }[];

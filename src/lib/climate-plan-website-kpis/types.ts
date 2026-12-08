@@ -5,9 +5,6 @@ export type ClimatePlanContent = NonNullable<
   paths["/municipalities/{name}"]["get"]["responses"][200]["content"]["application/json"]["climatePlanContent"]
 >;
 
-/** Focus match verdict for biggest-source fit. */
-export type FocusMatchVerdict = ClimatePlanContent["biggestSourceFit"];
-
 export type ClimatePlanSectorId =
   ClimatePlanContent["sectorRows"][number]["sectorId"];
 
@@ -37,12 +34,11 @@ export type ClimatePlanWebsiteKpiPlace = Omit<
 /** One sector in the emissions-vs-actions comparison (shares are 0–1). */
 export type EmissionsVsActionsRow = ClimatePlanSectorRow & {
   actionShare: number;
-  isLargestSource: boolean;
 };
 
 export type ClimatePlanWebsiteKpiOverview = {
   planActionDetail: number | null;
-  /** Choropleth encoding: match=1, partial=0.5, miss=0, else null. */
-  biggestSourceFit: number | null;
+  /** Emissions covered by specific actions, as a whole percentage (0–100). */
+  emissionsCoverage: number | null;
   actionsFound: number | null;
 };

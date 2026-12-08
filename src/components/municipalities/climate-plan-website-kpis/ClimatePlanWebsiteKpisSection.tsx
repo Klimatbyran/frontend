@@ -5,7 +5,6 @@ import {
   climatePlanWebsiteKpiPlaceFromContent,
   type ClimatePlanContent,
   type ClimatePlanWebsiteKpiPlace,
-  type FocusMatchVerdict,
 } from "@/lib/climate-plan-website-kpis";
 import { LocalizedLink } from "@/components/LocalizedLink";
 import { ClarityTransitionList } from "./ClarityTransitionList";
@@ -13,21 +12,11 @@ import { ClimatePlanTargetsSummary } from "./ClimatePlanTargetsSummary";
 import { EmissionsVsActionsChart } from "./EmissionsVsActionsChart";
 import { PlanActionsBySectorCatalogue } from "./PlanActionsBySectorCatalogue";
 
-function focusLabelKey(verdict: FocusMatchVerdict): string {
-  return `municipalityDetailPage.climatePlanWebsiteKpis.focus.${verdict}`;
-}
-
-function focusValueClass(verdict: FocusMatchVerdict): string {
-  switch (verdict) {
-    case "match":
-      return "text-blue-3";
-    case "partial":
-      return "text-orange-2";
-    case "miss":
-      return "text-pink-3";
-    default:
-      return "text-grey";
-  }
+function coverageValueClass(coverage: number | null): string {
+  if (coverage == null) return "text-grey";
+  if (coverage >= 0.7) return "text-blue-3";
+  if (coverage >= 0.35) return "text-orange-2";
+  return "text-pink-3";
 }
 
 function Meter({ score }: { score: number | null }) {
@@ -127,7 +116,7 @@ function SlotBars({ place }: { place: ClimatePlanWebsiteKpiPlace }) {
 
 function ReadingGuide() {
   const { t } = useTranslation();
-  const points = ["biggestSource", "actionDetail", "actionsFound"] as const;
+  const points = ["emissionsCoverage", "actionDetail", "actionsFound"] as const;
   return (
     <section className="space-y-3 rounded-level-2 bg-black-2 px-4 py-4 sm:px-5 md:px-7">
       <div>
@@ -196,7 +185,7 @@ export function ClimatePlanWebsiteKpisSection({
   if (!content) return null;
 
   const place = climatePlanWebsiteKpiPlaceFromContent(content);
-  const focusLabel = t(focusLabelKey(place.biggestSourceFit));
+  const coverage = place.emissionsCoverage;
 
   return (
     <div className="space-y-6">
@@ -229,30 +218,43 @@ export function ClimatePlanWebsiteKpisSection({
         <section className="min-w-0 space-y-4 rounded-level-2 bg-black-2 px-4 py-5 sm:px-5 md:px-7">
           <div>
             <h3 className="text-lg font-medium text-white">
-              {t(
-                "municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceTitle",
-              )}
+              {t("municipalityDetailPage.climatePlanWebsiteKpis.coverageTitle")}
             </h3>
             <p className="mt-1 text-sm text-white">
               {t(
-                "municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceQuestion",
+                "municipalityDetailPage.climatePlanWebsiteKpis.coverageQuestion",
               )}
             </p>
             <p
               className={cn(
-                "mt-2 text-2xl font-medium sm:text-3xl",
-                focusValueClass(place.biggestSourceFit),
+                "mt-2 text-2xl font-medium tabular-nums sm:text-3xl",
+                coverageValueClass(coverage),
               )}
             >
-              {focusLabel}
+              {coverage == null
+                ? t(
+                    "municipalityDetailPage.climatePlanWebsiteKpis.coverageNotAssessable",
+                  )
+                : `${Math.round(coverage * 100)}%`}
             </p>
+            {coverage != null ? (
+              <p className="mt-1 text-sm text-grey">
+                {t(
+                  "municipalityDetailPage.climatePlanWebsiteKpis.coverageValueLabel",
+                )}
+              </p>
+            ) : null}
           </div>
-          <EmissionsVsActionsChart rows={place.sectorRows} />
+          <EmissionsVsActionsChart
+            rows={place.sectorRows}
+            coverage={coverage}
+          />
           <KpiLearnMore
-            summaryKey="municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceLearnMore"
+            summaryKey="municipalityDetailPage.climatePlanWebsiteKpis.coverageLearnMore"
             bodyKeys={[
-              "municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceLearnMoreBody1",
-              "municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceLearnMoreBody2",
+              "municipalityDetailPage.climatePlanWebsiteKpis.coverageLearnMoreBody1",
+              "municipalityDetailPage.climatePlanWebsiteKpis.coverageLearnMoreBody2",
+              "municipalityDetailPage.climatePlanWebsiteKpis.coverageLearnMoreBody3",
             ]}
           />
         </section>

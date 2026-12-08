@@ -4,19 +4,33 @@ import { MemoryRouter } from "react-router-dom";
 import type { ClimatePlanContent } from "@/lib/climate-plan-website-kpis";
 import { ClimatePlanWebsiteKpisSection } from "./ClimatePlanWebsiteKpisSection";
 
+const row = (
+  sectorId: ClimatePlanContent["sectorRows"][number]["sectorId"],
+  emissionShare: number,
+  measureCount: number,
+  specificShiftCount: number,
+) => ({
+  sectorId,
+  emissionShare,
+  measureCount,
+  specificShiftCount,
+  covered: specificShiftCount >= 2,
+});
+
 const UMEA_CONTENT: ClimatePlanContent = {
   planActionDetail: 85,
   provisional: false,
   slotPoints: { who: 20, what: 35, when: 13.3, how: 16.7 },
+  emissionsCoverage: 0.645,
   biggestSourceFit: "match",
   biggestSourceMapValue: 1,
   sectorRows: [
-    { sectorId: "transport", emissionShare: 0.645, measureCount: 2 },
-    { sectorId: "industry", emissionShare: 0.134, measureCount: 0 },
-    { sectorId: "afolu", emissionShare: 0.081, measureCount: 0 },
-    { sectorId: "buildings", emissionShare: 0.097, measureCount: 0 },
-    { sectorId: "energy", emissionShare: 0, measureCount: 1 },
-    { sectorId: "waste", emissionShare: 0.043, measureCount: 0 },
+    row("transport", 0.645, 2, 2),
+    row("industry", 0.134, 0, 0),
+    row("afolu", 0.081, 0, 0),
+    row("buildings", 0.097, 0, 0),
+    row("energy", 0, 1, 1),
+    row("waste", 0.043, 0, 0),
   ],
   actionsFound: 3,
   exactTefCount: 3,
@@ -105,16 +119,15 @@ vi.mock("react-i18next", () => ({
         themes?: number;
         year?: number;
         percent?: number;
-        sector?: string;
-        emissionShare?: number;
-        actionShare?: number;
+        coverage?: number;
+        sectors?: string;
       },
     ) => {
       if (options?.count != null) return `${key}:${options.count}`;
       if (options?.year != null) return `${key}:${options.year}`;
       if (options?.percent != null) return `${key}:${options.percent}`;
-      if (options?.sector != null) {
-        return `${key}:${options.sector}:${options.emissionShare}:${options.actionShare}`;
+      if (options?.coverage != null) {
+        return `${key}:${options.coverage}:${options.sectors}`;
       }
       if (options?.actions != null || options?.themes != null) {
         return `${key}:${options.actions ?? 0}:${options.themes ?? 0}`;
@@ -158,7 +171,7 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.biggestSourceQuestion",
+        "municipalityDetailPage.climatePlanWebsiteKpis.coverageQuestion",
       ),
     ).toBeInTheDocument();
     expect(
@@ -166,11 +179,12 @@ describe("ClimatePlanWebsiteKpisSection", () => {
         "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailLearnMore",
       ),
     ).toBeInTheDocument();
+    expect(screen.getAllByText("65%").length).toBeGreaterThan(0);
     expect(
-      screen.getAllByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.focus.match",
-      ).length,
-    ).toBeGreaterThan(0);
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.coveredBadge",
+      ),
+    ).toBeInTheDocument();
     expect(container.querySelector("svg")).toBeNull();
     expect(container.textContent).toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.noneFound",
@@ -234,10 +248,10 @@ describe("ClimatePlanWebsiteKpisSection", () => {
       "municipalityDetailPage.climatePlanWebsiteKpis.scopeOrganisation",
     );
     expect(text.indexOf("targetsTitle")).toBeLessThan(
-      text.indexOf("biggestSourceTitle"),
+      text.indexOf("coverageTitle"),
     );
     expect(text.indexOf("actionsFoundTitle")).toBeLessThan(
-      text.indexOf("biggestSourceTitle"),
+      text.indexOf("coverageTitle"),
     );
   });
 
@@ -320,16 +334,36 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     ).toHaveLength(2);
   });
 
-  it("states the largest-source takeaway and lists the best action per shift", () => {
+  it("shows not enough data when coverage cannot be assessed", () => {
+    render(
+      <MemoryRouter>
+        <ClimatePlanWebsiteKpisSection
+          content={{ ...UMEA_CONTENT, emissionsCoverage: null }}
+        />
+      </MemoryRouter>,
+    );
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.coverageNotAssessable",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.coverageValueLabel",
+      ),
+    ).not.toBeInTheDocument();
+  });
+
+  it("states the coverage takeaway and lists the best action per shift", () => {
     const { container } = render(
       <MemoryRouter>
         <ClimatePlanWebsiteKpisSection content={UMEA_CONTENT} />
       </MemoryRouter>,
     );
 
-    // transport: 64.5% of emissions, 2 of 3 sector-tagged actions.
+    // transport (64.5% of emissions) has 2 specific shifts; energy has 1.
     expect(container.textContent).toContain(
-      "municipalityDetailPage.climatePlanWebsiteKpis.chartTakeaway:municipalityDetailPage.climatePlanWebsiteKpis.sectors.transport:65:67",
+      "municipalityDetailPage.climatePlanWebsiteKpis.chartTakeaway:65:municipalityDetailPage.climatePlanWebsiteKpis.sectors.transport",
     );
     expect(container.textContent).toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.transitionsSummary:2",

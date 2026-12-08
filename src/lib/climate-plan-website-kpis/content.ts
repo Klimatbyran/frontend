@@ -60,8 +60,11 @@ export function climatePlanWebsiteKpiPlaceFromContent(
           by2030Enabling: content.climateTargets.by2030Enabling ?? null,
         }
       : null,
+    emissionsCoverage: content.emissionsCoverage ?? null,
     sectorRows: content.sectorRows.map((row) => ({
       ...row,
+      specificShiftCount: row.specificShiftCount ?? null,
+      covered: row.covered ?? false,
       labelKey: climatePlanSectorLabelKey(row.sectorId),
     })),
   };
@@ -81,13 +84,11 @@ export function emissionsVsActionsRows(
     (sum, row) => sum + row.measureCount,
     0,
   );
-  const largestShare = Math.max(0, ...sectorRows.map((r) => r.emissionShare));
   return sectorRows
     .filter((row) => row.emissionShare > 0 || row.measureCount > 0)
     .map((row) => ({
       ...row,
       actionShare: taggedActions > 0 ? row.measureCount / taggedActions : 0,
-      isLargestSource: largestShare > 0 && row.emissionShare === largestShare,
     }))
     .sort((a, b) => b.emissionShare - a.emissionShare);
 }
