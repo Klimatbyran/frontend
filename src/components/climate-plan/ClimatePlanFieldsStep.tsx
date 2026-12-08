@@ -1,9 +1,8 @@
 import type { ChangeEvent } from "react";
-import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import type { WizardStep } from "./climatePlanContent";
 import type { ClimatePlanField } from "./climatePlanQuestions";
-import { checkboxClassName, controlClassName } from "./climatePlanStyles";
+import { controlClassName } from "./climatePlanStyles";
 
 function TextQuestion({
   field,
@@ -60,70 +59,17 @@ function TextQuestion({
   );
 }
 
-function CheckQuestion({
-  id,
-  label,
-  hint,
-  checked,
-  onChange,
-}: {
-  id: string;
-  label: string;
-  hint?: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}) {
-  return (
-    <div className="flex items-start gap-3">
-      <Checkbox
-        id={id}
-        checked={checked}
-        onCheckedChange={(next) => onChange(next === true)}
-        className={checkboxClassName}
-      />
-      <div>
-        <label htmlFor={id} className="text-base text-white">
-          {label}
-        </label>
-        {hint && <p className="mt-1 text-sm text-grey">{hint}</p>}
-      </div>
-    </div>
-  );
-}
-
 export function FieldsStep({
   step,
   answers,
-  checks,
   onAnswer,
-  onCheck,
 }: {
   step: WizardStep;
   answers: Record<string, string>;
-  checks: Record<string, boolean>;
   onAnswer: (id: string, value: string) => void;
-  onCheck: (id: string, checked: boolean) => void;
 }) {
-  const checksOnly = step.fields.every((field) => field.kind === "checkbox");
   const inputsOnly = step.fields.every((field) => field.kind === "input");
   const single = step.fields.length === 1;
-
-  if (checksOnly) {
-    return (
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-        {step.fields.map((field) => (
-          <CheckQuestion
-            key={field.id}
-            id={field.id}
-            label={field.label}
-            hint={field.hint}
-            checked={checks[field.id] ?? false}
-            onChange={(checked) => onCheck(field.id, checked)}
-          />
-        ))}
-      </div>
-    );
-  }
 
   if (single && step.grow) {
     const field = step.fields[0];

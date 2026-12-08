@@ -138,12 +138,12 @@ describe("climate plan steps", () => {
   });
 
   it("puts picked tillval after the picker in the wizard but in their part in the export", () => {
-    const included = { "food-actions": true, "food-emissions": true };
+    const included = { "food-actions": true, "renewable-share": true };
     const wizard = climatePlanWizardSteps(included).map((step) => step.id);
     expect(wizard.slice(-4)).toEqual([
       "sections",
       "food-actions",
-      "food-emissions",
+      "renewable-share",
       "download",
     ]);
     const exported = includedClimatePlanSteps(included).map((step) => step.id);
@@ -188,7 +188,7 @@ describe("climate plan steps", () => {
     const core = climatePlanWizardSteps({});
     const picked = climatePlanWizardSteps({
       "food-actions": true,
-      "food-emissions": true,
+      "renewable-share": true,
       "nature-actions": true,
     });
     const picker = core.findIndex((step) => step.kind === "sections");
@@ -218,6 +218,11 @@ describe("climate plan steps", () => {
       "climate-risk",
       "adaptation-goals",
       "justice-goals",
+      "food-emissions",
+      "food-waste",
+      "recycling",
+      "check-companies",
+      "check-procurement",
       "open-reporting",
       "yearly-cycle",
       "reporting",
@@ -237,8 +242,7 @@ describe("climatePlanDocumentLines", () => {
         pledge:
           "Kommunstyrelsen, 2030, halvera resorna med bil, via klimatkontrakt",
       },
-      checks: { "check-companies": true },
-      included: { "food-actions": true },
+      included: { "food-actions": true, "renewable-share": true },
       createdAt: new Date("2026-11-17T12:00:00Z"),
     });
 
@@ -254,7 +258,6 @@ describe("climatePlanDocumentLines", () => {
     expect(lines).toContain("Visionen");
     expect(lines).toContain("Ej ifyllt");
     expect(lines).not.toContain("Visionen: Ej ifyllt");
-    expect(lines).toContain("Bolagsstyrning: Ja");
     const vision = "Politiskt löfte och vision";
     expect(lines.filter((line) => line.includes(vision))).toEqual([
       `Del 1 · ${vision}`,
@@ -266,6 +269,8 @@ describe("climatePlanDocumentLines", () => {
     );
     expect(lines).toContain("Mat och konsumtion");
     expect(lines).not.toContain("Natur och kolsänkor");
+    expect(lines).toContain("Nyckeltal Energi");
+    expect(lines).not.toContain("Kvalitativa åtgärdsnyckeltal");
   });
 
   it("builds a docx file", async () => {
@@ -275,7 +280,6 @@ describe("climatePlanDocumentLines", () => {
         municipalityName: "Uppsala",
         figures,
         answers: {},
-        checks: {},
         createdAt: new Date("2026-11-17T12:00:00Z"),
       }),
     );
