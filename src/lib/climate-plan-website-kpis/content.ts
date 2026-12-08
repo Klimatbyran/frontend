@@ -38,11 +38,18 @@ export function climatePlanSectorLabelKey(sectorId: CatalogueSectorId) {
 export function climatePlanWebsiteKpiPlaceFromContent(
   content: ClimatePlanContent,
 ): ClimatePlanWebsiteKpiPlace {
+  const clarityTransitions = content.clarityTransitions ?? [];
+  // Per-shift scores always come with their shifts; a score without them is
+  // from the older per-action method, so it is not shown.
+  const hasShiftScore = clarityTransitions.length > 0;
   return {
     ...content,
     catalogueMeasures: content.catalogueMeasures ?? [],
-    // Older API payloads predate these fields.
-    clarityTransitions: content.clarityTransitions ?? [],
+    planActionDetail: hasShiftScore ? content.planActionDetail : null,
+    slotPoints: hasShiftScore
+      ? content.slotPoints
+      : { who: null, what: null, when: null, how: null },
+    clarityTransitions,
     climateTargets: content.climateTargets ?? null,
     sectorRows: content.sectorRows.map((row) => ({
       ...row,

@@ -191,6 +191,17 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("hides a legacy per-action score that comes without shifts", () => {
+    render(
+      <MemoryRouter>
+        <ClimatePlanWebsiteKpisSection
+          content={{ ...UMEA_CONTENT, clarityTransitions: [] }}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText("85")).not.toBeInTheDocument();
+  });
+
   it("shows targets and the action count above the KPI panels", () => {
     const { container } = render(
       <MemoryRouter>
