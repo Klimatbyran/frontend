@@ -44,7 +44,7 @@ export function EmissionsVsActionsChart({
       </p>
 
       <div
-        role="img"
+        role="group"
         aria-label={t(`${KPI_BASE}.chartAria`)}
         className="space-y-2"
       >
@@ -83,12 +83,14 @@ export function EmissionsVsActionsChart({
                   {pct(row.emissionShare)}%
                 </span>
                 <div
+                  aria-hidden
                   className="h-3 rounded-l-sm bg-grey/50"
                   style={{ width: `${(row.emissionShare / scaleMax) * 85}%` }}
                 />
               </div>
               <div className="flex items-center gap-2 pl-2">
                 <div
+                  aria-hidden
                   className="h-3 rounded-r-sm bg-blue-3/80"
                   style={{ width: `${(row.actionShare / scaleMax) * 85}%` }}
                 />
