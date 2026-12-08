@@ -293,12 +293,26 @@ describe("ClimatePlanView", () => {
     });
 
     const yearStep = CORE_STEPS.findIndex(
-      (step) => step.id === "net-zero-year",
+      (step) => step.id === "net-zero-target",
     );
     for (let index = 1; index < yearStep; index += 1) {
       fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     }
-    expect(screen.getAllByText("År för nettonoll")).toHaveLength(1);
+    expect(
+      screen.getAllByText(
+        "Långsiktigt mål för nettonoll utsläpp av växthusgaser",
+      ),
+    ).toHaveLength(1);
+    expect(
+      screen.getByText(/^Till exempel: "Senast år 2045 ska Uppsala ha/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Till exempel: "De territoriella utsläppen av växthusgaser inom Uppsala ska ha minskat med minst [X] procent till år 2030 jämfört med basåret [t.ex. 1990/2015]."',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Fylls i av kommunen/)).toBeNull();
+    expect(screen.queryByText(/Delmål på vägen mot nettonoll/)).toBeNull();
     expect(screen.getByText("Del 1 · Utsläppsmål")).toBeInTheDocument();
     expect(screen.queryByText(/Tips/)).toBeNull();
     expect(screen.getByRole("progressbar")).toHaveAttribute(

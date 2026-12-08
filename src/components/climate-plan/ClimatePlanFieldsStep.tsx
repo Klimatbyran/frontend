@@ -1,7 +1,10 @@
 import type { ChangeEvent } from "react";
 import { cn } from "@/lib/utils";
 import type { WizardStep } from "./climatePlanContent";
-import type { ClimatePlanField } from "./climatePlanQuestions";
+import {
+  type ClimatePlanField,
+  withMunicipalityName,
+} from "./climatePlanQuestions";
 import { controlClassName } from "./climatePlanStyles";
 
 function TextQuestion({
@@ -10,19 +13,20 @@ function TextQuestion({
   onChange,
   grow,
   hideLabel,
+  municipalityName,
 }: {
   field: ClimatePlanField;
   value: string;
   onChange: (value: string) => void;
   grow?: boolean;
   hideLabel?: boolean;
+  municipalityName?: string | null;
 }) {
   const shared = {
     id: field.id,
     value,
     onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       onChange(event.target.value),
-    placeholder: value ? undefined : field.placeholder,
     "aria-label": hideLabel ? field.label : undefined,
     className: controlClassName,
   };
@@ -53,7 +57,9 @@ function TextQuestion({
         </div>
       )}
       {!hideLabel && field.hint && (
-        <p className="mt-2 text-sm text-grey">{field.hint}</p>
+        <p className="mt-2 text-sm text-grey">
+          {withMunicipalityName(field.hint, municipalityName)}
+        </p>
       )}
     </div>
   );
@@ -63,10 +69,12 @@ export function FieldsStep({
   step,
   answers,
   onAnswer,
+  municipalityName,
 }: {
   step: WizardStep;
   answers: Record<string, string>;
   onAnswer: (id: string, value: string) => void;
+  municipalityName?: string | null;
 }) {
   const inputsOnly = step.fields.every((field) => field.kind === "input");
   const single = step.fields.length === 1;
@@ -95,6 +103,7 @@ export function FieldsStep({
           value={answers[field.id] ?? ""}
           onChange={(value) => onAnswer(field.id, value)}
           hideLabel={single}
+          municipalityName={municipalityName}
         />
       ))}
     </div>

@@ -184,6 +184,7 @@ export function ClimatePlanView() {
                 step={step}
                 answers={wizard.answers}
                 onAnswer={wizard.setAnswer}
+                municipalityName={wizard.selectedName}
               />
             )}
             {step.kind === "sections" && (
