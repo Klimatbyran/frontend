@@ -1365,6 +1365,7 @@
         "when": "När",
         "how": "Hur"
       },
+      "slotMissing": "saknas",
       "actionDetailTitle": "Klimatplantydlighet",
       "actionDetailQuestion": "Hur precist beskriver planen sina aktivitetsförskjutningar?",
       "actionDetailCaveat": "För varje förskjutning planen siktar på — som bil → cykel — bedömer vi den mest precisa åtgärden på vem / vad / när / hur. Det mäter formulering, inte ambition eller förväntade utsläppsminskningar.",

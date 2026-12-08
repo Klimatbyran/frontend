@@ -1318,6 +1318,7 @@
         "when": "When",
         "how": "How"
       },
+      "slotMissing": "missing",
       "actionDetailTitle": "Climate Plan Clarity",
       "actionDetailQuestion": "How specifically does the plan describe its activity shifts?",
       "actionDetailCaveat": "For each shift the plan aims for — like car → cycling — we score its most specific action on who / what / when / how. This measures wording, not ambition or expected emissions cuts.",

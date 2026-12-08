@@ -62,6 +62,12 @@ export function ClarityTransitionList({
                   )}
                 >
                   {t(`${KPI_BASE}.slots.${slot}`)}
+                  {item.slots[slot] ? null : (
+                    <span className="sr-only">
+                      {" "}
+                      ({t(`${KPI_BASE}.slotMissing`)})
+                    </span>
+                  )}
                 </span>
               ))}
               {item.measureCount > 1 ? (
