@@ -54,7 +54,7 @@ const MUNICIPALITY_KPI_ICONS: Record<string, React.ReactNode> = {
   electricVehiclePerChargePoints: <Zap className="w-4 h-4" />,
   bicycleMetrePerCapita: <ArrowUpCircle className="w-4 h-4" />,
   planActionDetail: <ListChecks className="w-4 h-4" />,
-  biggestSourceFit: <Crosshair className="w-4 h-4" />,
+  emissionsCoverage: <Crosshair className="w-4 h-4" />,
   actionsFound: <ClipboardList className="w-4 h-4" />,
 };
 

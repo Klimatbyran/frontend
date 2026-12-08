@@ -11,16 +11,21 @@ const pct = (share: number) => Math.round(share * 100);
 
 /**
  * Diverging bars around a centre line: share of local emissions to the left,
- * share of the plan's actions to the right, largest source highlighted.
+ * share of the plan's actions to the right, sectors covered by specific
+ * shifts highlighted.
  */
 export function EmissionsVsActionsChart({
   rows: sectorRows,
+  coverage,
 }: {
   rows: ClimatePlanSectorRow[];
+  coverage: number | null;
 }) {
   const { t } = useTranslation();
   const rows = emissionsVsActionsRows(sectorRows);
-  const largest = rows.find((row) => row.isLargestSource);
+  const coveredLabels = rows
+    .filter((row) => row.covered)
+    .map((row) => t(row.labelKey));
   const hasActions = rows.some((row) => row.measureCount > 0);
   const scaleMax = Math.max(
     0.0001,
@@ -33,15 +38,20 @@ export function EmissionsVsActionsChart({
 
   return (
     <div className="space-y-4">
-      <p className="text-sm leading-relaxed text-white">
-        {largest && hasActions
-          ? t(`${KPI_BASE}.chartTakeaway`, {
-              sector: t(largest.labelKey),
-              emissionShare: pct(largest.emissionShare),
-              actionShare: pct(largest.actionShare),
-            })
-          : t(`${KPI_BASE}.chartTakeawayNoActions`)}
-      </p>
+      {!hasActions ? (
+        <p className="text-sm leading-relaxed text-white">
+          {t(`${KPI_BASE}.chartTakeawayNoActions`)}
+        </p>
+      ) : coverage != null ? (
+        <p className="text-sm leading-relaxed text-white">
+          {coveredLabels.length > 0
+            ? t(`${KPI_BASE}.chartTakeaway`, {
+                coverage: pct(coverage),
+                sectors: coveredLabels.join(", "),
+              })
+            : t(`${KPI_BASE}.chartTakeawayNoneCovered`)}
+        </p>
+      ) : null}
 
       <div
         role="group"
@@ -62,18 +72,23 @@ export function EmissionsVsActionsChart({
             key={row.sectorId}
             className={cn(
               "rounded-md px-2 py-1.5",
-              row.isLargestSource && "bg-black-1/70",
+              row.covered && "bg-black-1/70",
             )}
           >
-            <div className="mb-1 flex items-center justify-center gap-2 text-xs">
-              <span
-                className={row.isLargestSource ? "text-white" : "text-grey"}
-              >
+            <div className="mb-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-xs">
+              <span className={row.covered ? "text-white" : "text-grey"}>
                 {t(row.labelKey)}
               </span>
-              {row.isLargestSource ? (
-                <span className="rounded-full border border-orange-2/40 px-1.5 py-px text-[10px] uppercase tracking-wide text-orange-2">
-                  {t(`${KPI_BASE}.largestSourceBadge`)}
+              {row.covered ? (
+                <span className="rounded-full border border-blue-3/40 px-1.5 py-px text-[10px] uppercase tracking-wide text-blue-3">
+                  {t(`${KPI_BASE}.coveredBadge`)}
+                </span>
+              ) : null}
+              {row.specificShiftCount ? (
+                <span className="text-[11px] text-grey">
+                  {t(`${KPI_BASE}.specificShifts`, {
+                    count: row.specificShiftCount,
+                  })}
                 </span>
               ) : null}
             </div>

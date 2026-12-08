@@ -29,7 +29,7 @@ export function useMunicipalityKPIs(options?: { enabled?: boolean }) {
       return municipalitiesKPI.map(
         ({
           planActionDetail,
-          biggestSourceFit,
+          emissionsCoverage,
           actionsFound,
           ...municipality
         }) => municipality,
