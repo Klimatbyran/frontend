@@ -278,15 +278,18 @@ describe("ClimatePlanView", () => {
 
     const heading = screen.getByRole("heading", { level: 2 });
     expect(heading).not.toHaveFocus();
-    const scrollArea = heading.closest(".overflow-y-auto") as HTMLElement;
-    scrollArea.scrollTop = 400;
+    expect(heading.closest(".overflow-y-auto")).toBeNull();
+    const scrollTo = vi
+      .spyOn(window, "scrollTo")
+      .mockImplementation(() => {});
 
     fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
       "2",
     );
-    expect(scrollArea.scrollTop).toBe(0);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0 });
+    scrollTo.mockRestore();
     expect(screen.getByRole("heading", { level: 2 })).toHaveFocus();
     expect(screen.getByRole("progressbar").firstElementChild).toHaveStyle({
       transform: `scaleX(${2 / CORE_STEPS.length})`,
