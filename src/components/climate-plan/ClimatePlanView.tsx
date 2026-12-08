@@ -132,7 +132,6 @@ export function ClimatePlanView() {
   const isLast = stepIndex === steps.length - 1;
   const centerStep = step.kind === "municipality" || step.kind === "download";
   const canContinue = !isFirst || wizard.selectedName != null;
-  const scrollRef = useRef<HTMLDivElement>(null);
   const shownStepId = useRef(step.id);
 
   // The footer and "Lägg till eller ta bort åtgärder" buttons can unmount on
@@ -141,22 +140,21 @@ export function ClimatePlanView() {
   useLayoutEffect(() => {
     if (shownStepId.current === step.id) return;
     shownStepId.current = step.id;
-    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    window.scrollTo({ top: 0 });
     document.getElementById(STEP_HEADING_ID)?.focus({ preventScroll: true });
   }, [step.id]);
 
+  // A min height, not a fixed one: long steps such as Nuläge grow the page
+  // instead of clipping inside a nested scroll area.
   return (
-    <div className="mx-auto flex h-[calc(100dvh-9rem)] min-h-[32rem] w-full max-w-[960px] flex-col">
+    <div className="mx-auto flex min-h-[max(32rem,calc(100dvh-9rem))] w-full max-w-[960px] flex-col">
       <FillProgress
         step={stepIndex}
         steps={steps.length}
         scale={climatePlanWizardProgress(steps, stepIndex)}
       />
 
-      <div
-        ref={scrollRef}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto py-6"
-      >
+      <div className="flex flex-1 flex-col py-6">
         {/* my-auto, not justify-center: centred content taller than the
             container would overflow upwards, out of scroll reach. */}
         <div
