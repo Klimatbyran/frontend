@@ -1,4 +1,9 @@
-import type { ClimatePlanContent, ClimatePlanWebsiteKpiPlace } from "./types";
+import type {
+  ClimatePlanContent,
+  ClimatePlanSectorRow,
+  ClimatePlanWebsiteKpiPlace,
+  EmissionsVsActionsRow,
+} from "./types";
 
 export type CatalogueSectorId =
   ClimatePlanContent["catalogueMeasures"][number]["sectors"][number];
@@ -36,11 +41,38 @@ export function climatePlanWebsiteKpiPlaceFromContent(
   return {
     ...content,
     catalogueMeasures: content.catalogueMeasures ?? [],
+    // Older API payloads predate these fields.
+    clarityTransitions: content.clarityTransitions ?? [],
+    climateTargets: content.climateTargets ?? null,
     sectorRows: content.sectorRows.map((row) => ({
       ...row,
       labelKey: climatePlanSectorLabelKey(row.sectorId),
     })),
   };
+}
+
+/**
+ * Sectors ordered by emission share, each with its share of the plan's
+ * sector-tagged actions. An action tagged to two sectors counts in both, so
+ * action shares are of sector tags, not of unique actions. Sectors with no
+ * emissions and no actions are dropped.
+ */
+export function emissionsVsActionsRows(
+  sectorRows: ClimatePlanSectorRow[],
+): EmissionsVsActionsRow[] {
+  const taggedActions = sectorRows.reduce(
+    (sum, row) => sum + row.measureCount,
+    0,
+  );
+  const largestShare = Math.max(0, ...sectorRows.map((r) => r.emissionShare));
+  return sectorRows
+    .filter((row) => row.emissionShare > 0 || row.measureCount > 0)
+    .map((row) => ({
+      ...row,
+      actionShare: taggedActions > 0 ? row.measureCount / taggedActions : 0,
+      isLargestSource: largestShare > 0 && row.emissionShare === largestShare,
+    }))
+    .sort((a, b) => b.emissionShare - a.emissionShare);
 }
 
 /** Group catalogue cards by primary sector (Validate `groupMeasuresBySector`). */

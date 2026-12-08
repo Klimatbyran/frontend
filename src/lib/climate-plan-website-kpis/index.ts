@@ -1,34 +1,20 @@
 export type {
+  ClimatePlanClarityTransition,
   ClimatePlanContent,
   ClimatePlanSectorId,
   ClimatePlanSectorRow,
   ClimatePlanWebsiteKpiOverview,
+  ClimatePlanTargets,
   ClimatePlanWebsiteKpiPlace,
+  EmissionsVsActionsRow,
   FocusMatchVerdict,
 } from "./types";
 export {
   climatePlanSectorLabelKey,
   climatePlanWebsiteKpiPlaceFromContent,
+  emissionsVsActionsRows,
   groupCatalogueMeasuresBySector,
   slotFilled,
 } from "./content";
 export type { CatalogueSectorId, ClimatePlanCatalogueMeasure } from "./content";
 export { climatePlanWebsiteKpiOverview } from "./rollup";
-export {
-  VOLUME_AXIS_FULL_AT,
-  buildStrengthTriangleModel,
-  focusMatchMapValue,
-  guideRingPoints,
-  labelLines,
-  normalizeActionDetailStrength,
-  normalizeActionsFoundStrength,
-  normalizeBiggestSourceStrength,
-  strengthPolygonPoints,
-  TRIANGLE_CENTER,
-  TRIANGLE_VERTICES,
-} from "./strengthTriangle";
-export type {
-  StrengthTriangleAxis,
-  StrengthTriangleAxisId,
-  StrengthTriangleModel,
-} from "./strengthTriangle";
