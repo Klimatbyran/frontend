@@ -62,11 +62,12 @@ export function climatePlanWebsiteKpiPlaceFromContent(
  * Sectors ordered by emission share, each with its share of the plan's
  * sector-tagged actions. An action tagged to two sectors counts in both, so
  * action shares are of sector tags, not of unique actions. Sectors with no
- * emissions and no actions are dropped.
+ * emissions and no actions are dropped; no rows without emissions data.
  */
 export function emissionsVsActionsRows(
   sectorRows: ClimatePlanSectorRow[],
 ): EmissionsVsActionsRow[] {
+  if (!sectorRows.some((row) => row.emissionShare > 0)) return [];
   const taggedActions = sectorRows.reduce(
     (sum, row) => sum + row.measureCount,
     0,

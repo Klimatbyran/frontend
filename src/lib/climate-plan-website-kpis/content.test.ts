@@ -35,4 +35,10 @@ describe("emissionsVsActionsRows", () => {
     const rows = emissionsVsActionsRows([row("transport", 1, 0)]);
     expect(rows[0]).toMatchObject({ actionShare: 0, isLargestSource: true });
   });
+
+  it("returns no rows without emissions data", () => {
+    expect(
+      emissionsVsActionsRows([row("transport", 0, 3), row("energy", 0, 1)]),
+    ).toEqual([]);
+  });
 });
