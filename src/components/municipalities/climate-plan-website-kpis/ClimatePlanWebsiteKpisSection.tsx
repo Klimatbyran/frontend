@@ -127,7 +127,7 @@ function SlotBars({ place }: { place: ClimatePlanWebsiteKpiPlace }) {
 
 function ReadingGuide() {
   const { t } = useTranslation();
-  const points = ["actionDetail", "biggestSource", "actionsFound"] as const;
+  const points = ["biggestSource", "actionDetail", "actionsFound"] as const;
   return (
     <section className="space-y-3 rounded-level-2 bg-black-2 px-4 py-4 sm:px-5 md:px-7">
       <div>
@@ -276,12 +276,14 @@ export function ClimatePlanWebsiteKpisSection({
             </p>
           </div>
           <Meter score={place.planActionDetail} />
-          <p className="text-xs text-grey">
-            {t(
-              "municipalityDetailPage.climatePlanWebsiteKpis.transitionsSummary",
-              { count: place.clarityTransitions.length },
-            )}
-          </p>
+          {place.clarityTransitions.length > 0 ? (
+            <p className="text-xs text-grey">
+              {t(
+                "municipalityDetailPage.climatePlanWebsiteKpis.transitionsSummary",
+                { count: place.clarityTransitions.length },
+              )}
+            </p>
+          ) : null}
           <SlotBars place={place} />
           <ClarityTransitionList transitions={place.clarityTransitions} />
           <KpiLearnMore

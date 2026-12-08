@@ -997,7 +997,7 @@
           "Whether actions will cut emissions enough, or at all.",
           "Whether more actions are better."
         ],
-        "readingTitle": "How to read the three views together",
+        "readingTitle": "How to read these figures together",
         "readingLead": "Targets say where the municipality wants to get to; the other figures describe the actions meant to get it there. Prefer fewer, well-specified actions aimed at the biggest source over many vague lines that miss it.",
         "readingPoints": [
           {
@@ -1022,7 +1022,7 @@
         "steps": [
           {
             "title": "1. Group actions by activity shift",
-            "body": "Each action is linked to the shifts it aims for, written as from → to (e.g. car → cycling, car → walking, oil → district heating). Every distinct from → to pair is its own group; an action can belong to several."
+            "body": "Each action is linked to the shifts it aims for, written as from → to (e.g. car → cycling, car → walking, oil → district heating). Every distinct from → to pair is its own group; an action can belong to several. Actions that do not name both a from and a to are left out."
           },
           {
             "title": "2. Check who / what / when / how",
@@ -1034,7 +1034,7 @@
           },
           {
             "title": "4. Keep the most specific action per shift",
-            "body": "Within each group, the highest-scoring action represents that shift. The municipal score is the average across shifts, so a plan is not rewarded or penalised for repeating the same idea."
+            "body": "Within each group, the highest-scoring action represents that shift. The municipal score is the average across shifts, so a plan is not rewarded or penalised for repeating the same idea. On a tie, the action that comes first in the plan is kept. The who / what / when / how bars show the average over these best actions."
           }
         ],
         "caveatsTitle": "Caveats",
@@ -1043,6 +1043,7 @@
           "Who / what / when / how are model summaries, not verbatim quotes.",
           "Clear wording ≠ effective action; vague wording ≠ unambitious plan.",
           "Actions that do not name a from → to shift are not part of the clarity score.",
+          "Shift names come from the extraction, so near-synonyms (e.g. car and private car) can count as two shifts.",
           "Action count is volume, not quality.",
           "Not all 290 municipalities have an analysed plan yet."
         ]
@@ -1318,13 +1319,12 @@
         "when": "When",
         "how": "How"
       },
-      "slotMissing": "missing",
       "actionDetailTitle": "Climate Plan Clarity",
       "actionDetailQuestion": "How specifically does the plan describe its activity shifts?",
       "actionDetailCaveat": "For each shift the plan aims for — like car → cycling — we score its most specific action on who / what / when / how. This measures wording, not ambition or expected emissions cuts.",
       "actionDetailLearnMore": "How Climate Plan Clarity is scored",
       "actionDetailLearnMoreBody1": "We group the plan’s actions by activity shift (from → to, e.g. car → cycling or oil → district heating) and keep the most specific action in each group. The score is the average of those best actions, so repeating vague actions neither raises nor lowers it.",
-      "actionDetailLearnMoreBody2": "Each action is checked for who is targeted or responsible, what will be done, when and how. What weighs most; if what is missing, the action scores 0. The bars show how much each part adds to the score on average.",
+      "actionDetailLearnMoreBody2": "Each action is checked for who is targeted or responsible, what will be done, when and how. What weighs most; if what is missing, the action scores 0. The bars show how much each part adds to the score, averaged over the best action per shift.",
       "actionDetailLearnMoreBody3": "Actions that do not name a shift (from → to) are listed in the plan details but not scored here.",
       "biggestSourceTitle": "Largest-source focus",
       "biggestSourceQuestion": "Do the plan’s actions go where the emissions are?",
@@ -1370,7 +1370,7 @@
       "chartEmissionsSide": "Share of emissions",
       "chartActionsSide": "Share of plan actions",
       "largestSourceBadge": "Largest source",
-      "chartTakeaway": "{{sector}} causes {{emissionShare}}% of local emissions and gets {{actionShare}}% of the plan’s actions.",
+      "chartTakeaway": "{{sector}} causes {{emissionShare}}% of local emissions and gets {{actionShare}}% of the plan’s sector-linked actions.",
       "chartTakeawayNoActions": "None of the plan’s actions could be linked to an emission sector yet.",
       "chartFootnote": "Emissions share = share of local emissions that map to these sectors. Action share = actions linked to a sector ÷ all sector links. An action linked to two sectors counts in both.",
       "chartAria": "Diverging bar chart: each sector’s share of local emissions on the left and share of the plan’s actions on the right",

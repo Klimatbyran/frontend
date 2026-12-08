@@ -1044,7 +1044,7 @@
           "Om åtgärderna minskar utsläppen tillräckligt, eller alls.",
           "Om fler åtgärder är bättre."
         ],
-        "readingTitle": "Så läser du de tre vyerna tillsammans",
+        "readingTitle": "Så läser du siffrorna tillsammans",
         "readingLead": "Målen visar vart kommunen vill nå; de andra siffrorna beskriver åtgärderna som ska ta den dit. Föredra färre, väl specificerade åtgärder mot den största källan framför många vaga som missar den.",
         "readingPoints": [
           {
@@ -1069,7 +1069,7 @@
         "steps": [
           {
             "title": "1. Gruppera åtgärder efter aktivitetsförskjutning",
-            "body": "Varje åtgärd kopplas till de förskjutningar den siktar på, skrivna som från → till (t.ex. bil → cykel, bil → gång, olja → fjärrvärme). Varje unikt från → till-par är en egen grupp; en åtgärd kan ingå i flera."
+            "body": "Varje åtgärd kopplas till de förskjutningar den siktar på, skrivna som från → till (t.ex. bil → cykel, bil → gång, olja → fjärrvärme). Varje unikt från → till-par är en egen grupp; en åtgärd kan ingå i flera. Åtgärder som inte anger både från och till räknas inte."
           },
           {
             "title": "2. Kontrollera vem / vad / när / hur",
@@ -1081,7 +1081,7 @@
           },
           {
             "title": "4. Behåll den mest precisa åtgärden per förskjutning",
-            "body": "I varje grupp representerar den högst poängsatta åtgärden förskjutningen. Kommunens poäng är snittet över förskjutningarna, så en plan belönas eller straffas inte för att upprepa samma idé."
+            "body": "I varje grupp representerar den högst poängsatta åtgärden förskjutningen. Kommunens poäng är snittet över förskjutningarna, så en plan belönas eller straffas inte för att upprepa samma idé. Vid lika poäng behålls den åtgärd som kommer först i planen. Staplarna för vem / vad / när / hur visar snittet över dessa bästa åtgärder."
           }
         ],
         "caveatsTitle": "Förbehåll",
@@ -1090,6 +1090,7 @@
           "Vem / vad / när / hur är modellsammanfattningar, inte ordagranna citat.",
           "Tydlig formulering ≠ effektiv åtgärd; vag formulering ≠ oambitiös plan.",
           "Åtgärder som inte anger en från → till-förskjutning ingår inte i tydlighetspoängen.",
+          "Förskjutningarnas namn kommer från extraktionen, så nära synonymer (t.ex. bil och privatbil) kan räknas som två förskjutningar.",
           "Antal åtgärder är volym, inte kvalitet.",
           "Alla 290 kommuner har inte en analyserad plan än."
         ]
@@ -1365,13 +1366,12 @@
         "when": "När",
         "how": "Hur"
       },
-      "slotMissing": "saknas",
       "actionDetailTitle": "Klimatplantydlighet",
       "actionDetailQuestion": "Hur precist beskriver planen sina aktivitetsförskjutningar?",
       "actionDetailCaveat": "För varje förskjutning planen siktar på — som bil → cykel — bedömer vi den mest precisa åtgärden på vem / vad / när / hur. Det mäter formulering, inte ambition eller förväntade utsläppsminskningar.",
       "actionDetailLearnMore": "Så beräknas klimatplantydlighet",
       "actionDetailLearnMoreBody1": "Vi grupperar planens åtgärder efter aktivitetsförskjutning (från → till, t.ex. bil → cykel eller olja → fjärrvärme) och behåller den mest precisa åtgärden i varje grupp. Poängen är snittet av de bästa åtgärderna, så upprepade vaga åtgärder varken höjer eller sänker den.",
-      "actionDetailLearnMoreBody2": "Varje åtgärd kontrolleras för vem som berörs eller ansvarar, vad som ska göras, när och hur. Vad väger tyngst; saknas vad får åtgärden 0. Staplarna visar hur mycket varje del bidrar till poängen i snitt.",
+      "actionDetailLearnMoreBody2": "Varje åtgärd kontrolleras för vem som berörs eller ansvarar, vad som ska göras, när och hur. Vad väger tyngst; saknas vad får åtgärden 0. Staplarna visar hur mycket varje del bidrar till poängen, i snitt över den bästa åtgärden per förskjutning.",
       "actionDetailLearnMoreBody3": "Åtgärder som inte anger en förskjutning (från → till) visas i plandetaljerna men poängsätts inte här.",
       "biggestSourceTitle": "Största källan",
       "biggestSourceQuestion": "Går planens åtgärder dit utsläppen finns?",
@@ -1417,7 +1417,7 @@
       "chartEmissionsSide": "Andel av utsläppen",
       "chartActionsSide": "Andel av planens åtgärder",
       "largestSourceBadge": "Största källan",
-      "chartTakeaway": "{{sector}} står för {{emissionShare}} % av de lokala utsläppen och får {{actionShare}} % av planens åtgärder.",
+      "chartTakeaway": "{{sector}} står för {{emissionShare}} % av de lokala utsläppen och får {{actionShare}} % av planens sektorkopplade åtgärder.",
       "chartTakeawayNoActions": "Inga av planens åtgärder har kunnat kopplas till en utsläppssektor än.",
       "chartFootnote": "Andel utsläpp = andel av de lokala utsläppen som kan kopplas till dessa sektorer. Andel åtgärder = åtgärder kopplade till en sektor ÷ alla sektorkopplingar. En åtgärd kopplad till två sektorer räknas i båda.",
       "chartAria": "Divergerande stapeldiagram: varje sektors andel av de lokala utsläppen till vänster och andel av planens åtgärder till höger",
