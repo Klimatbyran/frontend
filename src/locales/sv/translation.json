@@ -1069,7 +1069,7 @@
         "coverageSteps": [
           {
             "title": "1. Gruppera lokala utsläpp i sex sektorer",
-            "body": "Vi använder SMHI:s territoriella utsläpp för senaste året och grupperar dem i transporter, industri, jordbruk och markanvändning, byggnader, energi och avfall. Utrikes flyg och sjöfart räknas inte eftersom kommuner inte kan styra dem. Arbetsmaskiner och produktanvändning räknas inte eftersom de inte säkert kan kopplas till en av de sex sektorerna; tillsammans är de oftast omkring 12 % av en kommuns utsläpp."
+            "body": "Vi använder SMHI:s territoriella utsläpp för senaste året och grupperar dem i transporter, industri, jordbruk och markanvändning, byggnader, energi och avfall. Utrikes flyg och sjöfart räknas inte eftersom kommuner inte kan styra dem. Arbetsmaskiner och produktanvändning räknas inte eftersom de inte säkert kan kopplas till en av de sex sektorerna; tillsammans är de oftast omkring 12 % av en kommuns utsläpp. Diagrammet på varje kommunsida visar hur mycket som lämnas utanför där."
           },
           {
             "title": "2. Hitta precisa förskjutningar i varje sektor",
@@ -1429,7 +1429,7 @@
       "coverageNotAssessable": "Otillräcklig data",
       "coverageLearnMore": "Så beräknas utsläppstäckningen",
       "coverageLearnMoreBody1": "En sektor räknas som täckt när planen har minst 2 olika aktivitetsförskjutningar i den (från → till, t.ex. bil → cykel) där minst en åtgärd säger vad som faktiskt ska göras. Siffran är andelen av de lokala utsläppen som finns i täckta sektorer.",
-      "coverageLearnMoreBody2": "Utsläppen är SMHI:s territoriella utsläpp för senaste året, grupperade i sex sektorer. Utrikes flyg och sjöfart, arbetsmaskiner och produktanvändning räknas inte, eftersom de inte kan styras lokalt eller säkert kopplas till en sektor.",
+      "coverageLearnMoreBody2": "Utsläppen är SMHI:s territoriella utsläpp för senaste året, grupperade i sex sektorer. Utrikes flyg och sjöfart, arbetsmaskiner och produktanvändning räknas inte, eftersom de inte kan styras lokalt eller säkert kopplas till en sektor. Diagrammet ovan visar hur mycket som lämnas utanför för den här kommunen.",
       "coverageLearnMoreBody3": "Täckningen visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen. Industrin ingår, trots att stora anläggningar ofta styrs mer av EU:s utsläppshandel än av kommunen.",
       "actionsFoundTitle": "Klimatplansåtgärder",
       "sectors": {
