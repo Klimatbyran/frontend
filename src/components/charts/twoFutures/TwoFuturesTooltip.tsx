@@ -26,6 +26,17 @@ function isAnchorEstimate(entry: TooltipRow, payload: TooltipRow[]) {
   );
 }
 
+function shouldShowFutureEntry(entry: TooltipRow, payload: TooltipRow[]) {
+  if (entry.dataKey === "history" || entry.dataKey === "historyEstimated")
+    return true;
+
+  return !payload.some(
+    (other) =>
+      (other.dataKey === "history" || other.dataKey === "historyEstimated") &&
+      other.value != null,
+  );
+}
+
 export function TwoFuturesTooltip({
   active,
   payload,
@@ -46,7 +57,8 @@ export function TwoFuturesTooltip({
         entry.value != null &&
         entry.dataKey !== "parisBase" &&
         entry.dataKey !== "gap" &&
-        !isAnchorEstimate(entry, payload),
+        !isAnchorEstimate(entry, payload) &&
+        shouldShowFutureEntry(entry, payload),
     )
     .map((entry) => ({
       ...entry,
