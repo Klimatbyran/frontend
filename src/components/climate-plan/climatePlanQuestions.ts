@@ -10,7 +10,6 @@ export type ClimatePlanField = {
   tip?: string;
   kind: "input" | "textarea";
   unit?: string;
-  placeholder?: string;
   /** Only shown, and exported, when the user picks it as a tillval. */
   optional?: boolean;
   /** What a municipality wrote here. Used when the field is its own step. */
@@ -70,7 +69,6 @@ const emptyInput = (
   kind: "input",
   unit,
   hint,
-  placeholder: "Fylls i av kommunen",
 });
 
 const textArea = (
@@ -84,8 +82,19 @@ const textArea = (
   kind: "textarea",
   hint,
   example,
-  placeholder: "Fylls i av kommunen",
 });
+
+const MUNICIPALITY_NAME_TOKEN = "[Kommunnamn]";
+
+/** Fills in the picked municipality where a hint says [Kommunnamn]. */
+export function withMunicipalityName(
+  text: string,
+  municipalityName: string | null | undefined,
+): string {
+  return municipalityName
+    ? text.split(MUNICIPALITY_NAME_TOKEN).join(municipalityName)
+    : text;
+}
 
 export const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
   {
@@ -107,11 +116,16 @@ export const CLIMATE_PLAN_PARTS: ClimatePlanPart[] = [
         example: PLACEHOLDER_EXAMPLE,
         singleStep: true,
         fields: [
-          {
-            ...emptyInput("net-zero-year", "År för nettonoll"),
-            placeholder: "till exempel 2030",
-          },
-          textArea("milestones", "Etappmål", "Delmål på vägen mot nettonoll."),
+          textArea(
+            "net-zero-target",
+            "Långsiktigt mål för nettonoll utsläpp av växthusgaser",
+            'Till exempel: "Senast år 2045 ska [Kommunnamn] ha nettonollutsläpp av växthusgaser. Det innebär att de territoriella utsläppen ska minska med minst 85 procent jämfört med år 1990. Kvarvarande, svårreducerade utsläpp ska balanseras genom kompletterande åtgärder. Utvecklingen ska följa en utsläppsbudget i linje med Parisavtalets 1,5-gradersmål."',
+          ),
+          textArea(
+            "milestones",
+            "Etappmål",
+            'Till exempel: "De territoriella utsläppen av växthusgaser inom [Kommunnamn] ska ha minskat med minst [X] procent till år 2030 jämfört med basåret [t.ex. 1990/2015]."',
+          ),
         ],
       },
     ],

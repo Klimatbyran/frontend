@@ -278,27 +278,42 @@ describe("ClimatePlanView", () => {
 
     const heading = screen.getByRole("heading", { level: 2 });
     expect(heading).not.toHaveFocus();
-    const scrollArea = heading.closest(".overflow-y-auto") as HTMLElement;
-    scrollArea.scrollTop = 400;
+    expect(heading.closest(".overflow-y-auto")).toBeNull();
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 
     fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
       "2",
     );
-    expect(scrollArea.scrollTop).toBe(0);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0 });
+    scrollTo.mockRestore();
     expect(screen.getByRole("heading", { level: 2 })).toHaveFocus();
     expect(screen.getByRole("progressbar").firstElementChild).toHaveStyle({
       transform: `scaleX(${2 / CORE_STEPS.length})`,
     });
 
     const yearStep = CORE_STEPS.findIndex(
-      (step) => step.id === "net-zero-year",
+      (step) => step.id === "net-zero-target",
     );
     for (let index = 1; index < yearStep; index += 1) {
       fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
     }
-    expect(screen.getAllByText("År för nettonoll")).toHaveLength(1);
+    expect(
+      screen.getAllByText(
+        "Långsiktigt mål för nettonoll utsläpp av växthusgaser",
+      ),
+    ).toHaveLength(1);
+    expect(
+      screen.getByText(/^Till exempel: "Senast år 2045 ska Uppsala ha/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Till exempel: "De territoriella utsläppen av växthusgaser inom Uppsala ska ha minskat med minst [X] procent till år 2030 jämfört med basåret [t.ex. 1990/2015]."',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Fylls i av kommunen/)).toBeNull();
+    expect(screen.queryByText(/Delmål på vägen mot nettonoll/)).toBeNull();
     expect(screen.getByText("Del 1 · Utsläppsmål")).toBeInTheDocument();
     expect(screen.queryByText(/Tips/)).toBeNull();
     expect(screen.getByRole("progressbar")).toHaveAttribute(
