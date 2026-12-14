@@ -2002,6 +2002,8 @@ export interface paths {
                                 };
                                 /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (at least one measure for the shift names a concrete what). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
                                 emissionsCoverage: number | null;
+                                /** @description Share (0–1) of the latest year’s territorial emissions (without international transport) in work machinery and product use. These map to none of the six sectors, so they are left out of `emissionsCoverage` and `sectorRows`. null when emissions data is missing. */
+                                uncountedEmissionsShare: number | null;
                                 /**
                                  * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
                                  * @enum {string}
@@ -2167,6 +2169,8 @@ export interface paths {
                                 };
                                 /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (at least one measure for the shift names a concrete what). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
                                 emissionsCoverage: number | null;
+                                /** @description Share (0–1) of the latest year’s territorial emissions (without international transport) in work machinery and product use. These map to none of the six sectors, so they are left out of `emissionsCoverage` and `sectorRows`. null when emissions data is missing. */
+                                uncountedEmissionsShare: number | null;
                                 /**
                                  * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
                                  * @enum {string}
@@ -2429,6 +2433,8 @@ export interface paths {
                                 };
                                 /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (at least one measure for the shift names a concrete what). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
                                 emissionsCoverage: number | null;
+                                /** @description Share (0–1) of the latest year’s territorial emissions (without international transport) in work machinery and product use. These map to none of the six sectors, so they are left out of `emissionsCoverage` and `sectorRows`. null when emissions data is missing. */
+                                uncountedEmissionsShare: number | null;
                                 /**
                                  * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
                                  * @enum {string}
@@ -2646,6 +2652,8 @@ export interface paths {
                                 };
                                 /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (at least one measure for the shift names a concrete what). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
                                 emissionsCoverage: number | null;
+                                /** @description Share (0–1) of the latest year’s territorial emissions (without international transport) in work machinery and product use. These map to none of the six sectors, so they are left out of `emissionsCoverage` and `sectorRows`. null when emissions data is missing. */
+                                uncountedEmissionsShare: number | null;
                                 /**
                                  * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
                                  * @enum {string}

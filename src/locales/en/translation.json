@@ -1439,6 +1439,7 @@
       "chartTakeaway": "Specific actions cover {{coverage}}% of local emissions in these sectors: {{sectors}}.",
       "chartTakeawayNoActions": "None of the plan’s actions could be linked to an emission sector yet.",
       "chartTakeawayNoneCovered": "No sector has 2 or more specific activity shifts yet, so no emissions count as covered.",
+      "chartUncounted": "Not counted: {{percent}}% of local emissions come from work machinery and product use. These don't fit any of the six sectors, so they are left out of the bars and of emissions coverage.",
       "chartFootnote": "Emissions share = share of local emissions that map to these sectors (international transport, work machinery and product use left out). Action share = actions linked to a sector ÷ all sector links; an action linked to two sectors counts in both. Covered = at least 2 specific shifts in the sector.",
       "chartAria": "Diverging bar chart: each sector’s share of local emissions in these sectors on the left and share of the plan’s sector-linked actions on the right",
       "chartNoData": "No sector emissions data for this municipality.",

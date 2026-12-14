@@ -248,6 +248,7 @@ export function ClimatePlanWebsiteKpisSection({
           <EmissionsVsActionsChart
             rows={place.sectorRows}
             coverage={coverage}
+            uncountedShare={place.uncountedEmissionsShare}
           />
           <KpiLearnMore
             summaryKey="municipalityDetailPage.climatePlanWebsiteKpis.coverageLearnMore"

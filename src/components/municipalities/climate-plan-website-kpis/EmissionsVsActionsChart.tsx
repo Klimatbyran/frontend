@@ -12,14 +12,17 @@ const pct = (share: number) => Math.round(share * 100);
 /**
  * Diverging bars around a centre line: share of local emissions to the left,
  * share of the plan's actions to the right, sectors covered by specific
- * shifts highlighted.
+ * shifts highlighted, and how much of local emissions no sector counts.
  */
 export function EmissionsVsActionsChart({
   rows: sectorRows,
   coverage,
+  uncountedShare,
 }: {
   rows: ClimatePlanSectorRow[];
   coverage: number | null;
+  /** Work machinery + product use as a share (0–1) of local emissions. */
+  uncountedShare: number | null;
 }) {
   const { t } = useTranslation();
   const rows = emissionsVsActionsRows(sectorRows);
@@ -127,6 +130,14 @@ export function EmissionsVsActionsChart({
           </div>
         ))}
       </div>
+
+      {uncountedShare != null ? (
+        <p className="border-t border-grey/40 pt-2 text-xs leading-relaxed text-grey">
+          {t(`${KPI_BASE}.chartUncounted`, {
+            percent: pct(uncountedShare),
+          })}
+        </p>
+      ) : null}
 
       <p className="text-xs leading-relaxed text-grey">
         {t(`${KPI_BASE}.chartFootnote`)}

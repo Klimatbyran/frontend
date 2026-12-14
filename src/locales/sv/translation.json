@@ -1486,6 +1486,7 @@
       "chartTakeaway": "Precisa åtgärder täcker {{coverage}} % av de lokala utsläppen i dessa sektorer: {{sectors}}.",
       "chartTakeawayNoActions": "Inga av planens åtgärder har kunnat kopplas till en utsläppssektor än.",
       "chartTakeawayNoneCovered": "Ingen sektor har 2 eller fler precisa aktivitetsförskjutningar än, så inga utsläpp räknas som täckta.",
+      "chartUncounted": "Räknas inte: {{percent}} % av de lokala utsläppen kommer från arbetsmaskiner och produktanvändning. De passar inte in i någon av de sex sektorerna och ingår därför varken i staplarna eller i utsläppstäckningen.",
       "chartFootnote": "Andel utsläpp = andel av de lokala utsläppen som kan kopplas till dessa sektorer (utrikes transporter, arbetsmaskiner och produktanvändning räknas inte). Andel åtgärder = åtgärder kopplade till en sektor ÷ alla sektorkopplingar; en åtgärd kopplad till två sektorer räknas i båda. Täckt = minst 2 precisa förskjutningar i sektorn.",
       "chartAria": "Divergerande stapeldiagram: varje sektors andel av de lokala utsläppen i dessa sektorer till vänster och andel av planens sektorkopplade åtgärder till höger",
       "chartNoData": "Det finns inga sektorsutsläpp för den här kommunen.",

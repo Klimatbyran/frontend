@@ -61,6 +61,7 @@ export function climatePlanWebsiteKpiPlaceFromContent(
         }
       : null,
     emissionsCoverage: content.emissionsCoverage ?? null,
+    uncountedEmissionsShare: content.uncountedEmissionsShare ?? null,
     sectorRows: content.sectorRows.map((row) => ({
       ...row,
       specificShiftCount: row.specificShiftCount ?? null,

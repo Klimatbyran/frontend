@@ -22,6 +22,7 @@ const UMEA_CONTENT: ClimatePlanContent = {
   provisional: false,
   slotPoints: { who: 20, what: 35, when: 13.3, how: 16.7 },
   emissionsCoverage: 0.645,
+  uncountedEmissionsShare: 0.14,
   biggestSourceFit: "match",
   biggestSourceMapValue: 1,
   sectorRows: [
@@ -364,6 +365,9 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     // transport (64.5% of emissions) has 2 specific shifts; energy has 1.
     expect(container.textContent).toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.chartTakeaway:65:municipalityDetailPage.climatePlanWebsiteKpis.sectors.transport",
+    );
+    expect(container.textContent).toContain(
+      "municipalityDetailPage.climatePlanWebsiteKpis.chartUncounted:14",
     );
     expect(container.textContent).toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.transitionsSummary:2",
