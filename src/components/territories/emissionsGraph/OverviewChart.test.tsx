@@ -6,6 +6,7 @@ import type { DataPoint } from "@/types/emissions";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
+  Trans: ({ i18nKey }: { i18nKey: string }) => i18nKey,
 }));
 
 vi.mock("@/components/LanguageProvider", () => ({
@@ -71,5 +72,60 @@ describe("territory OverviewChart", () => {
         node.innerHTML.includes(">AI<"),
       ),
     ).toBe(false);
+  });
+
+  it("marks the plan's 2030 and net-zero targets when the chart reaches them", () => {
+    const longData: DataPoint[] = Array.from(
+      { length: 2050 - 1990 + 1 },
+      (_, index) => {
+        const year = 1990 + index;
+        return {
+          year,
+          total: year <= 2022 ? 1000 - index * 5 : undefined,
+          approximated: undefined,
+          trend: year >= currentYear ? 800 : undefined,
+          carbonLaw: year >= currentYear ? 500 : undefined,
+        };
+      },
+    );
+    render(
+      <OverviewChart
+        projectedData={longData}
+        planTargets={{
+          by2030: {
+            year: 2030,
+            value: 370,
+            reductionPercent: 63,
+            baseYear: 1990,
+          },
+          netZero: { year: 2045, type: "NET_ZERO" },
+        }}
+      />,
+    );
+    expect(
+      screen.getByText("detailPage.graph.planTarget2030"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("detailPage.graph.planTargetNetZero"),
+    ).toBeInTheDocument();
+  });
+
+  it("leaves target markers out when their year is not on the chart", () => {
+    render(
+      <OverviewChart
+        projectedData={projectedData}
+        planTargets={{
+          by2030: {
+            year: 2030,
+            value: 37,
+            reductionPercent: 63,
+            baseYear: 2020,
+          },
+          netZero: { year: 2045, type: "NET_ZERO" },
+        }}
+      />,
+    );
+    expect(screen.queryByText("detailPage.graph.planTarget2030")).toBeNull();
+    expect(screen.queryByText("detailPage.graph.planTargetNetZero")).toBeNull();
   });
 });

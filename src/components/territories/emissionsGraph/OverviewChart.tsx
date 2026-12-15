@@ -77,14 +77,17 @@ export const OverviewChart: FC<OverviewChartProps> = ({
     [filteredRows],
   );
 
+  // The x axis is categorical, so a marker needs its year among the rows.
+  const chartYears = useMemo(
+    () => new Set(filteredRows.map((row) => row.year)),
+    [filteredRows],
+  );
   const target2030 =
-    planTargets?.by2030 && planTargets.by2030.year <= chartEndYear
+    planTargets?.by2030 && chartYears.has(planTargets.by2030.year)
       ? planTargets.by2030
       : null;
   const targetNetZero =
-    planTargets?.netZero &&
-    planTargets.netZero.year > 1990 &&
-    planTargets.netZero.year <= chartEndYear
+    planTargets?.netZero && chartYears.has(planTargets.netZero.year)
       ? planTargets.netZero
       : null;
 
@@ -110,14 +113,18 @@ export const OverviewChart: FC<OverviewChartProps> = ({
       true,
       markers,
     );
-    for (const name of [target2030Label, targetNetZeroLabel]) {
+    const targetItems = [
+      { name: target2030Label, isDashed: false },
+      { name: targetNetZeroLabel, isDashed: true },
+    ];
+    for (const { name, isDashed } of targetItems) {
       if (!name) continue;
       items.push({
         name,
         color: PLAN_TARGET_COLOR,
         isClickable: false,
         isHidden: false,
-        isDashed: false,
+        isDashed,
       });
     }
     return items;
