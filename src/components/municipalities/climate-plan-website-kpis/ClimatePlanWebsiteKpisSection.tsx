@@ -10,51 +10,27 @@ import { LocalizedLink } from "@/components/LocalizedLink";
 import { ClarityTransitionList } from "./ClarityTransitionList";
 import { ClimatePlanTargetsSummary } from "./ClimatePlanTargetsSummary";
 import { EmissionsVsActionsChart } from "./EmissionsVsActionsChart";
+import { KpiExpander } from "./KpiExpander";
 import { PlanActionsBySectorCatalogue } from "./PlanActionsBySectorCatalogue";
 
-function coverageValueClass(coverage: number | null): string {
-  if (coverage == null) return "text-grey";
-  if (coverage >= 0.7) return "text-blue-3";
-  if (coverage >= 0.35) return "text-orange-2";
-  return "text-pink-3";
-}
-
-function Meter({ score }: { score: number | null }) {
-  const pct = score == null ? 0 : Math.min(100, Math.max(0, score));
+function ClarityScore({ score }: { score: number | null }) {
   return (
-    <div className="space-y-2">
-      <div
-        className={cn(
-          "text-4xl font-medium tabular-nums leading-none sm:text-5xl md:text-6xl",
-          score == null
-            ? "text-grey"
-            : score >= 70
-              ? "text-blue-3"
-              : score >= 35
-                ? "text-orange-2"
-                : "text-pink-3",
-        )}
-      >
-        {score == null ? "—" : Math.round(score)}
-        {score != null ? (
-          <span className="text-lg font-normal text-grey sm:text-xl">/100</span>
-        ) : null}
-      </div>
-      <div className="h-2.5 overflow-hidden rounded-full bg-black-1">
-        <div
-          className={cn(
-            "h-full rounded-full",
-            score == null
-              ? "bg-black-1"
-              : score >= 70
-                ? "bg-blue-3/80"
-                : score >= 35
-                  ? "bg-orange-2/80"
-                  : "bg-pink-3/70",
-          )}
-          style={{ width: `${pct}%` }}
-        />
-      </div>
+    <div
+      className={cn(
+        "text-4xl font-medium tabular-nums leading-none sm:text-5xl md:text-6xl",
+        score == null
+          ? "text-grey"
+          : score >= 70
+            ? "text-blue-3"
+            : score >= 35
+              ? "text-orange-2"
+              : "text-pink-3",
+      )}
+    >
+      {score == null ? "—" : Math.round(score)}
+      {score != null ? (
+        <span className="text-lg font-normal text-grey sm:text-xl">/100</span>
+      ) : null}
     </div>
   );
 }
@@ -118,37 +94,40 @@ function ReadingGuide() {
   const { t } = useTranslation();
   const points = ["emissionsCoverage", "actionDetail", "actionsFound"] as const;
   return (
-    <section className="space-y-3 rounded-level-2 bg-black-2 px-4 py-4 sm:px-5 md:px-7">
-      <div>
-        <p className="text-xs uppercase tracking-wide text-grey">
-          {t("municipalityDetailPage.climatePlanWebsiteKpis.guideEyebrow")}
-        </p>
-        <h3 className="mt-0.5 text-base font-medium text-white">
-          {t("municipalityDetailPage.climatePlanWebsiteKpis.guideTitle")}
-        </h3>
-        <p className="mt-1 text-sm leading-relaxed text-grey">
+    <section className="rounded-level-2 bg-black-2 px-4 py-4 sm:px-5 md:px-7">
+      <KpiExpander
+        title={
+          <>
+            {t("municipalityDetailPage.climatePlanWebsiteKpis.guideEyebrow")}
+            <span className="ml-2 normal-case tracking-normal text-white">
+              {t("municipalityDetailPage.climatePlanWebsiteKpis.guideTitle")}
+            </span>
+          </>
+        }
+      >
+        <p className="text-sm leading-relaxed text-grey">
           {t("municipalityDetailPage.climatePlanWebsiteKpis.guideLead")}
         </p>
-      </div>
-      <div className="grid gap-3 md:grid-cols-3">
-        {points.map((point) => (
-          <div
-            key={point}
-            className="rounded-level-2 bg-black-1/60 px-3.5 py-3"
-          >
-            <div className="text-sm font-medium text-white">
-              {t(
-                `municipalityDetailPage.climatePlanWebsiteKpis.guide.${point}.label`,
-              )}
+        <div className="grid gap-3 md:grid-cols-3">
+          {points.map((point) => (
+            <div
+              key={point}
+              className="rounded-level-2 bg-black-1/60 px-3.5 py-3"
+            >
+              <div className="text-sm font-medium text-white">
+                {t(
+                  `municipalityDetailPage.climatePlanWebsiteKpis.guide.${point}.label`,
+                )}
+              </div>
+              <p className="mt-1 text-xs leading-snug text-grey">
+                {t(
+                  `municipalityDetailPage.climatePlanWebsiteKpis.guide.${point}.body`,
+                )}
+              </p>
             </div>
-            <p className="mt-1 text-xs leading-snug text-grey">
-              {t(
-                `municipalityDetailPage.climatePlanWebsiteKpis.guide.${point}.body`,
-              )}
-            </p>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </KpiExpander>
     </section>
   );
 }
@@ -185,7 +164,6 @@ export function ClimatePlanWebsiteKpisSection({
   if (!content) return null;
 
   const place = climatePlanWebsiteKpiPlaceFromContent(content);
-  const coverage = place.emissionsCoverage;
 
   return (
     <div className="space-y-6">
@@ -209,6 +187,8 @@ export function ClimatePlanWebsiteKpisSection({
         ) : null}
       </div>
 
+      <ReadingGuide />
+
       <ClimatePlanTargetsSummary
         targets={place.climateTargets}
         actionsFound={place.actionsFound}
@@ -216,44 +196,18 @@ export function ClimatePlanWebsiteKpisSection({
 
       <div className="grid gap-6 md:grid-cols-2">
         <section className="min-w-0 space-y-4 rounded-level-2 bg-black-2 px-4 py-5 sm:px-5 md:px-7">
-          <div>
-            <h3 className="text-lg font-medium text-white">
-              {t("municipalityDetailPage.climatePlanWebsiteKpis.coverageTitle")}
-            </h3>
-            <p className="mt-1 text-sm text-white">
-              {t(
-                "municipalityDetailPage.climatePlanWebsiteKpis.coverageQuestion",
-              )}
-            </p>
-            <p
-              className={cn(
-                "mt-2 text-2xl font-medium tabular-nums sm:text-3xl",
-                coverageValueClass(coverage),
-              )}
-            >
-              {coverage == null
-                ? t(
-                    "municipalityDetailPage.climatePlanWebsiteKpis.coverageNotAssessable",
-                  )
-                : `${Math.round(coverage * 100)}%`}
-            </p>
-            {coverage != null ? (
-              <p className="mt-1 text-sm text-grey">
-                {t(
-                  "municipalityDetailPage.climatePlanWebsiteKpis.coverageValueLabel",
-                )}
-              </p>
-            ) : null}
-          </div>
+          <h3 className="text-lg font-medium text-white">
+            {t("municipalityDetailPage.climatePlanWebsiteKpis.coverageTitle")}
+          </h3>
           <EmissionsVsActionsChart
             rows={place.sectorRows}
-            coverage={coverage}
             uncountedShare={place.uncountedEmissionsShare}
           />
           <KpiLearnMore
             summaryKey="municipalityDetailPage.climatePlanWebsiteKpis.coverageLearnMore"
             bodyKeys={[
               "municipalityDetailPage.climatePlanWebsiteKpis.coverageLearnMoreBody1",
+              "municipalityDetailPage.climatePlanWebsiteKpis.coverageLearnMoreChart",
               "municipalityDetailPage.climatePlanWebsiteKpis.coverageLearnMoreBody2",
               "municipalityDetailPage.climatePlanWebsiteKpis.coverageLearnMoreBody3",
             ]}
@@ -278,7 +232,7 @@ export function ClimatePlanWebsiteKpisSection({
               )}
             </p>
           </div>
-          <Meter score={place.planActionDetail} />
+          <ClarityScore score={place.planActionDetail} />
           {place.clarityTransitions.length > 0 ? (
             <p className="text-xs text-grey">
               {t(
@@ -287,7 +241,13 @@ export function ClimatePlanWebsiteKpisSection({
               )}
             </p>
           ) : null}
-          <SlotBars place={place} />
+          <KpiExpander
+            title={t(
+              "municipalityDetailPage.climatePlanWebsiteKpis.slotBreakdownTitle",
+            )}
+          >
+            <SlotBars place={place} />
+          </KpiExpander>
           <ClarityTransitionList transitions={place.clarityTransitions} />
           <KpiLearnMore
             summaryKey="municipalityDetailPage.climatePlanWebsiteKpis.actionDetailLearnMore"
@@ -299,8 +259,6 @@ export function ClimatePlanWebsiteKpisSection({
           />
         </section>
       </div>
-
-      <ReadingGuide />
 
       <PlanActionsBySectorCatalogue place={place} />
     </div>

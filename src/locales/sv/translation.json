@@ -1347,7 +1347,10 @@
       "twoFuturesOvershootMild": "År {{year}} ger dagens takt mer utsläpp än Parisbanan.",
       "twoFuturesUndershoot": "År {{year}} ger dagens takt <0>{{factor}}</0> gånger mindre utsläpp än Parisbanan.",
       "twoFuturesUndershootMild": "År {{year}} ger dagens takt mindre utsläpp än Parisbanan.",
-      "twoFuturesAligned": "År {{year}} ligger dagens takt i linje med Parisbanan."
+      "twoFuturesAligned": "År {{year}} ligger dagens takt i linje med Parisbanan.",
+      "planTarget2030": "Planens 2030-mål (−{{percent}} % jämfört med {{baseYear}})",
+      "planTargetNetZero": "Planens nettonollmål ({{year}})",
+      "planTargetClimateNeutral": "Planens mål om klimatneutralitet ({{year}})"
     }
   },
   "municipalitiesOverviewPage": {
@@ -1395,10 +1398,10 @@
       "earlyEstimate": "Tidig uppskattning — alla åtgärder är inte kopplade till klimatteman än",
       "guideEyebrow": "Läsguide",
       "guideTitle": "Så läser du siffrorna tillsammans",
-      "guideLead": "Målen visar vart kommunen vill nå. Utsläppstäckning och klimatplantydlighet visar hur planens åtgärder stödjer det. Några precisa åtgärder i de sektorer som släpper ut mest kan betyda mer än en lång lista med vaga.",
+      "guideLead": "Målen visar vart kommunen vill nå. Utsläppstäckning och tydlighetsgrad visar hur planens åtgärder stödjer det. Några precisa åtgärder i de sektorer som släpper ut mest kan betyda mer än en lång lista med vaga.",
       "guide": {
         "actionDetail": {
-          "label": "Klimatplantydlighet",
+          "label": "Tydlighetsgrad",
           "body": "Hur precist planen beskriver varje aktivitetsförskjutning den siktar på (vem / vad / när / hur), bedömt på den bästa åtgärden per förskjutning. Mäter inte klimateffekt."
         },
         "emissionsCoverage": {
@@ -1416,19 +1419,18 @@
         "when": "När",
         "how": "Hur"
       },
-      "actionDetailTitle": "Klimatplantydlighet",
-      "actionDetailQuestion": "Hur precist beskriver planen sina aktivitetsförskjutningar?",
+      "actionDetailTitle": "Tydlighetsgrad",
+      "actionDetailQuestion": "Hur vagt eller tydligt beskriver planen sina aktivitetsförskjutningar?",
       "actionDetailCaveat": "För varje förskjutning planen siktar på — som bil → cykel — bedömer vi den mest precisa åtgärden på vem / vad / när / hur. Det mäter formulering, inte ambition eller förväntade utsläppsminskningar.",
-      "actionDetailLearnMore": "Så beräknas klimatplantydlighet",
+      "actionDetailLearnMore": "Så beräknas tydlighetsgraden",
       "actionDetailLearnMoreBody1": "Vi grupperar planens åtgärder efter aktivitetsförskjutning (från → till, t.ex. bil → cykel eller olja → fjärrvärme) och behåller den mest precisa åtgärden i varje grupp. Poängen är snittet av de bästa åtgärderna, så upprepade vaga åtgärder varken höjer eller sänker den.",
       "actionDetailLearnMoreBody2": "Varje åtgärd kontrolleras för vem som berörs eller ansvarar, vad som ska göras, när och hur. Vad väger tyngst; saknas vad får åtgärden 0. Staplarna visar hur mycket varje del bidrar till poängen, i snitt över den bästa åtgärden per förskjutning.",
       "actionDetailLearnMoreBody3": "Åtgärder som inte anger en förskjutning (från → till) visas i plandetaljerna men poängsätts inte här.",
-      "coverageTitle": "Utsläpp som täcks av precisa åtgärder",
-      "coverageQuestion": "Hur stor del av de lokala utsläppen når planens precisa åtgärder?",
-      "coverageValueLabel": "av de lokala utsläppen finns i sektorer där planen har precisa åtgärder",
-      "coverageNotAssessable": "Otillräcklig data",
+      "slotBreakdownTitle": "Poäng per vad / hur / när / vem",
+      "coverageTitle": "Matchning mellan åtgärder och utsläpp",
       "coverageLearnMore": "Så beräknas utsläppstäckningen",
-      "coverageLearnMoreBody1": "En sektor räknas som täckt när planen har minst 2 olika aktivitetsförskjutningar i den (från → till, t.ex. bil → cykel) där minst en åtgärd säger vad som faktiskt ska göras. Siffran är andelen av de lokala utsläppen som finns i täckta sektorer.",
+      "coverageLearnMoreChart": "Så läser du diagrammet: andel utsläpp = andel av de lokala utsläppen som kan kopplas till dessa sektorer (utrikes transporter, arbetsmaskiner och produktanvändning räknas inte). Andel åtgärder = åtgärder kopplade till en sektor ÷ alla sektorkopplingar; en åtgärd kopplad till två sektorer räknas i båda. Täckt = minst 2 precisa förskjutningar i sektorn.",
+      "coverageLearnMoreBody1": "En sektor räknas som täckt när planen har minst 2 olika aktivitetsförskjutningar i den (från → till, t.ex. bil → cykel) där minst en åtgärd säger vad som faktiskt ska göras.",
       "coverageLearnMoreBody2": "Utsläppen är SMHI:s territoriella utsläpp för senaste året, grupperade i sex sektorer. Utrikes flyg och sjöfart, arbetsmaskiner och produktanvändning räknas inte, eftersom de inte kan styras lokalt eller säkert kopplas till en sektor. Diagrammet ovan visar hur mycket som lämnas utanför för den här kommunen.",
       "coverageLearnMoreBody3": "Täckningen visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen. Industrin ingår, trots att stora anläggningar ofta styrs mer av EU:s utsläppshandel än av kommunen.",
       "actionsFoundTitle": "Klimatplansåtgärder",
@@ -1483,11 +1485,7 @@
       "coveredBadge": "Täckt",
       "specificShifts_one": "{{count}} precis förskjutning",
       "specificShifts_other": "{{count}} precisa förskjutningar",
-      "chartTakeaway": "Precisa åtgärder täcker {{coverage}} % av de lokala utsläppen i dessa sektorer: {{sectors}}.",
-      "chartTakeawayNoActions": "Inga av planens åtgärder har kunnat kopplas till en utsläppssektor än.",
-      "chartTakeawayNoneCovered": "Ingen sektor har 2 eller fler precisa aktivitetsförskjutningar än, så inga utsläpp räknas som täckta.",
       "chartUncounted": "Räknas inte: {{percent}} % av de lokala utsläppen kommer från arbetsmaskiner och produktanvändning. De passar inte in i någon av de sex sektorerna och ingår därför varken i staplarna eller i utsläppstäckningen.",
-      "chartFootnote": "Andel utsläpp = andel av de lokala utsläppen som kan kopplas till dessa sektorer (utrikes transporter, arbetsmaskiner och produktanvändning räknas inte). Andel åtgärder = åtgärder kopplade till en sektor ÷ alla sektorkopplingar; en åtgärd kopplad till två sektorer räknas i båda. Täckt = minst 2 precisa förskjutningar i sektorn.",
       "chartAria": "Divergerande stapeldiagram: varje sektors andel av de lokala utsläppen i dessa sektorer till vänster och andel av planens sektorkopplade åtgärder till höger",
       "chartNoData": "Det finns inga sektorsutsläpp för den här kommunen.",
       "transitionsSummary_one": "Baserat på {{count}} aktivitetsförskjutning",

@@ -2,34 +2,51 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import {
   emissionsVsActionsRows,
+  type ClimatePlanSectorId,
   type ClimatePlanSectorRow,
 } from "@/lib/climate-plan-website-kpis";
+import { SECTOR_COLORS } from "@/hooks/territories/useSectors";
 
 const KPI_BASE = "municipalityDetailPage.climatePlanWebsiteKpis";
 
 const pct = (share: number) => Math.round(share * 100);
 
 /**
- * Diverging bars around a centre line: share of local emissions to the left,
- * share of the plan's actions to the right, sectors covered by specific
- * shifts highlighted, and how much of local emissions no sector counts.
+ * Same colours as the sector pie and line charts above: each plan sector
+ * takes the colour of the SMHI sector its emissions come from.
+ */
+export const CLIMATE_PLAN_SECTOR_COLORS: Record<ClimatePlanSectorId, string> = {
+  transport: SECTOR_COLORS.transport,
+  industry: SECTOR_COLORS.industry,
+  afolu: SECTOR_COLORS.agriculture,
+  buildings: SECTOR_COLORS.ownHeating,
+  energy: SECTOR_COLORS.electricityAndHeating,
+  waste: SECTOR_COLORS.waste,
+};
+
+/** Emissions bars are a faded version of the sector colour, action bars full. */
+const EMISSIONS_BAR_OPACITY = 0.4;
+
+function sectorColor(sectorId: ClimatePlanSectorId): string {
+  return CLIMATE_PLAN_SECTOR_COLORS[sectorId] ?? "var(--grey)";
+}
+
+/**
+ * Diverging bars around a centre line in each sector's colour: share of
+ * local emissions to the left (faded), share of the plan's actions to the
+ * right (full colour), sectors covered by specific shifts highlighted, and
+ * how much of local emissions no sector counts.
  */
 export function EmissionsVsActionsChart({
   rows: sectorRows,
-  coverage,
   uncountedShare,
 }: {
   rows: ClimatePlanSectorRow[];
-  coverage: number | null;
   /** Work machinery + product use as a share (0–1) of local emissions. */
   uncountedShare: number | null;
 }) {
   const { t } = useTranslation();
   const rows = emissionsVsActionsRows(sectorRows);
-  const coveredLabels = rows
-    .filter((row) => row.covered)
-    .map((row) => t(row.labelKey));
-  const hasActions = rows.some((row) => row.measureCount > 0);
   const scaleMax = Math.max(
     0.0001,
     ...rows.flatMap((row) => [row.emissionShare, row.actionShare]),
@@ -41,21 +58,6 @@ export function EmissionsVsActionsChart({
 
   return (
     <div className="space-y-4">
-      {!hasActions ? (
-        <p className="text-sm leading-relaxed text-white">
-          {t(`${KPI_BASE}.chartTakeawayNoActions`)}
-        </p>
-      ) : coverage != null ? (
-        <p className="text-sm leading-relaxed text-white">
-          {coveredLabels.length > 0
-            ? t(`${KPI_BASE}.chartTakeaway`, {
-                coverage: pct(coverage),
-                sectors: coveredLabels.join(", "),
-              })
-            : t(`${KPI_BASE}.chartTakeawayNoneCovered`)}
-        </p>
-      ) : null}
-
       <div
         role="group"
         aria-label={t(`${KPI_BASE}.chartAria`)}
@@ -65,7 +67,7 @@ export function EmissionsVsActionsChart({
           <span className="pr-3 text-right text-grey">
             ← {t(`${KPI_BASE}.chartEmissionsSide`)}
           </span>
-          <span className="pl-3 text-blue-3">
+          <span className="pl-3 text-white">
             {t(`${KPI_BASE}.chartActionsSide`)} →
           </span>
         </div>
@@ -102,20 +104,27 @@ export function EmissionsVsActionsChart({
                 </span>
                 <div
                   aria-hidden
-                  className="h-3 rounded-l-sm bg-grey/50"
-                  style={{ width: `${(row.emissionShare / scaleMax) * 85}%` }}
+                  className="h-3 rounded-l-sm"
+                  style={{
+                    width: `${(row.emissionShare / scaleMax) * 85}%`,
+                    backgroundColor: sectorColor(row.sectorId),
+                    opacity: EMISSIONS_BAR_OPACITY,
+                  }}
                 />
               </div>
               <div className="flex items-center gap-2 pl-2">
                 <div
                   aria-hidden
-                  className="h-3 rounded-r-sm bg-blue-3/80"
-                  style={{ width: `${(row.actionShare / scaleMax) * 85}%` }}
+                  className="h-3 rounded-r-sm"
+                  style={{
+                    width: `${(row.actionShare / scaleMax) * 85}%`,
+                    backgroundColor: sectorColor(row.sectorId),
+                  }}
                 />
                 <span
                   className={cn(
                     "text-xs tabular-nums",
-                    row.measureCount > 0 ? "text-blue-3" : "text-pink-3",
+                    row.measureCount > 0 ? "text-white" : "text-pink-3",
                   )}
                   title={t(`${KPI_BASE}.actionsCount`, {
                     count: row.measureCount,
@@ -138,10 +147,6 @@ export function EmissionsVsActionsChart({
           })}
         </p>
       ) : null}
-
-      <p className="text-xs leading-relaxed text-grey">
-        {t(`${KPI_BASE}.chartFootnote`)}
-      </p>
     </div>
   );
 }

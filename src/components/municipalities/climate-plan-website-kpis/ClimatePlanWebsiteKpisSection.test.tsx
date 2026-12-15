@@ -172,7 +172,7 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.coverageQuestion",
+        "municipalityDetailPage.climatePlanWebsiteKpis.coverageTitle",
       ),
     ).toBeInTheDocument();
     expect(
@@ -335,37 +335,64 @@ describe("ClimatePlanWebsiteKpisSection", () => {
     ).toHaveLength(2);
   });
 
-  it("shows not enough data when coverage cannot be assessed", () => {
-    render(
+  it("shows no headline coverage figure, only the sector chart", () => {
+    const { container } = render(
       <MemoryRouter>
         <ClimatePlanWebsiteKpisSection
-          content={{ ...UMEA_CONTENT, emissionsCoverage: null }}
+          content={{ ...UMEA_CONTENT, emissionsCoverage: 0.97 }}
         />
       </MemoryRouter>,
     );
-    expect(
-      screen.getByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.coverageNotAssessable",
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText(
-        "municipalityDetailPage.climatePlanWebsiteKpis.coverageValueLabel",
-      ),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("97%")).not.toBeInTheDocument();
+    expect(container.textContent).not.toContain("chartTakeaway");
+    expect(container.textContent).not.toContain("chartFootnote");
   });
 
-  it("states the coverage takeaway and lists the best action per shift", () => {
+  it("keeps the reading guide and the what/how/when/who breakdown collapsed", () => {
+    render(
+      <MemoryRouter>
+        <ClimatePlanWebsiteKpisSection content={UMEA_CONTENT} />
+      </MemoryRouter>,
+    );
+    const guideToggle = screen.getByRole("button", {
+      name: /municipalityDetailPage.climatePlanWebsiteKpis.guideEyebrow/,
+    });
+    expect(guideToggle).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.queryByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.guideLead",
+      ),
+    ).not.toBeInTheDocument();
+    fireEvent.click(guideToggle);
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.guideLead",
+      ),
+    ).toBeInTheDocument();
+
+    const slotsToggle = screen.getByRole("button", {
+      name: /municipalityDetailPage.climatePlanWebsiteKpis.slotBreakdownTitle/,
+    });
+    expect(
+      screen.queryByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.slots.what",
+      ),
+    ).not.toBeInTheDocument();
+    fireEvent.click(slotsToggle);
+    expect(
+      screen.getByText(
+        "municipalityDetailPage.climatePlanWebsiteKpis.slots.what",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("notes uncounted emissions and lists the best action per shift", () => {
     const { container } = render(
       <MemoryRouter>
         <ClimatePlanWebsiteKpisSection content={UMEA_CONTENT} />
       </MemoryRouter>,
     );
 
-    // transport (64.5% of emissions) has 2 specific shifts; energy has 1.
-    expect(container.textContent).toContain(
-      "municipalityDetailPage.climatePlanWebsiteKpis.chartTakeaway:65:municipalityDetailPage.climatePlanWebsiteKpis.sectors.transport",
-    );
     expect(container.textContent).toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.chartUncounted:14",
     );

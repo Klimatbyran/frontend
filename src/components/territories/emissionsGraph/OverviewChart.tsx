@@ -3,6 +3,7 @@ import {
   Area,
   ComposedChart,
   Line,
+  ReferenceDot,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
@@ -11,6 +12,8 @@ import {
 } from "recharts";
 import { useTranslation } from "react-i18next";
 import { DataPoint } from "@/types/emissions";
+import type { LegendItem } from "@/types/charts";
+import type { PlanTargetMarkers } from "@/lib/climate-plan-website-kpis";
 import { useScreenSize } from "@/hooks/useScreenSize";
 import {
   ChartArea,
@@ -40,11 +43,18 @@ import {
   getTwoFuturesYAxisProps,
 } from "@/components/charts/twoFutures/twoFuturesChartAxis";
 
+const PLAN_TARGET_COLOR = "var(--blue-3)";
+
 interface OverviewChartProps {
   projectedData: DataPoint[];
+  /** The climate plan's 2030 and net-zero targets, drawn as markers. */
+  planTargets?: PlanTargetMarkers | null;
 }
 
-export const OverviewChart: FC<OverviewChartProps> = ({ projectedData }) => {
+export const OverviewChart: FC<OverviewChartProps> = ({
+  projectedData,
+  planTargets,
+}) => {
   const { t } = useTranslation();
   const { currentLanguage } = useLanguage();
   const { isMobile } = useScreenSize();
@@ -67,10 +77,51 @@ export const OverviewChart: FC<OverviewChartProps> = ({ projectedData }) => {
     [filteredRows],
   );
 
-  const legendItems = useMemo(
-    () => createTwoFuturesLegendItems(t, "detailPage.graph", true, markers),
-    [t, markers],
-  );
+  const target2030 =
+    planTargets?.by2030 && planTargets.by2030.year <= chartEndYear
+      ? planTargets.by2030
+      : null;
+  const targetNetZero =
+    planTargets?.netZero &&
+    planTargets.netZero.year > 1990 &&
+    planTargets.netZero.year <= chartEndYear
+      ? planTargets.netZero
+      : null;
+
+  const target2030Label = target2030
+    ? t("detailPage.graph.planTarget2030", {
+        percent: Math.round(target2030.reductionPercent),
+        baseYear: target2030.baseYear,
+      })
+    : null;
+  const targetNetZeroLabel = targetNetZero
+    ? t(
+        targetNetZero.type === "CLIMATE_NEUTRAL"
+          ? "detailPage.graph.planTargetClimateNeutral"
+          : "detailPage.graph.planTargetNetZero",
+        { year: targetNetZero.year },
+      )
+    : null;
+
+  const legendItems = useMemo(() => {
+    const items: LegendItem[] = createTwoFuturesLegendItems(
+      t,
+      "detailPage.graph",
+      true,
+      markers,
+    );
+    for (const name of [target2030Label, targetNetZeroLabel]) {
+      if (!name) continue;
+      items.push({
+        name,
+        color: PLAN_TARGET_COLOR,
+        isClickable: false,
+        isHidden: false,
+        isDashed: false,
+      });
+    }
+    return items;
+  }, [t, markers, target2030Label, targetNetZeroLabel]);
 
   const pathComparison = useMemo(
     () => compareFuturePathTotals(projectedData, currentYear, chartEndYear),
@@ -163,6 +214,38 @@ export const OverviewChart: FC<OverviewChartProps> = ({ projectedData }) => {
               isAnimationActive={false}
               name={tooltipLabels.paris}
             />
+
+            {targetNetZero ? (
+              <ReferenceLine
+                x={targetNetZero.year}
+                stroke={PLAN_TARGET_COLOR}
+                strokeWidth={1}
+                strokeDasharray="4 4"
+                ifOverflow="extendDomain"
+              />
+            ) : null}
+            {targetNetZero ? (
+              <ReferenceDot
+                x={targetNetZero.year}
+                y={0}
+                r={5}
+                fill={PLAN_TARGET_COLOR}
+                stroke="var(--black-2)"
+                strokeWidth={2}
+                ifOverflow="extendDomain"
+              />
+            ) : null}
+            {target2030 ? (
+              <ReferenceDot
+                x={target2030.year}
+                y={target2030.value}
+                r={5}
+                fill={PLAN_TARGET_COLOR}
+                stroke="var(--black-2)"
+                strokeWidth={2}
+                ifOverflow="extendDomain"
+              />
+            ) : null}
           </ComposedChart>
         </ResponsiveContainer>
       </ChartArea>

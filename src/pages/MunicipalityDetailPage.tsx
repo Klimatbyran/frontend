@@ -42,6 +42,7 @@ import { generateMunicipalitySeoMeta } from "@/utils/seo/entitySeo";
 import { getSeoForRoute } from "@/seo/routes";
 import { getEntityDetailPath } from "@/utils/routing";
 import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
+import { planTargetMarkers } from "@/lib/climate-plan-website-kpis";
 import { ClimatePlanWebsiteKpisSection } from "@/components/municipalities/climate-plan-website-kpis/ClimatePlanWebsiteKpisSection";
 
 function MunicipalityLinkCards({
@@ -278,6 +279,14 @@ export function MunicipalityDetailPage() {
         <TerritoryEmissions
           emissionsData={emissionsData}
           sectorEmissions={sectorEmissions}
+          planTargets={
+            stagingFeatureFlagEnabled()
+              ? planTargetMarkers(
+                  municipality.climatePlanContent?.climateTargets,
+                  emissionsData,
+                )
+              : null
+          }
         />
 
         <SectorEmissionsChart

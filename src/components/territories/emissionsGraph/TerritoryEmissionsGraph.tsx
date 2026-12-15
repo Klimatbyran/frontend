@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { DataPoint, SectorEmissions } from "@/types/emissions";
 import { OverviewChart } from "@/components/territories/emissionsGraph/OverviewChart";
 import { SectorsChart } from "@/components/territories/emissionsGraph/SectorsChart";
+import type { PlanTargetMarkers } from "@/lib/climate-plan-website-kpis";
 
 type DataView = "overview" | "sectors";
 
@@ -12,6 +13,7 @@ interface TerritoryEmissionsGraphProps {
   dataView: DataView;
   hiddenSectors: Set<string>;
   setHiddenSectors: (sectors: Set<string>) => void;
+  planTargets?: PlanTargetMarkers | null;
 }
 
 export const TerritoryEmissionsGraph: FC<TerritoryEmissionsGraphProps> = ({
@@ -20,6 +22,7 @@ export const TerritoryEmissionsGraph: FC<TerritoryEmissionsGraphProps> = ({
   dataView,
   hiddenSectors,
   setHiddenSectors,
+  planTargets,
 }) => {
   const { t } = useTranslation();
 
@@ -30,7 +33,10 @@ export const TerritoryEmissionsGraph: FC<TerritoryEmissionsGraphProps> = ({
   return (
     <div className={dataView === "overview" ? "h-auto" : "h-full"}>
       {dataView === "overview" ? (
-        <OverviewChart projectedData={projectedData} />
+        <OverviewChart
+          projectedData={projectedData}
+          planTargets={planTargets}
+        />
       ) : (
         <SectorsChart
           sectorEmissions={sectorEmissions || null}

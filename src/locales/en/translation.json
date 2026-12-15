@@ -1300,7 +1300,10 @@
       "twoFuturesOvershootMild": "In {{year}}, at today's pace, emissions are higher than the Paris path.",
       "twoFuturesUndershoot": "In {{year}}, at today's pace, emissions are <0>{{factor}}</0> times lower than the Paris path.",
       "twoFuturesUndershootMild": "In {{year}}, at today's pace, emissions are lower than the Paris path.",
-      "twoFuturesAligned": "In {{year}}, today's pace matches the Paris path."
+      "twoFuturesAligned": "In {{year}}, today's pace matches the Paris path.",
+      "planTarget2030": "Plan's 2030 target (−{{percent}}% vs {{baseYear}})",
+      "planTargetNetZero": "Plan's net-zero target ({{year}})",
+      "planTargetClimateNeutral": "Plan's climate-neutral target ({{year}})"
     }
   },
   "municipalitiesOverviewPage": {
@@ -1348,10 +1351,10 @@
       "earlyEstimate": "Early estimate — not all actions are linked to climate themes yet",
       "guideEyebrow": "Reading guide",
       "guideTitle": "How to read these figures together",
-      "guideLead": "Targets say where the municipality wants to get to. Emissions coverage and Climate Plan Clarity show how the plan’s actions support that. A few specific actions in the sectors that emit most can matter more than a long list of vague ones.",
+      "guideLead": "Targets say where the municipality wants to get to. Emissions coverage and Clarity Scope show how the plan’s actions support that. A few specific actions in the sectors that emit most can matter more than a long list of vague ones.",
       "guide": {
         "actionDetail": {
-          "label": "Climate Plan Clarity",
+          "label": "Clarity Scope",
           "body": "How specifically the plan describes each activity shift it aims for (who / what / when / how), scored on the best action per shift. Not a measure of climate impact."
         },
         "emissionsCoverage": {
@@ -1369,19 +1372,18 @@
         "when": "When",
         "how": "How"
       },
-      "actionDetailTitle": "Climate Plan Clarity",
-      "actionDetailQuestion": "How specifically does the plan describe its activity shifts?",
+      "actionDetailTitle": "Clarity Scope",
+      "actionDetailQuestion": "How vaguely or clearly does the plan describe its activity shifts?",
       "actionDetailCaveat": "For each shift the plan aims for — like car → cycling — we score its most specific action on who / what / when / how. This measures wording, not ambition or expected emissions cuts.",
-      "actionDetailLearnMore": "How Climate Plan Clarity is scored",
+      "actionDetailLearnMore": "How Clarity Scope is scored",
       "actionDetailLearnMoreBody1": "We group the plan’s actions by activity shift (from → to, e.g. car → cycling or oil → district heating) and keep the most specific action in each group. The score is the average of those best actions, so repeating vague actions neither raises nor lowers it.",
       "actionDetailLearnMoreBody2": "Each action is checked for who is targeted or responsible, what will be done, when and how. What weighs most; if what is missing, the action scores 0. The bars show how much each part adds to the score, averaged over the best action per shift.",
       "actionDetailLearnMoreBody3": "Actions that do not name a shift (from → to) are listed in the plan details but not scored here.",
-      "coverageTitle": "Emissions covered by specific actions",
-      "coverageQuestion": "How much of local emissions do the plan’s specific actions reach?",
-      "coverageValueLabel": "of local emissions are in sectors the plan addresses with specific actions",
-      "coverageNotAssessable": "Not enough data",
+      "slotBreakdownTitle": "Score by what / how / when / who",
+      "coverageTitle": "Matching between actions and emissions",
       "coverageLearnMore": "How emissions coverage is calculated",
-      "coverageLearnMoreBody1": "A sector counts as covered when the plan has at least 2 different activity shifts in it (from → to, like car → cycling) where at least one action says what will actually be done. The figure is the share of local emissions in covered sectors.",
+      "coverageLearnMoreChart": "Reading the chart: emissions share = share of local emissions that map to these sectors (international transport, work machinery and product use left out). Action share = actions linked to a sector ÷ all sector links; an action linked to two sectors counts in both. Covered = at least 2 specific shifts in the sector.",
+      "coverageLearnMoreBody1": "A sector counts as covered when the plan has at least 2 different activity shifts in it (from → to, like car → cycling) where at least one action says what will actually be done.",
       "coverageLearnMoreBody2": "Emissions are SMHI territorial emissions for the latest year, grouped into six sectors. International aviation and shipping, work machinery and product use are left out because they cannot be steered locally or reliably linked to a sector. The chart above shows how much is left out for this municipality.",
       "coverageLearnMoreBody3": "Coverage shows where specific actions exist, not how much they will cut. Industry is included, even though large plants are often governed more by EU emissions trading than by the municipality.",
       "actionsFoundTitle": "Climate Plan Actions",
@@ -1436,11 +1438,7 @@
       "coveredBadge": "Covered",
       "specificShifts_one": "{{count}} specific shift",
       "specificShifts_other": "{{count}} specific shifts",
-      "chartTakeaway": "Specific actions cover {{coverage}}% of local emissions in these sectors: {{sectors}}.",
-      "chartTakeawayNoActions": "None of the plan’s actions could be linked to an emission sector yet.",
-      "chartTakeawayNoneCovered": "No sector has 2 or more specific activity shifts yet, so no emissions count as covered.",
       "chartUncounted": "Not counted: {{percent}}% of local emissions come from work machinery and product use. These don't fit any of the six sectors, so they are left out of the bars and of emissions coverage.",
-      "chartFootnote": "Emissions share = share of local emissions that map to these sectors (international transport, work machinery and product use left out). Action share = actions linked to a sector ÷ all sector links; an action linked to two sectors counts in both. Covered = at least 2 specific shifts in the sector.",
       "chartAria": "Diverging bar chart: each sector’s share of local emissions in these sectors on the left and share of the plan’s sector-linked actions on the right",
       "chartNoData": "No sector emissions data for this municipality.",
       "transitionsSummary_one": "Based on {{count}} activity shift",

@@ -12,7 +12,7 @@ export const SECTOR_TRANSLATION_KEYS = {
   Transporter: "transport",
 } as const;
 
-const SECTOR_COLORS = {
+export const SECTOR_COLORS = {
   industry: "var(--orange-2)",
   productUse: "var(--orange-4)",
   internationalTransport: "var(--green-2)",
