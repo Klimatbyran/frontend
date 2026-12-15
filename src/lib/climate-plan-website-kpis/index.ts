@@ -17,3 +17,4 @@ export {
 } from "./content";
 export type { CatalogueSectorId, ClimatePlanCatalogueMeasure } from "./content";
 export { climatePlanWebsiteKpiOverview } from "./rollup";
+export { planTargetMarkers, type PlanTargetMarkers } from "./targetMarkers";
