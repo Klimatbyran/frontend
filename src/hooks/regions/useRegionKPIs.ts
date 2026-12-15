@@ -15,7 +15,7 @@ export type RegionKPIData = {
   historicalEmissionChangePercent: number | null;
   meetsParis: boolean | null;
   planActionDetail?: number | null;
-  biggestSourceFit?: number | null;
+  emissionsCoverage?: number | null;
   actionsFound?: number | null;
 };
 

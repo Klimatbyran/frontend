@@ -10,11 +10,13 @@ const row = (
   sectorId,
   emissionShare,
   measureCount,
+  specificShiftCount: null,
+  covered: false,
   labelKey: sectorId,
 });
 
 describe("emissionsVsActionsRows", () => {
-  it("orders by emission share, adds action share, flags the largest source", () => {
+  it("orders by emission share and adds action share", () => {
     const rows = emissionsVsActionsRows([
       row("energy", 0.1, 1),
       row("transport", 0.6, 3),
@@ -26,14 +28,14 @@ describe("emissionsVsActionsRows", () => {
       "industry",
       "energy",
     ]);
-    expect(rows[0]).toMatchObject({ actionShare: 0.75, isLargestSource: true });
-    expect(rows[1]).toMatchObject({ actionShare: 0, isLargestSource: false });
+    expect(rows[0]?.actionShare).toBe(0.75);
+    expect(rows[1]?.actionShare).toBe(0);
     expect(rows[2]?.actionShare).toBe(0.25);
   });
 
   it("uses zero action shares when nothing is tagged", () => {
     const rows = emissionsVsActionsRows([row("transport", 1, 0)]);
-    expect(rows[0]).toMatchObject({ actionShare: 0, isLargestSource: true });
+    expect(rows[0]?.actionShare).toBe(0);
   });
 
   it("returns no rows without emissions data", () => {

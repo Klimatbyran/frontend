@@ -63,7 +63,7 @@ describe("climate plan website KPI definitions", () => {
     );
     expect(keys).toEqual([
       "planActionDetail",
-      "biggestSourceFit",
+      "emissionsCoverage",
       "actionsFound",
     ]);
     const actions = buildClimatePlanWebsiteMunicipalityKpis(t).find(
@@ -93,7 +93,7 @@ describe("climate plan website KPI data from the API", () => {
       ...MUNICIPALITY_BASE,
       name: "Umeå",
       planActionDetail: 85,
-      biggestSourceFit: 1,
+      emissionsCoverage: 0.784,
       actionsFound: 3,
     },
     { ...MUNICIPALITY_BASE, name: "Stockholm" },
@@ -110,12 +110,12 @@ describe("climate plan website KPI data from the API", () => {
     const [umea, stockholm] = result.current.municipalitiesData;
     expect(umea).toMatchObject({
       planActionDetail: 85,
-      biggestSourceFit: 1,
+      emissionsCoverage: 78,
       actionsFound: 3,
     });
     expect(stockholm).toMatchObject({
       planActionDetail: null,
-      biggestSourceFit: null,
+      emissionsCoverage: null,
       actionsFound: null,
     });
   });
@@ -130,7 +130,7 @@ describe("climate plan website KPI data from the API", () => {
     );
     for (const row of result.current.municipalitiesData) {
       expect(row).not.toHaveProperty("planActionDetail");
-      expect(row).not.toHaveProperty("biggestSourceFit");
+      expect(row).not.toHaveProperty("emissionsCoverage");
       expect(row).not.toHaveProperty("actionsFound");
     }
     expect(result.current.municipalitiesData[0]?.climatePlan).toBe(true);
@@ -142,7 +142,7 @@ describe("climate plan website KPI data from the API", () => {
       meetsParis: false,
       historicalEmissionChangePercent: -3,
       planActionDetail: 70,
-      biggestSourceFit: 0.5,
+      emissionsCoverage: 0.5,
       actionsFound: 4,
     },
     {
@@ -164,7 +164,7 @@ describe("climate plan website KPI data from the API", () => {
         meetsParis: false,
         historicalEmissionChangePercent: -3,
         planActionDetail: 70,
-        biggestSourceFit: 0.5,
+        emissionsCoverage: 50,
         actionsFound: 4,
       },
       {
@@ -172,7 +172,7 @@ describe("climate plan website KPI data from the API", () => {
         meetsParis: false,
         historicalEmissionChangePercent: -1,
         planActionDetail: null,
-        biggestSourceFit: null,
+        emissionsCoverage: null,
         actionsFound: null,
       },
     ]);

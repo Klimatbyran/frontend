@@ -6,6 +6,6 @@ export type Region = {
   meetsParis: boolean | null;
   /** Stage-only climate-plan content KPIs (Website visuals v2). */
   planActionDetail?: number | null;
-  biggestSourceFit?: number | null;
+  emissionsCoverage?: number | null;
   actionsFound?: number | null;
 };

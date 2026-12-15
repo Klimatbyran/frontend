@@ -14,6 +14,9 @@ export const ClimatePlanContentKpisContent = () => {
   const steps = t(`${base}.steps`, {
     returnObjects: true,
   }) as Array<{ title: string; body: string }>;
+  const coverageSteps = t(`${base}.coverageSteps`, {
+    returnObjects: true,
+  }) as Array<{ title: string; body: string }>;
   const caveats = t(`${base}.caveats`, {
     returnObjects: true,
   }) as string[];
@@ -57,9 +60,17 @@ export const ClimatePlanContentKpisContent = () => {
             </div>
           ))}
         </div>
-        <p className="mt-4 text-sm text-grey">
-          {t(`${base}.biggestSourceMethod`)}
-        </p>
+      </ContentSection>
+
+      <ContentSection title={t(`${base}.coverageStepsTitle`)}>
+        <div className="space-y-4">
+          {coverageSteps.map((step) => (
+            <div key={step.title}>
+              <p className="font-medium text-white">{step.title}</p>
+              <p className="text-sm text-grey">{step.body}</p>
+            </div>
+          ))}
+        </div>
       </ContentSection>
 
       <ContentSection title={t(`${base}.stepsTitle`)}>

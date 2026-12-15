@@ -7,7 +7,6 @@ export type {
   ClimatePlanTargets,
   ClimatePlanWebsiteKpiPlace,
   EmissionsVsActionsRow,
-  FocusMatchVerdict,
 } from "./types";
 export {
   climatePlanSectorLabelKey,
