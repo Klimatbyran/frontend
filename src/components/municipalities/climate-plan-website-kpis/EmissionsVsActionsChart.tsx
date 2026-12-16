@@ -7,6 +7,8 @@ import {
   type ClimatePlanSectorRow,
 } from "@/lib/climate-plan-website-kpis";
 import { SECTOR_COLORS } from "@/hooks/territories/useSectors";
+import { useLanguage } from "@/components/LanguageProvider";
+import { formatPercent } from "@/utils/formatting/localization";
 
 const KPI_BASE = "municipalityDetailPage.climatePlanWebsiteKpis";
 
@@ -50,7 +52,15 @@ export function EmissionsVsActionsChart({
   const { t } = useTranslation();
   const [expandedSector, setExpandedSector] =
     useState<ClimatePlanSectorId | null>(null);
-  const rows = emissionsVsActionsRows(sectorRows);
+  // The API gives each sector's share of the emissions the six sectors
+  // count. Scale it to a share of all local emissions, so the numbers match
+  // the sector pie chart above; the bars then add up to 100% minus the
+  // uncounted work machinery and product use.
+  const countedShare = uncountedShare == null ? 1 : 1 - uncountedShare;
+  const rows = emissionsVsActionsRows(sectorRows).map((row) => ({
+    ...row,
+    emissionShare: row.emissionShare * countedShare,
+  }));
   const scaleMax = Math.max(
     0.0001,
     ...rows.flatMap((row) => [row.emissionShare, row.actionShare]),
@@ -112,6 +122,12 @@ export function EmissionsVsActionsChart({
 
 type ChartRow = ReturnType<typeof emissionsVsActionsRows>[number];
 
+/** Same format as the sector pie legend (up to one decimal, localised). */
+function useEmissionPercent() {
+  const { currentLanguage } = useLanguage();
+  return (share: number) => formatPercent(share, currentLanguage);
+}
+
 function SectorRow({
   row,
   scaleMax,
@@ -124,6 +140,7 @@ function SectorRow({
   onToggle: () => void;
 }) {
   const { t } = useTranslation();
+  const emissionPercent = useEmissionPercent();
   const hasShiftData = row.specificShiftCount != null;
   const shiftCount = row.specificShiftCount ?? 0;
   const coverageText = !hasShiftData
@@ -160,7 +177,7 @@ function SectorRow({
             <div className="grid grid-cols-2 items-center">
               <div className="flex items-center justify-end gap-2 border-r border-grey/60 pr-2">
                 <span className="text-xs tabular-nums text-grey">
-                  {pct(row.emissionShare)}%
+                  {emissionPercent(row.emissionShare)}
                 </span>
                 <div
                   aria-hidden
@@ -206,7 +223,7 @@ function SectorRow({
           <dt className="text-grey">{t(`${KPI_BASE}.chartEmissionsSide`)}</dt>
           <dd className="text-white">
             {t(`${KPI_BASE}.coverageDetailEmissions`, {
-              percent: pct(row.emissionShare),
+              percent: emissionPercent(row.emissionShare),
             })}
           </dd>
           <dt className="text-grey">{t(`${KPI_BASE}.chartActionsSide`)}</dt>

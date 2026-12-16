@@ -180,7 +180,10 @@ describe("ClimatePlanWebsiteKpisSection", () => {
         "municipalityDetailPage.climatePlanWebsiteKpis.actionDetailLearnMore",
       ),
     ).toBeInTheDocument();
-    expect(screen.getAllByText("65%").length).toBeGreaterThan(0);
+    // Transport is 64.5% of the six sectors' emissions; with 14% uncounted
+    // that is 55.5% of all local emissions, as in the sector pie chart.
+    expect(screen.getAllByText(/^55,5\s%$/).length).toBeGreaterThan(0);
+    expect(screen.queryByText("65%")).toBeNull();
     expect(
       screen.getByText(
         "municipalityDetailPage.climatePlanWebsiteKpis.coveredBadge",
