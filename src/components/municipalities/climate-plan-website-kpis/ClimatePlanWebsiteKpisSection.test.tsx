@@ -186,7 +186,7 @@ describe("ClimatePlanWebsiteKpisSection", () => {
         "municipalityDetailPage.climatePlanWebsiteKpis.coveredBadge",
       ),
     ).toBeInTheDocument();
-    expect(container.querySelector("svg")).toBeNull();
+    expect(container.querySelector(".recharts-wrapper")).toBeNull();
     expect(container.textContent).toContain(
       "municipalityDetailPage.climatePlanWebsiteKpis.noneFound",
     );
@@ -215,6 +215,35 @@ describe("ClimatePlanWebsiteKpisSection", () => {
         "municipalityDetailPage.climatePlanWebsiteKpis.earlyEstimate",
       ),
     ).not.toBeInTheDocument();
+  });
+
+  it("keeps shift counts out of the sector rows until a row is opened", () => {
+    render(
+      <MemoryRouter>
+        <ClimatePlanWebsiteKpisSection content={UMEA_CONTENT} />
+      </MemoryRouter>,
+    );
+    const KPI = "municipalityDetailPage.climatePlanWebsiteKpis";
+
+    // One covered sector (transport), five not covered, marked per row.
+    expect(screen.getAllByText(`${KPI}.coveredBadge`)).toHaveLength(1);
+    expect(screen.getAllByText(`${KPI}.notCoveredBadge`)).toHaveLength(5);
+    expect(screen.queryByText(`${KPI}.specificShifts:2`)).toBeNull();
+
+    const transportToggle = screen
+      .getAllByRole("button", { expanded: false })
+      .find((button) =>
+        button.textContent?.includes(`${KPI}.sectors.transport`),
+      );
+    expect(transportToggle).toBeDefined();
+    fireEvent.click(transportToggle!);
+
+    expect(transportToggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(`${KPI}.specificShifts:2`)).toBeInTheDocument();
+    expect(screen.getByText(`${KPI}.coveredRule`)).toBeInTheDocument();
+
+    fireEvent.click(transportToggle!);
+    expect(screen.queryByText(`${KPI}.specificShifts:2`)).toBeNull();
   });
 
   it("hides a legacy per-action score that comes without shifts", () => {
