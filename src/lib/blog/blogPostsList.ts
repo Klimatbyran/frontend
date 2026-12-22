@@ -1,4 +1,5 @@
 export const blogMetadata: { id: string; displayLanguages: string[] }[] = [
+  { id: "national-emissions-overview", displayLanguages: ["sv", "en"] },
   {
     id: "klimatkollen-for-att-skapa-forandring",
     displayLanguages: ["sv", "en"],
