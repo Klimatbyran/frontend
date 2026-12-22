@@ -140,11 +140,16 @@ export default {
           from: { transform: "translateX(0%)" },
           to: { transform: "translateX(-100%)" },
         },
+        "check-draw": {
+          from: { strokeDashoffset: "1" },
+          to: { strokeDashoffset: "0" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         marquee: "marquee var(--duration, 20s) linear infinite",
+        "check-draw": "check-draw 0.5s ease-out 0.35s both",
       },
       perspective: {
         1000: "1000px",

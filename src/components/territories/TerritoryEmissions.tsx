@@ -10,6 +10,7 @@ import {
 import { CardHeader } from "@/components/layout/CardHeader";
 import { SectionWithHelp } from "@/data-guide/SectionWithHelp";
 import { TerritoryEmissionsGraph } from "./emissionsGraph/TerritoryEmissionsGraph";
+import type { PlanTargetMarkers } from "@/lib/climate-plan-website-kpis";
 
 type DataView = "overview" | "sectors";
 
@@ -17,11 +18,14 @@ interface TerritoryEmissionsProps {
   emissionsData: DataPoint[];
   sectorEmissions: SectorEmissions | null;
   className?: string;
+  /** Climate plan targets to mark on the overview chart (municipalities). */
+  planTargets?: PlanTargetMarkers | null;
 }
 
 export const TerritoryEmissions: FC<TerritoryEmissionsProps> = ({
   emissionsData,
   sectorEmissions,
+  planTargets,
 }) => {
   const { t } = useTranslation();
 
@@ -67,6 +71,7 @@ export const TerritoryEmissions: FC<TerritoryEmissionsProps> = ({
           dataView={dataView}
           hiddenSectors={hiddenSectors}
           setHiddenSectors={setHiddenSectors}
+          planTargets={planTargets}
         />
       </div>
     </SectionWithHelp>

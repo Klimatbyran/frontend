@@ -6,10 +6,11 @@ export const dataGuideFeatureFlagEnabled = () => {
 export const nationPublicPath = () => "/nation";
 
 export const stagingFeatureFlagEnabled = () => {
-  // Check if we're running on localhost or stage
+  // Check if we're running on localhost / loopback or stage
   if (
     typeof window !== "undefined" &&
     (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1" ||
       window.location.hostname.includes("stage"))
   ) {
     return true;

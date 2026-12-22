@@ -5,6 +5,9 @@ import type { Municipality } from "@/types/municipality";
 import { getMunicipalitiesKPIs } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import { buildMunicipalityKpiDefinitions } from "./municipalityKpiDefinitions";
+import { buildClimatePlanWebsiteMunicipalityKpis } from "./climatePlanWebsiteKpiDefinitions";
+import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
+import { climatePlanWebsiteKpiOverview } from "@/lib/climate-plan-website-kpis";
 
 export type MunicipalityData = Awaited<
   ReturnType<typeof getMunicipalitiesKPIs>
@@ -21,7 +24,23 @@ export function useMunicipalityKPIs(options?: { enabled?: boolean }) {
     enabled: options?.enabled ?? true,
   });
 
-  const municipalitiesData: MunicipalityData[] = municipalitiesKPI;
+  const municipalitiesData: MunicipalityData[] = useMemo(() => {
+    if (!stagingFeatureFlagEnabled()) {
+      return municipalitiesKPI.map(
+        ({
+          planActionDetail,
+          emissionsCoverage,
+          actionsFound,
+          ...municipality
+        }) => municipality,
+      );
+    }
+
+    return municipalitiesKPI.map((municipality) => ({
+      ...municipality,
+      ...climatePlanWebsiteKpiOverview(municipality),
+    }));
+  }, [municipalitiesKPI]);
 
   return {
     municipalities: municipalitiesData.map((m) => m.name),
@@ -33,5 +52,9 @@ export function useMunicipalityKPIs(options?: { enabled?: boolean }) {
 
 export const useMunicipalityKPIDefinitions = (): KPIValue<Municipality>[] => {
   const { t } = useTranslation();
-  return useMemo(() => buildMunicipalityKpiDefinitions(t), [t]);
+  return useMemo(() => {
+    const base = buildMunicipalityKpiDefinitions(t);
+    if (!stagingFeatureFlagEnabled()) return base;
+    return [...base, ...buildClimatePlanWebsiteMunicipalityKpis(t)];
+  }, [t]);
 };

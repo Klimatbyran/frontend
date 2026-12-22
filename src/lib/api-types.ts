@@ -1991,6 +1991,102 @@ export interface paths {
                                 year: string;
                                 value: number;
                             } | null)[];
+                            climatePlanContent?: {
+                                planActionDetail: number | null;
+                                provisional: boolean;
+                                slotPoints: {
+                                    who: number | null;
+                                    what: number | null;
+                                    when: number | null;
+                                    how: number | null;
+                                };
+                                /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (at least one measure for the shift names a concrete what). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
+                                emissionsCoverage: number | null;
+                                /** @description Share (0–1) of the latest year’s territorial emissions (without international transport) in work machinery and product use. These map to none of the six sectors, so they are left out of `emissionsCoverage` and `sectorRows`. null when emissions data is missing. */
+                                uncountedEmissionsShare: number | null;
+                                /**
+                                 * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
+                                 * @enum {string}
+                                 */
+                                biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
+                                /** @description Deprecated: replaced by `emissionsCoverage`. Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
+                                biggestSourceMapValue: number | null;
+                                sectorRows: {
+                                    /** @enum {string} */
+                                    sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
+                                    emissionShare: number;
+                                    measureCount: number;
+                                    /** @description Specific "from → to" shifts in the sector (at least one measure names a concrete what); null when the plan data predates this field. */
+                                    specificShiftCount: number | null;
+                                    /** @description True when the sector has at least 2 specific shifts and so counts toward `emissionsCoverage`. */
+                                    covered: boolean;
+                                }[];
+                                actionsFound: number;
+                                exactTefCount: number;
+                                /** @description Plan-action cards for the public catalogue: quote, who/what/when/how slots, TEF sectors, activity-shift labels, and shift categories. */
+                                catalogueMeasures: {
+                                    text: string;
+                                    who: string;
+                                    what: string;
+                                    when: string;
+                                    how: string;
+                                    sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
+                                    activityShifts: string[];
+                                    /** @description Distinct activity-shift categories on the action (TEF shift types), in a fixed order. */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
+                                }[];
+                                /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
+                                clarityTransitions: {
+                                    transition: string;
+                                    measureCount: number;
+                                    score: number;
+                                    measureText: string;
+                                    slots: {
+                                        who: boolean;
+                                        what: boolean;
+                                        when: boolean;
+                                        how: boolean;
+                                    };
+                                }[];
+                                /** @description Headline targets read from the plan: net-zero / climate-neutral year and a whole-area 2030 % reduction, direct and enabling kept apart. null when the plan's commitments have not been target-classified yet; a null member means no such target was found. */
+                                climateTargets: {
+                                    /** @description Best direct net-zero / climate-neutral target. */
+                                    netZero: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best enabling net-zero target: the municipality commits to creating the conditions for it rather than reaching it directly. */
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best direct whole-area 2030 % reduction target. */
+                                    by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best enabling whole-area 2030 % reduction target. */
+                                    by2030Enabling: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                } | null;
+                                methodVersion: string;
+                            } | null;
                         }[];
                     };
                 };
@@ -2062,6 +2158,102 @@ export interface paths {
                                 year: string;
                                 value: number;
                             } | null)[];
+                            climatePlanContent?: {
+                                planActionDetail: number | null;
+                                provisional: boolean;
+                                slotPoints: {
+                                    who: number | null;
+                                    what: number | null;
+                                    when: number | null;
+                                    how: number | null;
+                                };
+                                /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (at least one measure for the shift names a concrete what). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
+                                emissionsCoverage: number | null;
+                                /** @description Share (0–1) of the latest year’s territorial emissions (without international transport) in work machinery and product use. These map to none of the six sectors, so they are left out of `emissionsCoverage` and `sectorRows`. null when emissions data is missing. */
+                                uncountedEmissionsShare: number | null;
+                                /**
+                                 * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
+                                 * @enum {string}
+                                 */
+                                biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
+                                /** @description Deprecated: replaced by `emissionsCoverage`. Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
+                                biggestSourceMapValue: number | null;
+                                sectorRows: {
+                                    /** @enum {string} */
+                                    sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
+                                    emissionShare: number;
+                                    measureCount: number;
+                                    /** @description Specific "from → to" shifts in the sector (at least one measure names a concrete what); null when the plan data predates this field. */
+                                    specificShiftCount: number | null;
+                                    /** @description True when the sector has at least 2 specific shifts and so counts toward `emissionsCoverage`. */
+                                    covered: boolean;
+                                }[];
+                                actionsFound: number;
+                                exactTefCount: number;
+                                /** @description Plan-action cards for the public catalogue: quote, who/what/when/how slots, TEF sectors, activity-shift labels, and shift categories. */
+                                catalogueMeasures: {
+                                    text: string;
+                                    who: string;
+                                    what: string;
+                                    when: string;
+                                    how: string;
+                                    sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
+                                    activityShifts: string[];
+                                    /** @description Distinct activity-shift categories on the action (TEF shift types), in a fixed order. */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
+                                }[];
+                                /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
+                                clarityTransitions: {
+                                    transition: string;
+                                    measureCount: number;
+                                    score: number;
+                                    measureText: string;
+                                    slots: {
+                                        who: boolean;
+                                        what: boolean;
+                                        when: boolean;
+                                        how: boolean;
+                                    };
+                                }[];
+                                /** @description Headline targets read from the plan: net-zero / climate-neutral year and a whole-area 2030 % reduction, direct and enabling kept apart. null when the plan's commitments have not been target-classified yet; a null member means no such target was found. */
+                                climateTargets: {
+                                    /** @description Best direct net-zero / climate-neutral target. */
+                                    netZero: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best enabling net-zero target: the municipality commits to creating the conditions for it rather than reaching it directly. */
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best direct whole-area 2030 % reduction target. */
+                                    by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best enabling whole-area 2030 % reduction target. */
+                                    by2030Enabling: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                } | null;
+                                methodVersion: string;
+                            } | null;
                         };
                     };
                 };
@@ -2230,6 +2422,102 @@ export interface paths {
                                 year: string;
                                 value: number;
                             } | null)[];
+                            climatePlanContent?: {
+                                planActionDetail: number | null;
+                                provisional: boolean;
+                                slotPoints: {
+                                    who: number | null;
+                                    what: number | null;
+                                    when: number | null;
+                                    how: number | null;
+                                };
+                                /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (at least one measure for the shift names a concrete what). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
+                                emissionsCoverage: number | null;
+                                /** @description Share (0–1) of the latest year’s territorial emissions (without international transport) in work machinery and product use. These map to none of the six sectors, so they are left out of `emissionsCoverage` and `sectorRows`. null when emissions data is missing. */
+                                uncountedEmissionsShare: number | null;
+                                /**
+                                 * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
+                                 * @enum {string}
+                                 */
+                                biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
+                                /** @description Deprecated: replaced by `emissionsCoverage`. Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
+                                biggestSourceMapValue: number | null;
+                                sectorRows: {
+                                    /** @enum {string} */
+                                    sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
+                                    emissionShare: number;
+                                    measureCount: number;
+                                    /** @description Specific "from → to" shifts in the sector (at least one measure names a concrete what); null when the plan data predates this field. */
+                                    specificShiftCount: number | null;
+                                    /** @description True when the sector has at least 2 specific shifts and so counts toward `emissionsCoverage`. */
+                                    covered: boolean;
+                                }[];
+                                actionsFound: number;
+                                exactTefCount: number;
+                                /** @description Plan-action cards for the public catalogue: quote, who/what/when/how slots, TEF sectors, activity-shift labels, and shift categories. */
+                                catalogueMeasures: {
+                                    text: string;
+                                    who: string;
+                                    what: string;
+                                    when: string;
+                                    how: string;
+                                    sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
+                                    activityShifts: string[];
+                                    /** @description Distinct activity-shift categories on the action (TEF shift types), in a fixed order. */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
+                                }[];
+                                /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
+                                clarityTransitions: {
+                                    transition: string;
+                                    measureCount: number;
+                                    score: number;
+                                    measureText: string;
+                                    slots: {
+                                        who: boolean;
+                                        what: boolean;
+                                        when: boolean;
+                                        how: boolean;
+                                    };
+                                }[];
+                                /** @description Headline targets read from the plan: net-zero / climate-neutral year and a whole-area 2030 % reduction, direct and enabling kept apart. null when the plan's commitments have not been target-classified yet; a null member means no such target was found. */
+                                climateTargets: {
+                                    /** @description Best direct net-zero / climate-neutral target. */
+                                    netZero: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best enabling net-zero target: the municipality commits to creating the conditions for it rather than reaching it directly. */
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best direct whole-area 2030 % reduction target. */
+                                    by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best enabling whole-area 2030 % reduction target. */
+                                    by2030Enabling: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                } | null;
+                                methodVersion: string;
+                            } | null;
                         }[];
                     };
                 };
@@ -2278,6 +2566,10 @@ export interface paths {
                             totalConsumptionEmission: number;
                             electricCarChangePercent: number;
                             climatePlan: boolean;
+                            planActionDetail?: number | null;
+                            emissionsCoverage?: number | null;
+                            biggestSourceFit?: number | null;
+                            actionsFound?: number | null;
                         }[];
                     };
                 };
@@ -2349,6 +2641,102 @@ export interface paths {
                                 year: string;
                                 value: number;
                             } | null)[];
+                            climatePlanContent?: {
+                                planActionDetail: number | null;
+                                provisional: boolean;
+                                slotPoints: {
+                                    who: number | null;
+                                    what: number | null;
+                                    when: number | null;
+                                    how: number | null;
+                                };
+                                /** @description Emissions covered by specific actions (0–1): the share of the latest year’s territorial emissions, over the six mapped sectors, that falls in sectors where the plan has at least 2 specific "from → to" shifts (at least one measure for the shift names a concrete what). International transport, work machinery and product use are not included. null when emissions, shift data or sector tagging are missing. */
+                                emissionsCoverage: number | null;
+                                /** @description Share (0–1) of the latest year’s territorial emissions (without international transport) in work machinery and product use. These map to none of the six sectors, so they are left out of `emissionsCoverage` and `sectorRows`. null when emissions data is missing. */
+                                uncountedEmissionsShare: number | null;
+                                /**
+                                 * @description Deprecated: replaced by `emissionsCoverage`. Whether the plan focuses on the largest emissions sector (string verdict). `/municipalities/kpis` and `/regions/kpis` reuse the name `biggestSourceFit` for the numeric value — see `biggestSourceMapValue`.
+                                 * @enum {string}
+                                 */
+                                biggestSourceFit: "match" | "partial" | "miss" | "not-assessable";
+                                /** @description Deprecated: replaced by `emissionsCoverage`. Numeric encoding of `biggestSourceFit`: 1 = match, 0.5 = partial, 0 = miss, null = not-assessable. This is what `/municipalities/kpis` returns as `biggestSourceFit`. */
+                                biggestSourceMapValue: number | null;
+                                sectorRows: {
+                                    /** @enum {string} */
+                                    sectorId: "transport" | "industry" | "afolu" | "buildings" | "energy" | "waste";
+                                    emissionShare: number;
+                                    measureCount: number;
+                                    /** @description Specific "from → to" shifts in the sector (at least one measure names a concrete what); null when the plan data predates this field. */
+                                    specificShiftCount: number | null;
+                                    /** @description True when the sector has at least 2 specific shifts and so counts toward `emissionsCoverage`. */
+                                    covered: boolean;
+                                }[];
+                                actionsFound: number;
+                                exactTefCount: number;
+                                /** @description Plan-action cards for the public catalogue: quote, who/what/when/how slots, TEF sectors, activity-shift labels, and shift categories. */
+                                catalogueMeasures: {
+                                    text: string;
+                                    who: string;
+                                    what: string;
+                                    when: string;
+                                    how: string;
+                                    sectors: ("transport" | "industry" | "afolu" | "buildings" | "energy" | "waste" | "other")[];
+                                    activityShifts: string[];
+                                    /** @description Distinct activity-shift categories on the action (TEF shift types), in a fixed order. */
+                                    shiftCategories: ("TypeShift" | "ResourceShift" | "UtilisationShift" | "WorkEfficiencyShift" | "ResourceEfficiencyShift" | "CarbonShift")[];
+                                }[];
+                                /** @description One row per distinct "from → to" activity shift: the most specific measure for it and that measure's who/what/when/how score (0–100). `planActionDetail` is the mean of these scores. */
+                                clarityTransitions: {
+                                    transition: string;
+                                    measureCount: number;
+                                    score: number;
+                                    measureText: string;
+                                    slots: {
+                                        who: boolean;
+                                        what: boolean;
+                                        when: boolean;
+                                        how: boolean;
+                                    };
+                                }[];
+                                /** @description Headline targets read from the plan: net-zero / climate-neutral year and a whole-area 2030 % reduction, direct and enabling kept apart. null when the plan's commitments have not been target-classified yet; a null member means no such target was found. */
+                                climateTargets: {
+                                    /** @description Best direct net-zero / climate-neutral target. */
+                                    netZero: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best enabling net-zero target: the municipality commits to creating the conditions for it rather than reaching it directly. */
+                                    netZeroEnabling: {
+                                        year: number;
+                                        /** @enum {string} */
+                                        type: "NET_ZERO" | "CLIMATE_NEUTRAL";
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best direct whole-area 2030 % reduction target. */
+                                    by2030: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                    /** @description Best enabling whole-area 2030 % reduction target. */
+                                    by2030Enabling: {
+                                        reductionPercent: number;
+                                        baseYear: number | null;
+                                        boundary: ("TERRITORIAL" | "CONSUMPTION" | "MUNICIPAL_ORGANISATION" | "NOT_STATED") | null;
+                                        enabling: boolean;
+                                        text: string;
+                                    } | null;
+                                } | null;
+                                methodVersion: string;
+                            } | null;
                         };
                     };
                 };
@@ -2590,6 +2978,10 @@ export interface paths {
                             region: string;
                             meetsParis: boolean;
                             historicalEmissionChangePercent: number;
+                            planActionDetail?: number | null;
+                            emissionsCoverage?: number | null;
+                            biggestSourceFit?: number | null;
+                            actionsFound?: number | null;
                         }[];
                     };
                 };

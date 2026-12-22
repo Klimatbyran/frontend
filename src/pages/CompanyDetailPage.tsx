@@ -29,6 +29,7 @@ import {
 } from "@/utils/data/industryGrouping";
 import { getSeoForRoute } from "@/seo/routes";
 import { getCompanyUrlSegment } from "@/utils/companyRouting";
+import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
 import type {
   PageCompanyEmissionsHistory,
   PageCompanyScope3,
@@ -71,15 +72,6 @@ function CompanyDetailCharts({
 }) {
   return (
     <>
-      {year != null && (
-        <UnderstandingEmissions
-          companyName={companyName}
-          year={year}
-          totalEmissions={totalEmissions}
-          emissionsHistory={emissionsHistory}
-          scope3={scope3}
-        />
-      )}
       {emissionsHistory ? (
         <EmissionsHistory
           history={emissionsHistory}
@@ -99,6 +91,15 @@ function CompanyDetailCharts({
         turnoverError && (
           <SectionLoadError titleKey="companyDetailPage.turnoverHistoryErrorTitle" />
         )
+      )}
+      {year != null && stagingFeatureFlagEnabled() && (
+        <UnderstandingEmissions
+          companyName={companyName}
+          year={year}
+          totalEmissions={totalEmissions}
+          emissionsHistory={emissionsHistory}
+          scope3={scope3}
+        />
       )}
       {scope3 ? (
         <CompanyScope3 scope3={scope3} />

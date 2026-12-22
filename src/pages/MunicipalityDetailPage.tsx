@@ -22,6 +22,10 @@ import { PageNoData } from "@/components/pageStates/NoData";
 import { useSectorYearSelection } from "@/hooks/territories/useSectorYearSelection";
 import { getProcurementRequirementsText } from "@/utils/municipality/procurement";
 import { LinkCard } from "@/components/detail/DetailLinkCard";
+import {
+  climatePlanStatusLabel,
+  climatePlanStatusTone,
+} from "@/lib/climatePlanStatus";
 import { DetailHeader } from "@/components/detail/DetailHeader";
 import { ComparisonDetailChip } from "@/components/compare/ComparisonDetailChip";
 import { buildComparisonLinkTo } from "@/utils/compare/comparisonUtils";
@@ -37,6 +41,9 @@ import { Seo } from "@/components/SEO/Seo";
 import { generateMunicipalitySeoMeta } from "@/utils/seo/entitySeo";
 import { getSeoForRoute } from "@/seo/routes";
 import { getEntityDetailPath } from "@/utils/routing";
+import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
+import { planTargetMarkers } from "@/lib/climate-plan-website-kpis";
+import { ClimatePlanWebsiteKpisSection } from "@/components/municipalities/climate-plan-website-kpis/ClimatePlanWebsiteKpisSection";
 
 function MunicipalityLinkCards({
   municipality,
@@ -47,24 +54,32 @@ function MunicipalityLinkCards({
   requirementsInProcurement: string;
   t: TFunction;
 }) {
+  const planTone = climatePlanStatusTone(
+    municipality.climatePlanYear,
+    municipality.climatePlanLink,
+  );
   return (
     <DetailLinkCardGrid>
       <LinkCard
         title={t("municipalityDetailPage.climatePlan")}
-        description={
-          municipality.climatePlanYear
-            ? t("municipalityDetailPage.adopted", {
-                year: municipality.climatePlanYear,
-              })
-            : t("municipalityDetailPage.noClimatePlan")
-        }
+        description={climatePlanStatusLabel({
+          year: municipality.climatePlanYear,
+          link: municipality.climatePlanLink,
+          adopted: (year) => t("municipalityDetailPage.adopted", { year }),
+          noYear: t("municipalityDetailPage.climatePlanNoYear"),
+          missing: t("municipalityDetailPage.noClimatePlan"),
+        })}
         link={
           municipality.climatePlanLink
             ? municipality.climatePlanLink
             : undefined
         }
         descriptionClassName={
-          municipality.climatePlanYear ? "text-blue-3" : "text-pink-3"
+          planTone === "adopted"
+            ? "text-blue-3"
+            : planTone === "noYear"
+              ? "text-orange-2"
+              : "text-pink-3"
         }
       />
       <LinkCard
@@ -264,6 +279,14 @@ export function MunicipalityDetailPage() {
         <TerritoryEmissions
           emissionsData={emissionsData}
           sectorEmissions={sectorEmissions}
+          planTargets={
+            stagingFeatureFlagEnabled()
+              ? planTargetMarkers(
+                  municipality.climatePlanContent?.climateTargets,
+                  emissionsData,
+                )
+              : null
+          }
         />
 
         <SectorEmissionsChart
@@ -281,6 +304,12 @@ export function MunicipalityDetailPage() {
           requirementsInProcurement={requirementsInProcurement}
           t={t}
         />
+
+        {stagingFeatureFlagEnabled() ? (
+          <ClimatePlanWebsiteKpisSection
+            content={municipality.climatePlanContent}
+          />
+        ) : null}
 
         <DetailSection
           title={t("municipalityDetailPage.sustainableTransport")}

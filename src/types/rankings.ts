@@ -30,6 +30,11 @@ export interface KPIValue<T = Municipality | Region> {
   detailedDescription: string;
   nullValues?: string;
   higherIsBetter: boolean;
+  /**
+   * Descriptive volume / count KPI: hide ↑↓ quality framing and best/worst
+   * performer lists. Choropleth still scales by magnitude.
+   */
+  volumeOnly?: boolean;
   isBoolean?: boolean;
   booleanLabels?: { true: string; false: string };
   belowString?: string;

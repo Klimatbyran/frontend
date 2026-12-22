@@ -1011,7 +1011,7 @@
           "klimatplaner": {
             "title": "Klimatplaner",
             "text": "Insamlade av medlemmar i Klimatklubben och Naturskyddsföreningen",
-            "link": "https://docs.google.com/spreadsheets/d/13CMqmfdd6QUD6agKFyVhwZUol4PKzvy253_EwtsFyvw/edit?fbclid=IwAR0v0cq0_xhFVlhhVn5fP-TNkOPVRXbOTKzTVWI_PMr_yU2rXOLjcN6jSps#gid=0"
+            "link": "https://validate.klimatkollen.se/municipality-sources"
           },
           "upphandlingsmyndigheten": {
             "title": "Upphandlingsmyndigheten",
@@ -1024,6 +1024,132 @@
             "link": "https://docs.google.com/spreadsheets/d/1EdHUa49HJZn0rXqM-6tChdim4TJzXnwA/edit#gid=1040317160"
           }
         }
+      },
+      "climatePlanContentKpis": {
+        "title": "Klimatplanens mål och åtgärder",
+        "description": "Så läser vi mål, utsläppstäckning, tydlighet och antal åtgärder ur klimatplaner",
+        "paragraph1": "Vi läser varje kommuns klimatplan för dess övergripande mål (nettonoll och 2030) och dess åtgärder. För åtgärderna redovisar vi tre saker: hur stor del av de lokala utsläppen som finns i sektorer där planen har precisa åtgärder, hur precist planen beskriver varje aktivitetsförskjutning den siktar på, och hur många unika åtgärder den innehåller. Ingen av siffrorna mäter om planen är tillräckligt ambitiös, hur mycket den minskar utsläppen eller om den genomförs.",
+        "methodVersion": "v3-transition-best-2026-12",
+        "version": "Metodversion {{version}}",
+        "whatItMeasuresTitle": "Vad det mäter",
+        "whatItMeasures": [
+          "Om planen anger ett år för nettonoll (eller klimatneutralitet) och ett utsläppsmål för 2030.",
+          "Hur stor del av de lokala territoriella utsläppen som finns i sektorer där planen har precisa åtgärder.",
+          "Hur precist planen beskriver varje aktivitetsförskjutning: vem / vad / när / hur.",
+          "Hur många unika åtgärder planen innehåller."
+        ],
+        "whatItDoesNotTitle": "Vad det inte mäter",
+        "whatItDoesNotMeasure": [
+          "Om planen är tillräckligt ambitiös.",
+          "Om åtgärderna minskar utsläppen tillräckligt, eller alls.",
+          "Om de täckta utsläppen faktiskt minskar.",
+          "Om fler åtgärder är bättre."
+        ],
+        "readingTitle": "Så läser du siffrorna tillsammans",
+        "readingLead": "Målen visar vart kommunen vill nå; de andra siffrorna beskriver åtgärderna som ska ta den dit. Föredra färre, väl specificerade åtgärder i de sektorer som släpper ut mest framför många vaga.",
+        "readingPoints": [
+          {
+            "label": "Mål",
+            "body": "Nettonoll: året då planen säger att kommunen når nettonoll eller klimatneutralitet. 2030: planens procentuella minskning av alla utsläpp till 2030 och dess basår. Mål för enskilda sektorer visas inte. Har planen flera mål föredrar vi mål för hela det geografiska området framför mål för kommunens egen verksamhet. Direkta mål visas först på varje kort. Har planen också ett möjliggörande mål (kommunen lovar att skapa förutsättningar, t.ex. för invånarnas konsumtion, i stället för att själv nå resultatet) visas det under det direkta målet, eller märks ”Möjliggörande mål” om det är det enda."
+          },
+          {
+            "label": "Utsläppstäckning",
+            "body": "Andel av de lokala utsläppen i sektorer där planen har minst 2 precisa aktivitetsförskjutningar. Visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen."
+          },
+          {
+            "label": "Klimatplantydlighet",
+            "body": "Hur precist varje aktivitetsförskjutning beskrivs, bedömt på den mest precisa åtgärden per förskjutning. Mäter inte klimateffekt."
+          },
+          {
+            "label": "Klimatplansåtgärder",
+            "body": "Unika klimatåtgärder efter att nästan likadana slagits ihop. Endast volym."
+          }
+        ],
+        "coverageStepsTitle": "Så beräknas utsläppstäckningen",
+        "coverageSteps": [
+          {
+            "title": "1. Gruppera lokala utsläpp i sex sektorer",
+            "body": "Vi använder SMHI:s territoriella utsläpp för senaste året och grupperar dem i transporter, industri, jordbruk och markanvändning, byggnader, energi och avfall. Utrikes flyg och sjöfart räknas inte eftersom kommuner inte kan styra dem. Arbetsmaskiner och produktanvändning räknas inte eftersom de inte säkert kan kopplas till en av de sex sektorerna; tillsammans är de oftast omkring 12 % av en kommuns utsläpp. Diagrammet på varje kommunsida visar hur mycket som lämnas utanför där."
+          },
+          {
+            "title": "2. Hitta precisa förskjutningar i varje sektor",
+            "body": "Vi använder samma från → till-förskjutningar som i klimatplantydlighet. En förskjutning räknas som precis när minst en av dess åtgärder säger vad som faktiskt ska göras (ett konkret vad), inte bara en avsikt. Ribban är medvetet lägre än i klimatplantydlighet, så att täckningen visar var planen agerar snarare än hur väl den är formulerad. En förskjutning kopplad till två sektorer räknas i båda."
+          },
+          {
+            "title": "3. Markera täckta sektorer",
+            "body": "En sektor är täckt när planen har minst 2 olika precisa förskjutningar i den. En enda precis förskjutning räcker inte för att en hel sektor ska räknas som täckt."
+          },
+          {
+            "title": "4. Summera täckta utsläpp",
+            "body": "Poängen är andelen av utsläppen i de sex sektorerna som finns i täckta sektorer, från 0 % till 100 %. Saknas utsläppsdata eller sektorkopplade åtgärder visas otillräcklig data."
+          }
+        ],
+        "stepsTitle": "Så beräknas klimatplantydlighet",
+        "steps": [
+          {
+            "title": "1. Gruppera åtgärder efter aktivitetsförskjutning",
+            "body": "Varje åtgärd kopplas till de förskjutningar den siktar på, skrivna som från → till (t.ex. bil → cykel, bil → gång, olja → fjärrvärme). Varje unikt från → till-par är en egen grupp; en åtgärd kan ingå i flera. Åtgärder som inte anger både från och till räknas inte."
+          },
+          {
+            "title": "2. Kontrollera vem / vad / när / hur",
+            "body": "För varje åtgärd kontrollerar vi om planen anger vem som berörs eller ansvarar, vad som ska göras, när det gäller och hur det fungerar. Varje del räknas som angiven eller saknad."
+          },
+          {
+            "title": "3. Poängsätt varje åtgärd",
+            "body": "Per åtgärd: 100 × (0,35·vad + 0,25·hur + 0,20·vem + 0,20·när). Saknas vad får åtgärden 0."
+          },
+          {
+            "title": "4. Behåll den mest precisa åtgärden per förskjutning",
+            "body": "I varje grupp representerar den högst poängsatta åtgärden förskjutningen. Kommunens poäng är snittet över förskjutningarna, så en plan belönas eller straffas inte för att upprepa samma idé. Vid lika poäng behålls den åtgärd som kommer först i planen. Staplarna för vem / vad / när / hur visar snittet över dessa bästa åtgärder."
+          }
+        ],
+        "shiftCategoriesTitle": "Kategorier av aktivitetsförskjutningar",
+        "shiftCategoriesLead": "Varje förskjutning sorteras in i en av sex kategorier från Transition Element Framework. Plandetaljerna visar kategorierna för varje åtgärd; klimatplantydligheten grupperar fortfarande åtgärderna efter deras exakta förskjutning från → till.",
+        "shiftCategories": [
+          {
+            "name": "Typförskjutning",
+            "definition": "Själva aktiviteten eller tekniken byts mot en med lägre utsläpp.",
+            "examples": "Exempel: bensinbil → elbil; gaspanna → värmepump."
+          },
+          {
+            "name": "Resursförskjutning",
+            "definition": "Aktiviteten är densamma men drivs med ett bränsle eller en insats med lägre utsläpp.",
+            "examples": "Exempel: diesel → biogas i stadsbussar; olja → flis i ett värmeverk."
+          },
+          {
+            "name": "Nyttjandeförskjutning",
+            "definition": "Aktiviteten behövs mindre eller delas, så att den sker mer sällan.",
+            "examples": "Exempel: alla kör ensamma → bilpool; köpa nytt → reparera och återbruka."
+          },
+          {
+            "name": "Arbetseffektivitetsförskjutning",
+            "definition": "Mindre arbete behövs för att nå samma resultat.",
+            "examples": "Exempel: värma en dåligt isolerad byggnad → en energirenoverad byggnad; spridda leveranser → samordnade godsrutter."
+          },
+          {
+            "name": "Resurseffektivitetsförskjutning",
+            "definition": "Mindre av en resurs används per producerad enhet.",
+            "examples": "Exempel: äldre värmepump → effektivare värmepump; gammal gatubelysning → LED-belysning."
+          },
+          {
+            "name": "Kolförskjutning",
+            "definition": "Kol fångas in, lagras eller hålls kvar i stället för att släppas ut.",
+            "examples": "Exempel: avfallsförbränning → förbränning med koldioxidavskiljning (CCS); dikade våtmarker → återställda våtmarker."
+          }
+        ],
+        "caveatsTitle": "Förbehåll",
+        "caveats": [
+          "Extraktionskvaliteten kan få precisa åtgärder att se vaga ut, eller missa mål som finns i planen.",
+          "Vem / vad / när / hur är modellsammanfattningar, inte ordagranna citat.",
+          "Tydlig formulering ≠ effektiv åtgärd; vag formulering ≠ oambitiös plan.",
+          "Åtgärder som inte anger en från → till-förskjutning ingår inte i tydlighetspoängen.",
+          "Förskjutningarnas namn kommer från extraktionen, så nära synonymer (t.ex. bil och privatbil) kan räknas som två förskjutningar.",
+          "Utsläppstäckningen visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen eller om de räcker för sektorn.",
+          "Industrin räknas med i utsläppstäckningen, men stora anläggningar styrs ofta mer av EU:s utsläppshandel än av kommunen.",
+          "Reglerna för utsläppstäckning (2 förskjutningar per sektor, ett konkret vad per förskjutning) är en bedömning och kan justeras.",
+          "Antal åtgärder är volym, inte kvalitet.",
+          "Alla 290 kommuner har inte en analyserad plan än."
+        ]
       }
     }
   },
@@ -1221,7 +1347,10 @@
       "twoFuturesOvershootMild": "År {{year}} ger dagens takt mer utsläpp än Parisbanan.",
       "twoFuturesUndershoot": "År {{year}} ger dagens takt <0>{{factor}}</0> gånger mindre utsläpp än Parisbanan.",
       "twoFuturesUndershootMild": "År {{year}} ger dagens takt mindre utsläpp än Parisbanan.",
-      "twoFuturesAligned": "År {{year}} ligger dagens takt i linje med Parisbanan."
+      "twoFuturesAligned": "År {{year}} ligger dagens takt i linje med Parisbanan.",
+      "planTarget2030": "Planens 2030-mål (−{{percent}} % jämfört med {{baseYear}})",
+      "planTargetNetZero": "Planens nettonollmål ({{year}})",
+      "planTargetClimateNeutral": "Planens mål om klimatneutralitet ({{year}})"
     }
   },
   "municipalitiesOverviewPage": {
@@ -1254,32 +1383,151 @@
     "climatePlan": "Klimatplan",
     "noPlan": "Saknar plan",
     "noClimatePlan": "Saknar klimatplan",
+    "climatePlanNoYear": "Plan utan angivet år",
     "adopted": "Antagen {{year}}",
     "procurementRequirements": "Klimatkrav i upphandlingar",
     "sustainableTransport": "Hållbar transport",
     "electricCarChange": "Ökning av andel elbilar",
     "electricCarsPerChargePoint": "Elbilar per laddpunkt",
     "noChargePoints": "Saknar laddpunkter",
-    "bicycleMetrePerCapita": "Cykelvägsmeter per invånare"
+    "bicycleMetrePerCapita": "Cykelvägsmeter per invånare",
+    "climatePlanWebsiteKpis": {
+      "title": "Vad klimatplanen säger",
+      "lead": "Vad kommunens klimatplan åtar sig, och hur åtgärderna förhåller sig till de lokala utsläppen. Siffrorna beskriver plantexten — inte om den genomförs eller hur mycket den minskar utsläppen.",
+      "methodLink": "Så läser vi planerna",
+      "earlyEstimate": "Tidig uppskattning — alla åtgärder är inte kopplade till klimatteman än",
+      "guideEyebrow": "Läsguide",
+      "guideTitle": "Så läser du siffrorna tillsammans",
+      "guideLead": "Målen visar vart kommunen vill nå. Utsläppstäckning och tydlighetsgrad visar hur planens åtgärder stödjer det. Några precisa åtgärder i de sektorer som släpper ut mest kan betyda mer än en lång lista med vaga.",
+      "guide": {
+        "actionDetail": {
+          "label": "Tydlighetsgrad",
+          "body": "Hur precist planen beskriver varje aktivitetsförskjutning den siktar på (vem / vad / när / hur), bedömt på den bästa åtgärden per förskjutning. Mäter inte klimateffekt."
+        },
+        "emissionsCoverage": {
+          "label": "Utsläppstäckning",
+          "body": "Andel av de lokala utsläppen i sektorer där planen har minst 2 precisa aktivitetsförskjutningar. Visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen."
+        },
+        "actionsFound": {
+          "label": "Klimatplansåtgärder",
+          "body": "Unika klimatåtgärder i planen efter att nästan likadana slagits ihop. Endast volym — fler är inte automatiskt bättre."
+        }
+      },
+      "slots": {
+        "who": "Vem",
+        "what": "Vad",
+        "when": "När",
+        "how": "Hur"
+      },
+      "actionDetailTitle": "Tydlighetsgrad",
+      "actionDetailQuestion": "Hur vagt eller tydligt beskriver planen sina aktivitetsförskjutningar?",
+      "actionDetailCaveat": "För varje förskjutning planen siktar på — som bil → cykel — bedömer vi den mest precisa åtgärden på vem / vad / när / hur. Det mäter formulering, inte ambition eller förväntade utsläppsminskningar.",
+      "actionDetailLearnMore": "Så beräknas tydlighetsgraden",
+      "actionDetailLearnMoreBody1": "Vi grupperar planens åtgärder efter aktivitetsförskjutning (från → till, t.ex. bil → cykel eller olja → fjärrvärme) och behåller den mest precisa åtgärden i varje grupp. Poängen är snittet av de bästa åtgärderna, så upprepade vaga åtgärder varken höjer eller sänker den.",
+      "actionDetailLearnMoreBody2": "Varje åtgärd kontrolleras för vem som berörs eller ansvarar, vad som ska göras, när och hur. Vad väger tyngst; saknas vad får åtgärden 0. Staplarna visar hur mycket varje del bidrar till poängen, i snitt över den bästa åtgärden per förskjutning.",
+      "actionDetailLearnMoreBody3": "Åtgärder som inte anger en förskjutning (från → till) visas i plandetaljerna men poängsätts inte här.",
+      "slotBreakdownTitle": "Poäng per vad / hur / när / vem",
+      "coverageTitle": "Matchning mellan åtgärder och utsläpp",
+      "coverageLearnMore": "Så beräknas utsläppstäckningen",
+      "coverageLearnMoreChart": "Så läser du diagrammet: andel utsläpp = sektorns andel av alla lokala utsläpp, samma som i sektordiagrammet ovan. Arbetsmaskiner och produktanvändning passar inte in i någon av de sex sektorerna, så staplarna blir tillsammans mindre än 100 %. Andel åtgärder = åtgärder kopplade till en sektor ÷ alla sektorkopplingar; en åtgärd kopplad till två sektorer räknas i båda. Täckt = minst 2 precisa förskjutningar i sektorn.",
+      "coverageLearnMoreBody1": "En sektor räknas som täckt när planen har minst 2 olika aktivitetsförskjutningar i den (från → till, t.ex. bil → cykel) där minst en åtgärd säger vad som faktiskt ska göras.",
+      "coverageLearnMoreBody2": "Utsläppen är SMHI:s territoriella utsläpp för senaste året, grupperade i sex sektorer. Utrikes flyg och sjöfart, arbetsmaskiner och produktanvändning räknas inte, eftersom de inte kan styras lokalt eller säkert kopplas till en sektor. Diagrammet ovan visar hur mycket som lämnas utanför för den här kommunen.",
+      "coverageLearnMoreBody3": "Täckningen visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen. Industrin ingår, trots att stora anläggningar ofta styrs mer av EU:s utsläppshandel än av kommunen.",
+      "actionsFoundTitle": "Klimatplansåtgärder",
+      "sectors": {
+        "transport": "Transporter",
+        "industry": "Industri",
+        "afolu": "Jordbruk och markanvändning",
+        "buildings": "Byggnader",
+        "energy": "Energi",
+        "waste": "Avfall",
+        "other": "Övrigt och tvärgående"
+      },
+      "actionsCount_one": "{{count}} åtgärd",
+      "actionsCount_other": "{{count}} åtgärder",
+      "noneFound": "Inga hittade",
+      "slotMissing": "Saknas",
+      "activityShiftLabel": "Kategori av aktivitetsförskjutning",
+      "shiftCategoryNames": {
+        "TypeShift": "Typförskjutning",
+        "ResourceShift": "Resursförskjutning",
+        "UtilisationShift": "Nyttjandeförskjutning",
+        "WorkEfficiencyShift": "Arbetseffektivitetsförskjutning",
+        "ResourceEfficiencyShift": "Resurseffektivitetsförskjutning",
+        "CarbonShift": "Kolförskjutning"
+      },
+      "catalogueEyebrow": "Detaljer",
+      "catalogueTitle": "Se vad som finns i planen",
+      "catalogueSummary": "{{actions}} åtgärder i planen · {{themes}} tydligt namngivna teman vi kunde matcha",
+      "catalogueShow": "Visa detaljer",
+      "catalogueHide": "Dölj detaljer",
+      "catalogueBySector": "Åtgärder hittade per sektor",
+      "catalogueEmpty": "Inga åtgärder hittades i detta planutdrag ännu.",
+      "actionsFoundLead": "Unika klimatåtgärder i planen, efter att nästan likadana slagits ihop.",
+      "targetsTitle": "Mål i planen",
+      "targetNotAssessed": "Inte granskat än",
+      "netZeroLabel": "Nettonollmål",
+      "netZeroBy": "Nettonoll {{year}}",
+      "climateNeutralBy": "Klimatneutral {{year}}",
+      "netZeroNone": "Inget hittat",
+      "by2030Label": "Mål för 2030",
+      "by2030Value": "−{{percent}} % till 2030",
+      "by2030Base": "Jämfört med {{year}}",
+      "by2030BaseUnknown": "Basår anges inte",
+      "by2030None": "Inget hittat",
+      "enablingTag": "Möjliggörande mål",
+      "enablingHint": "Kommunen lovar att skapa förutsättningar för detta, inte att själv nå det.",
+      "alsoEnabling": "Vill också möjliggöra:",
+      "scopeOrganisation": "Gäller bara kommunens egen verksamhet",
+      "scopeConsumption": "Konsumtionsbaserade utsläpp",
+      "chartEmissionsSide": "Andel av utsläppen",
+      "chartActionsSide": "Andel av planens åtgärder",
+      "coveredBadge": "Täckt",
+      "notCoveredBadge": "Inte täckt",
+      "coverageMarkHeader": "✓",
+      "coverageMarkHint": "Täckt av konkreta åtgärder",
+      "coverageDetailEmissions": "{{percent}} av alla lokala utsläpp",
+      "coverageDetailActions_one": "{{count}} åtgärd ({{percent}} % av planens sektorkopplade åtgärder)",
+      "coverageDetailActions_other": "{{count}} åtgärder ({{percent}} % av planens sektorkopplade åtgärder)",
+      "coverageDetailCovered_one": "Ja: {{count}} precis förskjutning från → till (minst 2 krävs)",
+      "coverageDetailCovered_other": "Ja: {{count}} precisa förskjutningar från → till (minst 2 krävs)",
+      "coverageDetailNotCovered_one": "Nej: {{count}} precis förskjutning från → till (minst 2 krävs)",
+      "coverageDetailNotCovered_other": "Nej: {{count}} precisa förskjutningar från → till (minst 2 krävs)",
+      "coverageUnknown": "Inte kontrollerat än: planen lästes innan vi räknade precisa förskjutningar",
+      "coverageUnknownShort": "Inte kontrollerat än",
+      "chartUncounted": "Räknas inte: {{percent}} % av de lokala utsläppen kommer från arbetsmaskiner och produktanvändning. De passar inte in i någon av de sex sektorerna och har därför ingen stapel och ingår inte i utsläppstäckningen. Därför blir andelarna ovan tillsammans mindre än 100 %.",
+      "chartAria": "Divergerande stapeldiagram: varje sektors andel av alla lokala utsläpp till vänster och andel av planens sektorkopplade åtgärder till höger",
+      "chartNoData": "Det finns inga sektorsutsläpp för den här kommunen.",
+      "transitionsSummary_one": "Baserat på {{count}} aktivitetsförskjutning",
+      "transitionsSummary_other": "Baserat på {{count}} aktivitetsförskjutningar",
+      "transitionsTitle": "Mest precisa åtgärden per förskjutning",
+      "transitionsEmpty": "Inga aktivitetsförskjutningar (som bil → cykel) hittade i planen än.",
+      "transitionGroupSize_one": "bäst av {{count}} åtgärd",
+      "transitionGroupSize_other": "bäst av {{count}} åtgärder",
+      "transitionsShowAll": "Visa alla {{count}} förskjutningar",
+      "transitionsShowFewer": "Visa färre",
+      "transitionsShow": "Visa",
+      "transitionsHide": "Dölj"
+    }
   },
   "sector": {
     "energy": {
       "name": "Energi",
-      "title": "Energi\u00ADsektorn",
+      "title": "Energi­sektorn",
       "industryGroups": {
         "energy": "Energi"
       }
     },
     "materials": {
       "name": "Material",
-      "title": "Material\u00ADsektorn",
+      "title": "Material­sektorn",
       "industryGroups": {
         "materials": "Material"
       }
     },
     "industrials": {
       "name": "Industri",
-      "title": "Industri\u00ADsektorn",
+      "title": "Industri­sektorn",
       "industryGroups": {
         "capitalGoods": "Kapitalvaror",
         "commercialProfessionalServices": "Kommersiella och professionella tjänster",
@@ -1288,7 +1536,7 @@
     },
     "consumerDiscretionary": {
       "name": "Sällanköpsvaror",
-      "title": "Sällanköpsvaru\u00ADsektorn",
+      "title": "Sällanköpsvaru­sektorn",
       "industryGroups": {
         "automobilesComponents": "Bilar och komponenter",
         "consumerDurablesApparel": "Konsumentvaror och kläder",
@@ -1298,7 +1546,7 @@
     },
     "consumerStaples": {
       "name": "Dagligvaror",
-      "title": "Dagligvaru\u00ADsektorn",
+      "title": "Dagligvaru­sektorn",
       "industryGroups": {
         "consumerStaplesDistributionRetail": "Distribution och detaljhandel för dagligvaror",
         "foodBeverageTobacco": "Livsmedel, drycker och tobak",
@@ -1307,7 +1555,7 @@
     },
     "healthCare": {
       "name": "Hälsovård",
-      "title": "Hälsovårds\u00ADsektorn",
+      "title": "Hälsovårds­sektorn",
       "industryGroups": {
         "healthCareEquipmentServices": "Medicinteknisk utrustning och vårdtjänster",
         "pharmaceuticalsBiotechnologyLifeSciences": "Läkemedel, bioteknik och life sciences"
@@ -1315,7 +1563,7 @@
     },
     "financials": {
       "name": "Finans",
-      "title": "Finans\u00ADsektorn",
+      "title": "Finans­sektorn",
       "industryGroups": {
         "banks": "Banker",
         "financialServices": "Finansiella tjänster",
@@ -1333,7 +1581,7 @@
     },
     "communicationServices": {
       "name": "Kommunikation",
-      "title": "Kommunikations\u00ADsektorn",
+      "title": "Kommunikations­sektorn",
       "industryGroups": {
         "telecommunicationServices": "Telekommunikationstjänster",
         "mediaEntertainment": "Media och underhållning"
@@ -1341,14 +1589,14 @@
     },
     "utilities": {
       "name": "Kraftförsörjning",
-      "title": "Kraftförsörjnings\u00ADsektorn",
+      "title": "Kraftförsörjnings­sektorn",
       "industryGroups": {
         "utilities": "Kraftförsörjning"
       }
     },
     "realEstate": {
       "name": "Fastigheter",
-      "title": "Fastighets\u00ADsektorn",
+      "title": "Fastighets­sektorn",
       "industryGroups": {
         "equityRealEstateInvestmentTrustsReits": "Equity Real Estate Investment Trusts (REITs)",
         "realEstateManagementDevelopment": "Fastighetsförvaltning och fastighetsutveckling"
@@ -1693,7 +1941,7 @@
       "visualisation": "Visualisering",
       "data": "Data",
       "historicalDevelopment": "Historisk utveckling",
-      "ofTotal": "av total",
+      "ofTotal": "Andel av total",
       "followOnDescription": "Utforska den fulla Scope 3-kategoriuppdelningen nedan — en djupare bild av var utsläppen i värdekedjan kommer ifrån."
     },
     "scopeReportingList": {
@@ -1726,7 +1974,7 @@
     },
     "understandingEmissions": {
       "title": "Förstå utsläppen",
-      "subtitle": "Se hur {{companyName}}s rapporterade klimatavtryck för {{year}} fördelas mellan egna verksamheter och värdekedjan — och vad varje scope betyder.",
+      "subtitle": "Se hur {{companyName}}s rapporterade klimatavtryck för {{year}} fördelas mellan egna verksamheter och värdekedjan, och vad varje scope betyder.",
       "notReported": "Ej rapporterat",
       "breakdownAria": "Andel av rapporterade utsläpp: egna verksamheter kontra värdekedjan",
       "tabs": {
@@ -1738,17 +1986,17 @@
       "overview": {
         "headline": "Egna verksamheter kontra värdekedjan",
         "body": "År {{year}} rapporterade {{companyName}} totala växthusgasutsläpp på {{total}}. Ungefär {{ownShare}} % kom från egna verksamheter (scope 1 och 2), medan {{valueChainShare}} % kom från värdekedjan (scope 3).",
-        "bulletOwn": "Egna verksamheter — scope 1 och 2: Direkta utsläpp från källor som företaget äger eller kontrollerar, till exempel anläggningar och företagsfordon (scope 1), samt indirekta utsläpp från köpt el, värme, kyla och ånga (scope 2).",
-        "bulletValueChain": "Värdekedjan — scope 3: Övriga indirekta utsläpp kopplade till företagets verksamhet, inklusive inköpta varor och tjänster, transporter, affärsresor, anställdas pendling, investeringar och andra aktiviteter uppströms och nedströms.",
+        "bulletOwn": "Egna verksamheter (scope 1 och 2): Direkta utsläpp från källor som företaget äger eller kontrollerar, till exempel anläggningar och företagsfordon (scope 1), samt indirekta utsläpp från köpt el, värme, kyla och ånga (scope 2).",
+        "bulletValueChain": "Värdekedjan (scope 3): Övriga indirekta utsläpp kopplade till företagets verksamhet, inklusive inköpta varor och tjänster, transporter, affärsresor, anställdas pendling, investeringar och andra aktiviteter uppströms och nedströms.",
         "bulletScopes": "Scope 1, 2 och 3 definieras av GHG-protokollet, det internationellt erkända ramverket för att mäta och rapportera växthusgasutsläpp. Utforska flikarna för att se hur varje scope bidrar till {{companyName}}s klimatavtryck.",
         "bodyOwnOnly": "År {{year}} rapporterade {{companyName}} totala växthusgasutsläpp på {{total}}. Egna verksamheter (scope 1 och 2) summerar till {{ownValue}}. Scope 3 (värdekedjan) är inte rapporterat för året, så vi kan inte visa den fulla uppdelningen mellan egna verksamheter och värdekedjan.",
         "bodyValueChainOnly": "År {{year}} rapporterade {{companyName}} totala växthusgasutsläpp på {{total}}. Värdekedjan (scope 3) är {{valueChainValue}}. Egna verksamheter (scope 1 och 2) är inte rapporterade för året, så vi kan inte visa den fulla uppdelningen mellan egna verksamheter och värdekedjan.",
         "industryNote": "Den skillnaden hjälper till att förklara varför utsläppsprofiler kan skilja sig kraftigt mellan branscher. Stålbolag genererar till exempel ofta stora direkta utsläpp från produktionen, medan modeföretag typiskt har en större andel utsläpp kopplade till leverantörer och produktanvändning.",
-        "scope2MethodNote": "Obs om scope 2: siffrorna baseras i första hand på marknadsbaserad metod (som speglar köpt förnybar el och liknande instrument). Om marknadsbaserad data saknas använder vi platsbaserad metod i stället. Valet kan förändra scope 2 — och därmed egna verksamheter — kraftigt."
+        "scope2MethodNote": "Obs om scope 2: siffrorna baseras i första hand på marknadsbaserad metod (som speglar köpt förnybar el och liknande instrument). Om marknadsbaserad data saknas använder vi platsbaserad metod i stället. Valet kan förändra scope 2, och därmed egna verksamheter, kraftigt."
       },
       "scope1": {
         "headline": "Direkta utsläpp som företaget skapar",
-        "body": "Scope 1 täcker direkta växthusgasutsläpp från källor som {{companyName}} äger eller kontrollerar — till exempel anläggningar och företagsfordon. År {{year}} är den siffran {{value}}.",
+        "body": "Scope 1 täcker direkta växthusgasutsläpp från källor som {{companyName}} äger eller kontrollerar, till exempel anläggningar och företagsfordon. År {{year}} är den siffran {{value}}.",
         "examples": "Typiska exempel är bränsle i företagsfordon, pannor eller ugnar på företagets anläggningar och tillverkningsprocesser som släpper ut växthusgaser på plats.",
         "bodyNotReported": "{{companyName}} rapporterade inte scope 1 för {{year}}."
       },
@@ -1762,9 +2010,9 @@
         "headline": "Den bredare värdekedjan",
         "body": "Scope 3 täcker övriga indirekta utsläpp kopplade till {{companyName}}s verksamhet i värdekedjan. År {{year}} är det rapporterade Scope 3-totalet {{value}}.",
         "driversTitle": "Största rapporterade Scope 3-drivkrafter",
-        "driversHint": "Det här är de största kategorierna företaget rapporterat — längre ner på sidan finns den fulla interaktiva uppdelningen.",
+        "driversHint": "Det här är de största kategorierna företaget rapporterat. Längre ner på sidan finns den fulla interaktiva uppdelningen.",
         "noCategories": "Det här företaget har inte publicerat någon Scope 3-kategoriuppdelning för året, så vi kan bara visa Scope 3-totalen.",
-        "bodyNotReported": "{{companyName}} rapporterade inte scope 3 för {{year}}.",
+        "bodyNotReported": "{{companyName}} rapporterade inte Scope 3 för {{year}}.",
         "examples": "Det inkluderar inköpta varor och tjänster, transporter, affärsresor, anställdas pendling, investeringar och andra aktiviteter uppströms och nedströms."
       },
       "groups": {
@@ -1959,6 +2207,27 @@
           "nullValues": "Okänt",
           "aboveString": "är på väg att klara Parisavtalet",
           "belowString": "är på väg att missa Parisavtalet"
+        },
+        "planActionDetail": {
+          "label": "Klimatplantydlighet",
+          "description": "Hur precist planerna beskriver sina aktivitetsförskjutningar",
+          "detailedDescription": "Genomsnittlig klimatplantydlighet för länets kommuner med en analyserad plan. Varje kommuns poäng är snittet av den mest precisa åtgärden per aktivitetsförskjutning (0–100). Mäter formulering, inte ambition eller effekt.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag ännu"
+        },
+        "emissionsCoverage": {
+          "label": "Utsläppstäckning",
+          "description": "Andel av de lokala utsläppen i sektorer med precisa åtgärder i planen",
+          "detailedDescription": "Snitt av länets kommuners utsläppstäckning: andelen av varje kommuns territoriella utsläpp i sektorer där planen har minst 2 precisa aktivitetsförskjutningar. Visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag eller utsläppsdata ännu"
+        },
+        "actionsFound": {
+          "label": "Klimatplansåtgärder",
+          "description": "Unika klimatrelaterade åtgärder i planutdraget",
+          "detailedDescription": "Totalt antal unika klimatåtgärder i länets analyserade planer, efter att nästan likadana slagits ihop. Endast volym — fler är inte automatiskt bättre.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag ännu"
         }
       },
       "insights": {
@@ -2064,7 +2333,7 @@
           "label": "Klimatplanerna",
           "description": "Har en aktuell klimatplan",
           "detailedDescription": "Vilka kommuner har en aktuell klimatplan?",
-          "source": "Klimatkollens öppna sammanställning av klimatplaner med hjälp från medlemmar i Klimatklubben och Naturskyddsföreningen",
+          "source": "Klimatkollens register över kommunala klimatplaner (redigeras i Validate → Kommuner)",
           "booleanLabels": {
             "true": "Har klimatplan",
             "false": "Saknar klimatplan"
@@ -2072,6 +2341,27 @@
           "hasPlanSince": "Antog klimatplan {{year}}",
           "aboveString": "har en klimatplan",
           "belowString": "saknar en klimatplan"
+        },
+        "planActionDetail": {
+          "label": "Klimatplantydlighet",
+          "description": "Hur precist planen beskriver sina aktivitetsförskjutningar",
+          "detailedDescription": "För varje aktivitetsförskjutning i planen (t.ex. bil → cykel) bedöms den mest precisa åtgärden på vem / vad / när / hur; siffran är snittet över förskjutningarna (0–100). Mäter formulering, inte ambition eller effekt.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag ännu"
+        },
+        "emissionsCoverage": {
+          "label": "Utsläppstäckning",
+          "description": "Andel av de lokala utsläppen i sektorer med precisa åtgärder i planen",
+          "detailedDescription": "Andelen av kommunens territoriella utsläpp (senaste året, sex sektorer) i sektorer där planen har minst 2 precisa aktivitetsförskjutningar: förskjutningar där minst en åtgärd säger vad som faktiskt ska göras. Utrikes transporter, arbetsmaskiner och produktanvändning räknas inte. Visar var precisa åtgärder finns, inte hur mycket de minskar utsläppen.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag eller utsläppsdata ännu"
+        },
+        "actionsFound": {
+          "label": "Klimatplansåtgärder",
+          "description": "Unika klimatrelaterade åtgärder i planutdraget",
+          "detailedDescription": "Unika klimatåtgärder i planen efter att nästan likadana slagits ihop. Endast volym — fler är inte automatiskt bättre.",
+          "source": "Klimatkollens klimatplansutdrag (Validate)",
+          "nullValues": "Inget utdrag ännu"
         }
       },
       "insights": {
@@ -2499,7 +2789,9 @@
     "pieChart": {
       "clickToFilter": "Klicka för att filtrera",
       "doubleClickToFilter": "Dubbelklicka för att filtrera",
-      "ofTotal": "av total"
+      "ofTotal": "Andel av total",
+      "emissions": "Utsläpp",
+      "close": "Stäng"
     }
   },
   "language": {

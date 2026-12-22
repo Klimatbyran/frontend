@@ -1,4 +1,5 @@
 import type { paths } from "@/lib/api-types";
+import type { ClimatePlanContent } from "@/lib/climate-plan-website-kpis";
 import { SectorEmissionsByYear } from "./emissions";
 
 export { getLatestYearData, getAvailableYears } from "@/utils/data/yearUtils";
@@ -27,6 +28,11 @@ export type Municipality = {
   sectorEmissions?: SectorEmissionsByYear;
   politicalRule: string[];
   politicalKSO: string;
+  /** Stage-only climate-plan content KPIs (Website visuals v2). */
+  planActionDetail?: number | null;
+  emissionsCoverage?: number | null;
+  actionsFound?: number | null;
+  climatePlanContent?: ClimatePlanContent | null;
 } & EmissionsData;
 
 // Detailed municipality type from API

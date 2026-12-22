@@ -11,6 +11,7 @@ import { CalculationsContent } from "./content/CalculationsContent";
 import { CarbonLawContent } from "./content/CarbonLaw";
 import { MunicipalityAndRegionDataOverviewContent } from "./content/MunicipalityAndRegionDataOverview";
 import { MunicipalityKPIsContent } from "./content/MunicipalityKPIsContent";
+import { ClimatePlanContentKpisContent } from "./content/ClimatePlanContentKpisContent";
 import { NationEmissionsLayersContent } from "./content/NationEmissionsLayersContent";
 import { ParisAlignmentMethodContent } from "./content/OnTrackForParisContent";
 import { TrendlineContent } from "./content/TrendLineMethodContent";
@@ -26,6 +27,7 @@ const METHOD_CONTENT_COMPONENTS: Record<string, ComponentType> = {
   emissionTypes: EmissionTypesContent,
   municipalityAndRegionDataOverview: MunicipalityAndRegionDataOverviewContent,
   municipalityKPIs: MunicipalityKPIsContent,
+  climatePlanContentKpis: ClimatePlanContentKpisContent,
   companyDataOverview: CompanyDataOverviewContent,
   emissionCategories: EmissionsAndCategoriesContent,
   historicalData: HistoricalDataContent,

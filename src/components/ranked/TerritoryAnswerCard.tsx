@@ -235,7 +235,7 @@ export function TerritoryAnswerCard<T extends { name: string }>({
     </div>
   );
 
-  const directionBadge = !selectedKPI.isBoolean && (
+  const directionBadge = !selectedKPI.isBoolean && !selectedKPI.volumeOnly && (
     <motion.span
       key={`direction-${kpiKey}`}
       className="inline-flex w-max items-center gap-1.5 rounded-full bg-blue-3/15 px-2.5 py-0.5 text-[13px] font-medium text-blue-3 lg:px-3 lg:py-1 lg:text-base"

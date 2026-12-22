@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { forwardRef } from "react";
-import { getMethodById } from "@/lib/methods/methodologyData";
+import { getMethodById, isMethodVisible } from "@/lib/methods/methodologyData";
 import { getMethodContentComponent } from "./methodContentRegistry";
+import { stagingFeatureFlagEnabled } from "@/utils/ui/featureFlags";
 
 interface MethodologyContentProps {
   method: string;
@@ -14,7 +15,10 @@ export const MethodologyContent = forwardRef<
   const { t } = useTranslation();
   const methodData = getMethodById(method);
 
-  if (!methodData) {
+  if (
+    !methodData ||
+    !isMethodVisible(methodData, stagingFeatureFlagEnabled())
+  ) {
     return (
       <div className="card-dark">
         <p className="text-grey">{t("methodsPage.methodNotFound")}</p>
